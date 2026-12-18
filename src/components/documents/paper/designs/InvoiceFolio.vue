@@ -52,6 +52,6 @@ const stay = computed(() => [
   </div>
   <div class="bottom">
     <div class="row between end"><PaperBanks :doc="doc" /><PaperSign v-if="doc.signature || doc.seal" :doc="doc" /><div v-else class="guest-sign">{{ t('document.guestSignature') }}</div></div>
-    <PaperPay v-if="!account.paidValue" :doc="doc" :size="80" /><PaperFoot :doc="doc" />
+    <PaperPay :doc="doc" :size="80" /><PaperFoot :doc="doc" />
   </div>
 </template>

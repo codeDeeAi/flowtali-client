@@ -39,7 +39,13 @@
     "save": "{pct}% sparen",
     "downgradeFree": "Auf Kostenlos herabstufen",
     "upgradeTo": "Upgrade auf {name}",
-    "current": "Aktueller Plan"
+    "current": "Aktueller Plan",
+    "switchTo": "Zu {name} wechseln",
+    "startsLater": "Beginnt am {date}",
+    "switchInterval": {
+      "monthly": "Zu monatlich wechseln",
+      "annual": "Zu jährlich wechseln"
+    }
   },
   "history": {
     "empty": "Noch keine Abrechnungshistorie",
@@ -170,5 +176,23 @@
       "not_an_upgrade": "Dieser Wechsel lässt sich nicht mit der gespeicherten Karte bezahlen.",
       "unavailable": "Diese Karte konnte gerade nicht belastet werden."
     }
+  },
+  "readOnly": "Nur Personen, die Einstellungen ändern dürfen, können den Tarif oder die Karte ändern.",
+  "change": {
+    "credit": "Ungenutzte Tage von {plan}",
+    "later": "Sie haben {current} bis zum {date} bezahlt. An diesem Tag beginnt {plan}, heute wird nichts abgebucht.",
+    "laterPrice": {
+      "monthly": "Ab dann zahlen Sie {price} im Monat.",
+      "annual": "Ab dann zahlen Sie {price} im Jahr."
+    },
+    "needsCard": "Fügen Sie zuerst eine Karte hinzu, damit der neue Tarif von selbst beginnen kann. Wählen Sie ihn danach erneut.",
+    "covered": "Ihre ungenutzten Tage decken den Preis, Sie zahlen also nichts. {plan} beginnt jetzt und läuft bis zum {date}.",
+    "keep": "{plan} behalten",
+    "saving": "Wird gespeichert…",
+    "scheduled": "Wechselt an diesem Tag zu {plan}, {interval}",
+    "planned": "Ihr Tarif wechselt bei der nächsten Verlängerung.",
+    "kept": "Sie behalten {plan}.",
+    "failed": "Ihr Tarif konnte nicht geändert werden. Schließen Sie das Fenster und versuchen Sie es erneut.",
+    "quoteFailed": "Der Preis konnte nicht berechnet werden. Bitte versuchen Sie es erneut."
   }
 }

@@ -34,7 +34,10 @@ const error    = ref('')
 const cancelled = ref(route.query.cancelled === '1')
 
 const inv = computed(() => summary.value?.invoice)
-const isPaid = computed(() => outcome.value === 'succeeded' || inv.value?.status === 'paid')
+const owed = computed(() => inv.value?.balance_due ?? inv.value?.total ?? 0)
+const partPaid = computed(() => !isPaid.value && (inv.value?.amount_paid ?? 0) > 0)
+// The invoice can have grown while its client was paying: then it isn't settled yet.
+const isPaid = computed(() => inv.value?.status === 'paid' || (outcome.value === 'succeeded' && owed.value <= 0))
 
 const money = (amount: number, currency: string) =>
   formatMoney(amount, currency, locale.value)
@@ -56,7 +59,7 @@ const isLate = computed(() => {
 
 /** Only right after a payment; someone reopening a paid link sees it settled. */
 async function celebrate() {
-  if (outcome.value !== 'succeeded') return
+  if (outcome.value !== 'succeeded' || !isPaid.value) return
   await nextTick()
   stampLands(seal.value, bill.value)
   receiptPrints(slip.value, -(slip.value?.offsetHeight ?? 120), 420)
@@ -151,7 +154,8 @@ async function checkAgain() {
           <div class="flex justify-between items-baseline gap-4 text-base">
             <b class="text-lg">{{ t('document.invoiceWord') }}</b><span class="font-mono break-all">{{ inv.number }}</span>
           </div>
-          <h1 class="amount">{{ money(inv.total, inv.currency) }}</h1>
+          <h1 class="amount">{{ money(isPaid ? inv.total : owed, inv.currency) }}</h1>
+          <p v-if="partPaid" class="text-base font-semibold" data-test="part-paid">{{ t('pay.partPaid', { paid: money(inv.amount_paid ?? 0, inv.currency), total: money(inv.total, inv.currency) }) }}</p>
           <p class="text-base">
             <template v-if="isPaid && inv.paid_at">{{ t('pay.paidOn', { date: formatDate(inv.paid_at) }) }}</template>
             <template v-else-if="!isPaid && inv.due_date">{{ t(isLate ? 'pay.wasDue' : 'pay.due', { date: formatDate(inv.due_date) }) }}</template>
@@ -185,6 +189,7 @@ async function checkAgain() {
         <p v-else-if="!summary.payable" class="text-lg">{{ t(`pay.reasons.${summary.reason ?? 'unavailable'}`) }}</p>
 
         <form v-else novalidate @submit.prevent="pay">
+          <p v-if="outcome === 'succeeded'" class="note" role="status">{{ t('pay.successTitle') }}. {{ t('pay.restOwed', { amount: money(owed, inv.currency) }) }}</p>
           <p v-if="outcome === 'failed' || cancelled" class="note" role="status">{{ outcome === 'failed' ? t('pay.failed') : t('pay.cancelled') }}</p>
           <label for="pay-email">{{ t('pay.email') }}</label>
           <input id="pay-email" v-model="email" type="email" required autocomplete="email" :aria-invalid="!!error" aria-describedby="pay-error" />
@@ -195,7 +200,7 @@ async function checkAgain() {
           </p>
           <p id="pay-error" role="alert" class="problem">{{ error }}</p>
           <button type="submit" class="go" :disabled="starting">
-            {{ starting ? t('pay.starting') : t('pay.payButton', { amount: money(summary.charge?.amount ?? inv.total, summary.charge?.currency ?? inv.currency) }) }}
+            {{ starting ? t('pay.starting') : t('pay.payButton', { amount: money(summary.charge?.amount ?? owed, summary.charge?.currency ?? inv.currency) }) }}
           </button>
           <p class="mt-4 text-base">{{ t('pay.processedBy', { provider: summary.provider === 'paystack' ? 'Paystack' : 'Bachs' }) }}</p>
         </form>

@@ -39,7 +39,13 @@
     "save": "Économisez {pct} %",
     "downgradeFree": "Rétrograder vers Gratuit",
     "upgradeTo": "Passer à {name}",
-    "current": "Forfait actuel"
+    "current": "Forfait actuel",
+    "switchTo": "Passer à {name}",
+    "startsLater": "Commence le {date}",
+    "switchInterval": {
+      "monthly": "Passer au mensuel",
+      "annual": "Passer à l’annuel"
+    }
   },
   "history": {
     "empty": "Aucun historique de facturation",
@@ -170,5 +176,23 @@
       "not_an_upgrade": "Ce changement ne peut pas être payé avec la carte enregistrée.",
       "unavailable": "Nous n’avons pas pu débiter cette carte pour le moment."
     }
+  },
+  "readOnly": "Seules les personnes pouvant modifier les paramètres peuvent changer le forfait ou la carte.",
+  "change": {
+    "credit": "Jours non utilisés de {plan}",
+    "later": "Vous avez payé {current} jusqu’au {date}. {plan} commence ce jour-là, et rien n’est débité aujourd’hui.",
+    "laterPrice": {
+      "monthly": "À partir de là, vous payez {price} par mois.",
+      "annual": "À partir de là, vous payez {price} par an."
+    },
+    "needsCard": "Ajoutez d’abord une carte pour que le nouveau forfait démarre tout seul. Choisissez-le ensuite à nouveau.",
+    "covered": "Vos jours non utilisés couvrent le prix, vous n’avez donc rien à payer. {plan} commence maintenant et dure jusqu’au {date}.",
+    "keep": "Garder {plan}",
+    "saving": "Enregistrement…",
+    "scheduled": "Passe ce jour-là à {plan}, {interval}",
+    "planned": "Votre forfait changera au prochain renouvellement.",
+    "kept": "Vous gardez {plan}.",
+    "failed": "Impossible de changer votre forfait. Fermez cette fenêtre et réessayez.",
+    "quoteFailed": "Impossible de calculer le prix. Veuillez réessayer."
   }
 }

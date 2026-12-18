@@ -53,6 +53,8 @@ export interface IPayLinkSummary {
     due_date: string | null
     currency: string
     total: number
+    amount_paid?: number
+    balance_due?: number
     status: string
     paid_at: string | null
     accent_color: string | null

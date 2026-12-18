@@ -7,7 +7,9 @@ import { useAuthStore } from '@/stores/auth'
 import { useSubscriptionStore } from '@/stores/subscription'
 import { useNotification } from '@/composables/notification'
 import { usePermissions } from '@/composables/usePermissions'
-import { SubscriptionService, type ISubscription, type ISubscriptionPlan, type ISubscriptionTransaction } from '@/services/subscription.service'
+import { SubscriptionService, type IPlanQuote, type ISubscription, type ISubscriptionPlan, type ISubscriptionTransaction } from '@/services/subscription.service'
+import PlanChangeDialog from './PlanChangeDialog.vue'
+import PriceToday from './PriceToday.vue'
 import SavedCardDialog from './SavedCardDialog.vue'
 
 const route    = useRoute()
@@ -154,21 +156,84 @@ const otherCurrencyCard = computed(() => {
   return subStore.subscription?.saved_cards?.[other] ? other : null
 })
 
-function isUpgrade(plan: ISubscriptionPlan) {
-  const current = plans.value.find((p) => p.slug === currentPlanSlug.value)
-  if (!current || current.is_free || !subStore.subscription?.is_active) return true
-  return plan.prices[selectedCurrency.value].monthly > current.prices[selectedCurrency.value].monthly
+// ── Changing plan ────────────────────────────────────────────────────────────
+const canManage = computed(() => can('settings.update'))
+const quote = ref<IPlanQuote | null>(null)
+const changePlan = ref<ISubscriptionPlan | null>(null)
+const quotingSlug = ref<string | null>(null)
+const currentPlanName = computed(() => subStore.subscription?.plan?.name ?? 'Starter')
+const onPaidPlan = computed(() => !!subStore.subscription?.is_active && !subStore.isStarter)
+const nextPlan = computed(() => subStore.subscription?.next_plan ?? null)
+
+/** The plan and interval that are running now: nothing to choose. */
+function isRunning(plan: ISubscriptionPlan) {
+  return currentPlanSlug.value === plan.slug && (!onPaidPlan.value || billingInterval.value === subStore.subscription?.billing_interval)
 }
 
-function choosePlan(plan: ISubscriptionPlan) {
-  if (savedCard.value && can('settings.update') && isUpgrade(plan)) savedCardPlan.value = plan
-  else openCheckoutChoice(plan)
+function isNext(plan: ISubscriptionPlan) {
+  return nextPlan.value?.slug === plan.slug && nextPlan.value.interval === billingInterval.value
+}
+
+function isCheaper(plan: ISubscriptionPlan) {
+  const current = plans.value.find((p) => p.slug === currentPlanSlug.value)
+  return onPaidPlan.value && !!current && plan.prices[selectedCurrency.value].monthly < current.prices[selectedCurrency.value].monthly
+}
+
+function planButton(plan: ISubscriptionPlan) {
+  if (plan.is_free) return t('billing.plan.downgradeFree')
+  if (isNext(plan)) return t('billing.plan.startsLater', { date: formatDate(subStore.subscription?.current_period_end ?? '') })
+  if (currentPlanSlug.value === plan.slug) return t(`billing.plan.switchInterval.${billingInterval.value}`)
+  return t(isCheaper(plan) ? 'billing.plan.switchTo' : 'billing.plan.upgradeTo', { name: plan.name })
+}
+
+/** Starter isn't bought: the paid plan is cancelled and ends on its last day. */
+function canChoose(plan: ISubscriptionPlan) {
+  return plan.is_free ? onPaidPlan.value && subStore.subscription?.status !== 'cancelled' : !isNext(plan)
+}
+
+async function choosePlan(plan: ISubscriptionPlan) {
+  if (plan.is_free) { showCancelModal.value = true; return }
+  if (!orgId.value || quotingSlug.value) return
+  quotingSlug.value = plan.slug
+  try {
+    const q = (await SubscriptionService.quote(orgId.value, { plan: plan.slug, interval: billingInterval.value, currency: selectedCurrency.value })).data.data
+    quote.value = q
+    if (q.later || q.amount === 0) changePlan.value = plan
+    else if (savedCard.value) savedCardPlan.value = plan
+    else openCheckoutChoice(plan)
+  } catch {
+    notify(t('billing.change.quoteFailed'), 'error')
+  } finally {
+    quotingSlug.value = null
+  }
 }
 
 function openCheckoutChoice(plan: ISubscriptionPlan) {
   savedCardPlan.value = null
   paymentMethod.value = 'card'
   pendingPlan.value   = plan
+}
+
+function planChanged(subscription: ISubscription) {
+  const planned = quote.value?.later
+  subStore.subscription = subscription
+  changePlan.value      = null
+  transactions.value    = []
+  notify(planned ? t('billing.change.planned') : t('billing.toasts.activated'), 'success')
+}
+
+const isKeeping = ref(false)
+async function keepCurrentPlan() {
+  if (!orgId.value || isKeeping.value) return
+  isKeeping.value = true
+  try {
+    subStore.subscription = (await SubscriptionService.keepCurrentPlan(orgId.value)).data.data
+    notify(t('billing.change.kept', { plan: currentPlanName.value }), 'success')
+  } catch {
+    notify(t('billing.change.failed'), 'error')
+  } finally {
+    isKeeping.value = false
+  }
 }
 
 function upgraded(subscription: ISubscription) {
@@ -201,7 +266,12 @@ async function upgrade() {
       redirect_url: window.location.origin,
       payment_method: paymentMethod.value,
     })
-    window.location.href = res.data.data.payment_url
+    if (res.data.data.payment_url) window.location.href = res.data.data.payment_url
+    else {
+      pendingPlan.value = null
+      isInitializing.value = false
+      reloadBilling()
+    }
   } catch (err: any) {
     notify(err?.response?.data?.message ?? t('billing.toasts.initPaymentFailed'), 'error')
     isInitializing.value = false
@@ -388,7 +458,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
     <!-- Active period banner (for paid plans) -->
     <div
       v-if="subStore.subscription?.current_period_end && !subStore.isStarter"
-      class="bg-gray-200 border rounded-xl p-4 flex items-center justify-between gap-4"
+      class="bg-gray-200 border rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       :class="subStore.subscription.status === 'cancelled' ? 'border-green-700/30' : 'border-gray-400'"
     >
       <div class="flex items-center gap-3">
@@ -406,12 +476,15 @@ function featureLabel(key: string, val: boolean | number | null): string {
               {{ subStore.subscription.billing_interval === 'annual' ? t('billing.period.renewsAnnual') : t('billing.period.renewsMonthly') }}
             </span>
             <span v-else>{{ t('billing.period.expiresOn') }}</span>
-            <span class="font-semibold"> {{ formatDate(subStore.subscription.current_period_end) }}</span>
+            {{ " " }}<span class="font-semibold">{{ formatDate(subStore.subscription.current_period_end) }}</span>
+          </p>
+          <p v-if="nextPlan" class="text-sm text-gray-1000 mt-0.5" data-test="next-plan">
+            {{ t('billing.change.scheduled', { plan: nextPlan.name, interval: t(`billing.savedCard.${nextPlan.interval}`) }) }}
           </p>
           <p class="text-xs text-gray-700 mt-0.5">
             {{ t('billing.period.billingCurrency', { currency: subStore.subscription.billing_currency }) }}
             <template v-if="subStore.subscription.status !== 'cancelled'">
-              ·
+              <br>
               <span v-if="subStore.subscription.auto_renew" class="text-green-400">
                 {{ t('billing.autoRenew.onWith', { card: cardLabel ?? t('billing.autoRenew.card') }) }}
               </span>
@@ -420,8 +493,9 @@ function featureLabel(key: string, val: boolean | number | null): string {
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-4 shrink-0">
-        <template v-if="subStore.subscription.status === 'active' || subStore.subscription.status === 'past_due'">
+      <div v-if="canManage" class="flex flex-wrap items-center gap-x-4 gap-y-2 lg:shrink-0">
+        <button v-if="nextPlan" type="button" class="btn-ghost" :disabled="isKeeping" @click="keepCurrentPlan">{{ t('billing.change.keep', { plan: currentPlanName }) }}</button>
+        <template v-if="['active', 'past_due', 'cancelled'].includes(subStore.subscription.status)">
           <button
             v-if="subStore.subscription.auto_renew"
             @click="toggleAutoRenew(false)"
@@ -461,6 +535,8 @@ function featureLabel(key: string, val: boolean | number | null): string {
         </button>
       </div>
     </div>
+
+    <p v-if="subStore.subscription && !canManage" class="text-base text-gray-700">{{ t('billing.readOnly') }}</p>
 
     <!-- Tabs -->
     <div class="flex gap-1 bg-gray-200 border border-gray-400 rounded-xl p-1 w-fit">
@@ -561,9 +637,9 @@ function featureLabel(key: string, val: boolean | number | null): string {
 
           <!-- CTA -->
           <button
-            v-if="currentPlanSlug !== plan.slug"
-            @click="plan.is_free ? null : choosePlan(plan)"
-            :disabled="isInitializing || plan.is_free"
+            v-if="canManage && !isRunning(plan)"
+            @click="choosePlan(plan)"
+            :disabled="isInitializing || !!quotingSlug || !canChoose(plan)"
             :class="[
               'w-full py-2.5 rounded-lg text-sm font-semibold transition-colors mb-5',
               plan.slug === 'pro'
@@ -571,10 +647,10 @@ function featureLabel(key: string, val: boolean | number | null): string {
                 : 'bg-gray-400 hover:bg-gray-500 text-gray-1000 disabled:opacity-50',
             ]"
           >
-            <Icon v-if="isInitializing" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin inline mr-1.5" />
-            {{ plan.is_free ? t('billing.plan.downgradeFree') : t('billing.plan.upgradeTo', { name: plan.name }) }}
+            <Icon v-if="isInitializing || quotingSlug === plan.slug" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin inline mr-1.5" aria-hidden="true" />
+            {{ planButton(plan) }}
           </button>
-          <div v-else class="w-full py-2.5 rounded-lg text-sm text-center text-gray-700 border border-gray-500 mb-5 cursor-default">
+          <div v-else-if="isRunning(plan)" class="w-full py-2.5 rounded-lg text-sm text-center text-gray-700 border border-gray-500 mb-5 cursor-default">
             {{ t('billing.plan.current') }}
           </div>
 
@@ -677,9 +753,15 @@ function featureLabel(key: string, val: boolean | number | null): string {
       </div>
     </template>
 
+    <PlanChangeDialog
+      v-if="changePlan && quote"
+      :org-id="orgId" :plan="changePlan" :current-plan="currentPlanName" :interval="billingInterval" :currency="selectedCurrency" :quote="quote"
+      @close="changePlan = null" @add-card="setupCard" @done="planChanged"
+    />
+
     <SavedCardDialog
-      v-if="savedCardPlan && savedCard"
-      :org-id="orgId" :plan="savedCardPlan" :current-plan="subStore.subscription?.plan?.name ?? 'Starter'"
+      v-if="savedCardPlan && savedCard && quote"
+      :quote="quote" :org-id="orgId" :plan="savedCardPlan" :current-plan="currentPlanName"
       :interval="billingInterval" :currency="selectedCurrency" :card="savedCard"
       @close="savedCardPlan = null" @other-card="openCheckoutChoice(savedCardPlan)" @done="upgraded" @stale="reloadBilling"
     />
@@ -690,9 +772,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 max-w-md w-full space-y-4">
           <div>
             <h3 class="text-gray-1000 font-semibold text-sm">{{ t('billing.payMethod.title', { name: pendingPlan.name }) }}</h3>
-            <p class="text-gray-700 text-xs mt-0.5">
-              {{ billingInterval === 'annual' ? pendingPlan.prices[selectedCurrency].annual_display + ' / ' + t('billing.interval.annual').toLowerCase() : pendingPlan.prices[selectedCurrency].monthly_display + ' / ' + t('billing.interval.monthly').toLowerCase() }}
-            </p>
+            <PriceToday v-if="quote" class="mt-3" :quote="quote" :plan-name="pendingPlan.name" :current-plan="currentPlanName" :interval="billingInterval" />
           </div>
 
           <p v-if="otherCurrencyCard" class="text-base text-gray-900">{{ t('billing.savedCard.otherCurrency', { currency: otherCurrencyCard }) }}</p>

@@ -50,7 +50,7 @@ const period = computed(() => (d.value.period_from && d.value.period_to
   <div class="bottom slip">
     <p class="small mut">{{ t('document.slip') }}</p>
     <div class="slip-grid">
-      <div><b>{{ doc.to.company || doc.to.name }}</b><br>{{ t('document.invoiceWord') }} {{ doc.number }}<template v-if="d.account"><br>{{ t('document.account') }} {{ d.account }}</template><a v-if="doc.payUrl && !account.paidValue" :href="doc.payUrl" target="_blank" rel="noopener" :aria-label="t('document.payNow')"><PaperQr :value="doc.payUrl" :size="84" :label="t('document.scanToPay')" /></a></div>
+      <div><b>{{ doc.to.company || doc.to.name }}</b><br>{{ t('document.invoiceWord') }} {{ doc.number }}<template v-if="d.account"><br>{{ t('document.account') }} {{ d.account }}</template><a v-if="doc.payUrl" :href="doc.payUrl" target="_blank" rel="noopener" :aria-label="t('document.payNow')"><PaperQr :value="doc.payUrl" :size="84" :label="t('document.scanToPay')" /></a></div>
       <div><b>{{ t('document.iAmPaying') }}</b><p class="tick"><i></i><span>{{ t('document.fullAmount') }}</span><span>{{ account.owed }}</span></p><p class="tick"><i></i><span>{{ t('document.otherAmount') }}</span><u></u></p></div>
       <div><b>{{ t('document.payTo') }}</b><br>{{ doc.from.name }}<PaperBanks :doc="doc" stack /></div>
     </div>

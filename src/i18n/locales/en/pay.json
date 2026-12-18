@@ -37,5 +37,7 @@
   "moreItems": "{n} more on the invoice",
   "starting": "Opening checkout…",
   "slip": "{amount} received from {name}",
-  "openFailed": "We could not check this payment. Your card is not charged twice if you check again."
+  "openFailed": "We could not check this payment. Your card is not charged twice if you check again.",
+  "partPaid": "{paid} of {total} already paid",
+  "restOwed": "{amount} is still owed on this invoice."
 }

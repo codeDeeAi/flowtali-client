@@ -36,6 +36,20 @@ export interface IUpgradeResult {
   subscription: ISubscription
 }
 
+/** What a plan costs today. Amounts are in kobo or cents. */
+export interface IPlanQuote {
+  /** Starts at the next renewal: nothing is paid today. */
+  later: boolean
+  starts_at: string
+  currency: 'NGN' | 'USD'
+  price: number
+  /** Unused days of the current plan, taken off the price. */
+  credit: number
+  amount: number
+  needs_card: boolean
+  renews_at: string
+}
+
 export interface ISubscription {
   id: string
   status: 'trial' | 'active' | 'past_due' | 'cancelled' | 'expired'
@@ -49,6 +63,8 @@ export interface ISubscription {
   free_window_expired: boolean
   free_access_ends_at: string | null
   auto_renew: boolean
+  /** A cheaper plan that takes over at the next renewal. */
+  next_plan?: { slug: string; name: string; interval: 'monthly' | 'annual' } | null
   card: ISavedCard | null
   /** The card that can pay for an upgrade in each currency, without a checkout. */
   saved_cards?: Record<'NGN' | 'USD', ISavedCard | null>
@@ -88,10 +104,22 @@ export const SubscriptionService = {
   // payment_method: 'checkout' = one-off Paystack checkout (renew manually);
   // 'card' = card-only checkout whose saved card is auto-charged on renewal.
   initialize(orgId: string, payload: { plan: string; interval: 'monthly' | 'annual'; currency: 'NGN' | 'USD', redirect_url?: string, payment_method?: 'checkout' | 'card' }) {
-    return http.post<{ data: { payment_url: string; reference: string; amount: number; currency: string, redirect_url?: string } }>(
+    return http.post<{ data: { payment_url: string | null; reference: string | null; amount: number; currency: string, redirect_url?: string } }>(
       `/api/v1/orgs/${orgId}/subscription/initialize`,
       payload,
     )
+  },
+
+  quote(orgId: string, params: { plan: string; interval: 'monthly' | 'annual'; currency: 'NGN' | 'USD' }) {
+    return http.get<{ data: IPlanQuote }>(`/api/v1/orgs/${orgId}/subscription/quote`, { params })
+  },
+
+  changeAtRenewal(orgId: string, payload: { plan: string; interval: 'monthly' | 'annual' }) {
+    return http.post<{ data: ISubscription }>(`/api/v1/orgs/${orgId}/subscription/plan-change`, payload)
+  },
+
+  keepCurrentPlan(orgId: string) {
+    return http.delete<{ data: ISubscription }>(`/api/v1/orgs/${orgId}/subscription/plan-change`)
   },
 
   // Charges the saved card. The server sets the price and picks the card; the

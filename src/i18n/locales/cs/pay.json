@@ -37,5 +37,7 @@
   "moreItems": "Další položky na faktuře: {n}",
   "starting": "Otevírání platby…",
   "slip": "Přijato {amount}, plátce: {name}",
-  "openFailed": "Platbu se nepodařilo ověřit. Opakovaným ověřením vám nic znovu nestrhneme."
+  "openFailed": "Platbu se nepodařilo ověřit. Opakovaným ověřením vám nic znovu nestrhneme.",
+  "partPaid": "Již zaplaceno {paid} z {total}",
+  "restOwed": "Na této faktuře zbývá uhradit {amount}."
 }

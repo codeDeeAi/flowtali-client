@@ -39,7 +39,13 @@
     "save": "Save {pct}%",
     "downgradeFree": "Downgrade to Free",
     "upgradeTo": "Upgrade to {name}",
-    "current": "Current plan"
+    "current": "Current plan",
+    "switchTo": "Switch to {name}",
+    "startsLater": "Starts {date}",
+    "switchInterval": {
+      "monthly": "Switch to monthly",
+      "annual": "Switch to yearly"
+    }
   },
   "history": {
     "empty": "No billing history yet",
@@ -170,5 +176,23 @@
       "not_an_upgrade": "This change can’t be paid with the saved card.",
       "unavailable": "We couldn’t charge this card right now."
     }
+  },
+  "readOnly": "Only people who can change settings can change the plan or the card.",
+  "change": {
+    "credit": "Unused days on {plan}",
+    "later": "You’ve paid for {current} until {date}. {plan} starts that day, and nothing is charged today.",
+    "laterPrice": {
+      "monthly": "From then on you pay {price} a month.",
+      "annual": "From then on you pay {price} a year."
+    },
+    "needsCard": "Add a card first, so the new plan can start by itself. Then choose it again.",
+    "covered": "Your unused days cover the price, so there’s nothing to pay. {plan} starts now and runs until {date}.",
+    "keep": "Keep {plan}",
+    "saving": "Saving…",
+    "scheduled": "Changes to {plan}, {interval}, on that day",
+    "planned": "Your plan will change at the next renewal.",
+    "kept": "You’re keeping {plan}.",
+    "failed": "We couldn’t change your plan. Close this and try again.",
+    "quoteFailed": "We couldn’t work out the price. Please try again."
   }
 }

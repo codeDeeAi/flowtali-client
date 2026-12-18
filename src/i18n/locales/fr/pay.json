@@ -37,5 +37,7 @@
   "moreItems": "{n} de plus sur la facture",
   "starting": "Ouverture du paiement…",
   "slip": "{amount} reçus de {name}",
-  "openFailed": "Impossible de vérifier ce paiement. Vérifier à nouveau ne vous débitera pas une deuxième fois."
+  "openFailed": "Impossible de vérifier ce paiement. Vérifier à nouveau ne vous débitera pas une deuxième fois.",
+  "partPaid": "{paid} sur {total} déjà payés",
+  "restOwed": "Il reste {amount} à payer sur cette facture."
 }

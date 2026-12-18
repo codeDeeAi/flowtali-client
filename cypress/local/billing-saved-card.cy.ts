@@ -10,7 +10,11 @@ const subscription = (slug: string, name: string, saved = card) => ({
 const answer = (state: string, reason: string | null = null, slug = 'pro', name = 'Pro') =>
   ({ body: { data: { state, reason, reference: 'ft-sub-1', subscription: subscription(slug, name) } } })
 
-describe('upgrading with the saved card', () => {
+const quote = (over = {}) => ({ body: { data: {
+  later: false, starts_at: '2026-12-18T00:00:00Z', currency: 'NGN', price: 1800000, credit: 533333, amount: 1266667, needs_card: false, renews_at: '2027-01-18T00:00:00Z', ...over,
+} } })
+
+describe('changing plan', () => {
   beforeEach(() => {
     cy.session('ada-billing', () => {
       cy.visit('/signin')
@@ -21,6 +25,7 @@ describe('upgrading with the saved card', () => {
     })
     cy.intercept('GET', '**/subscription', { body: { data: subscription('pro', 'Pro') } })
     cy.intercept('POST', '**/subscription/initialize', { statusCode: 500, body: {} }).as('checkout')
+    cy.intercept('GET', '**/subscription/quote*', quote()).as('quote')
   })
 
   const choose = () => {
@@ -32,11 +37,12 @@ describe('upgrading with the saved card', () => {
     cy.intercept('POST', '**/subscription/upgrade', { ...answer('succeeded', null, 'business', 'Business'), delay: 600 }).as('pay')
     choose()
     cy.get('[role=dialog]').should('contain', 'Visa ending in 4081').and('contain', 'Business, monthly')
-    cy.get('[data-test=amount]').should('contain', '18,000.00')
+    cy.get('[data-test=amount]').should('contain', '12,666.67')
+    cy.get('[data-test=credit]').should('contain', 'Unused days on Pro').and('contain', '-₦5,333.33')
     cy.wait(500)
     cy.screenshot('saved-card-confirm', { capture: 'viewport' })
     cy.contains('[role=dialog] button', 'Pay ₦').dblclick()
-    cy.wait('@pay').its('request.body').should('deep.equal', { plan: 'business', interval: 'monthly', currency: 'NGN', confirmed_amount: 1800000, confirmed_last4: '4081' })
+    cy.wait('@pay').its('request.body').should('deep.equal', { plan: 'business', interval: 'monthly', currency: 'NGN', confirmed_amount: 1266667, confirmed_last4: '4081' })
     cy.contains('Subscription activated')
     cy.get('[role=dialog]').should('not.exist')
     cy.get('@pay.all').should('have.length', 1)
@@ -70,5 +76,66 @@ describe('upgrading with the saved card', () => {
     cy.contains('button', 'USD').click()
     cy.contains('button', 'Upgrade to Business').click()
     cy.contains('Your saved card pays in NGN')
+  })
+
+  it('plans a cheaper plan for the renewal and can undo it', () => {
+    const business = subscription('business', 'Business')
+    cy.intercept('GET', '**/subscription', { body: { data: business } })
+    cy.intercept('GET', '**/subscription/quote*', quote({ later: true, price: 800000, credit: 0, amount: 0, starts_at: business.current_period_end }))
+    cy.intercept('POST', '**/subscription/plan-change', { body: { data: { ...business, next_plan: { slug: 'pro', name: 'Pro', interval: 'monthly' } } } }).as('plan')
+    cy.intercept('DELETE', '**/subscription/plan-change', { body: { data: { ...business, next_plan: null } } }).as('undo')
+    cy.visit('/app/billing')
+    cy.contains('button', 'Switch to Pro', { timeout: 10000 }).click()
+    cy.get('[role=dialog]').should('contain', 'nothing is charged today').and('contain', '₦8,000.00 a month')
+    cy.wait(400)
+    cy.screenshot('plan-later', { capture: 'viewport' })
+    cy.contains('[role=dialog] button', 'Switch to Pro').click()
+    cy.wait('@plan').its('request.body').should('deep.equal', { plan: 'pro', interval: 'monthly' })
+    cy.get('[data-test=next-plan]').should('contain', 'Changes to Pro, monthly')
+    cy.contains('button', 'Starts').should('be.disabled')
+    cy.screenshot('plan-planned', { capture: 'viewport' })
+    cy.contains('button', 'Keep Business').click()
+    cy.wait('@undo')
+    cy.get('[data-test=next-plan]').should('not.exist')
+  })
+
+  it('needs no payment when unused days cover the price', () => {
+    cy.intercept('GET', '**/subscription/quote*', quote({ credit: 5333333, amount: 0, renews_at: '2027-03-17T00:00:00Z' }))
+    cy.intercept('POST', '**/subscription/initialize', { body: { data: { payment_url: null, reference: null, amount: 0, currency: 'NGN' } } }).as('free')
+    choose()
+    cy.get('[role=dialog]').should('contain', 'nothing to pay').and('contain', 'March 17, 2027')
+    cy.wait(400)
+    cy.screenshot('plan-covered', { capture: 'viewport' })
+    cy.contains('[role=dialog] button', 'Switch to Business').click()
+    cy.wait('@free')
+    cy.contains('Subscription activated')
+  })
+
+  it('shows the plan but no buttons to someone who can’t change settings', () => {
+    cy.intercept('GET', '**/api/v1/**', (req) => req.continue((res) => {
+      const strip = (o: unknown): void => {
+        if (!o || typeof o !== 'object') return
+        for (const [k, v] of Object.entries(o)) {
+          if (k === 'permissions' && Array.isArray(v)) (o as Record<string, unknown>)[k] = v.filter((p) => p !== 'settings.update')
+          else strip(v)
+        }
+      }
+      strip(res.body)
+    }))
+    cy.intercept('GET', '**/subscription', { body: { data: subscription('pro', 'Pro') } })
+    cy.visit('/app/billing', { onBeforeLoad: (win) => {
+      for (const store of [win.localStorage, win.sessionStorage]) {
+        for (const key of Object.keys(store)) {
+          const v = store.getItem(key)
+          if (v?.includes('settings.update')) store.setItem(key, v.replaceAll('"settings.update"', '"x"'))
+        }
+      }
+    } })
+    cy.contains('Only people who can change settings', { timeout: 10000 })
+    cy.contains('Business')
+    cy.contains('button', 'Upgrade to').should('not.exist')
+    cy.contains('button', 'Cancel plan').should('not.exist')
+    cy.contains('button', 'Change card').should('not.exist')
+    cy.screenshot('billing-read-only', { capture: 'viewport' })
   })
 })

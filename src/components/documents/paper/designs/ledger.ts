@@ -6,8 +6,8 @@ export function ledger(doc: PaperDoc, paymentTitle: string) {
     ...doc.lines.map(l => ({ date: l.date, title: l.title, detail: [l.detail, l.qty === '1' ? '' : `${l.qty} × ${l.rate}`].filter(Boolean).join('\n'), value: l.value })),
     ...doc.payments.map(p => ({ date: p.date ?? '', title: paymentTitle, detail: '', value: -p.amount })),
   ].map((e, i) => ({ ...e, i }))
-  // Undated charges come last, in the order they were typed.
-  entries.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.i - b.i)
+  // Undated charges come first, in the order they were typed, so a payment never precedes what it paid for.
+  entries.sort((a, b) => a.date.localeCompare(b.date) || a.i - b.i)
   let balance = 0
   const rows = entries.map(e => {
     balance += e.value

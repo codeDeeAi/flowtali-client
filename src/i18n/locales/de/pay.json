@@ -37,5 +37,7 @@
   "moreItems": "{n} weitere auf der Rechnung",
   "starting": "Zahlung wird geöffnet…",
   "slip": "{amount} erhalten von {name}",
-  "openFailed": "Die Zahlung konnte nicht geprüft werden. Erneutes Prüfen belastet Sie nicht noch einmal."
+  "openFailed": "Die Zahlung konnte nicht geprüft werden. Erneutes Prüfen belastet Sie nicht noch einmal.",
+  "partPaid": "{paid} von {total} bereits bezahlt",
+  "restOwed": "Auf dieser Rechnung sind noch {amount} offen."
 }

@@ -39,7 +39,13 @@
     "save": "Ušetřete {pct} %",
     "downgradeFree": "Přejít na Zdarma",
     "upgradeTo": "Upgradovat na {name}",
-    "current": "Aktuální plán"
+    "current": "Aktuální plán",
+    "switchTo": "Přejít na {name}",
+    "startsLater": "Začíná {date}",
+    "switchInterval": {
+      "monthly": "Přejít na měsíční platby",
+      "annual": "Přejít na roční platby"
+    }
   },
   "history": {
     "empty": "Zatím žádná historie plateb",
@@ -170,5 +176,23 @@
       "not_an_upgrade": "Tuto změnu nelze zaplatit uloženou kartou.",
       "unavailable": "Tuto kartu se teď nepodařilo zatížit."
     }
+  },
+  "readOnly": "Tarif a kartu mohou měnit jen lidé, kteří smějí upravovat nastavení.",
+  "change": {
+    "credit": "Nevyužité dny tarifu {plan}",
+    "later": "Tarif {current} máte zaplacený do {date}. Ten den začne {plan} a dnes nic nestrhneme.",
+    "laterPrice": {
+      "monthly": "Od té doby budete platit {price} měsíčně.",
+      "annual": "Od té doby budete platit {price} ročně."
+    },
+    "needsCard": "Nejdřív přidejte kartu, aby nový tarif mohl začít sám. Pak ho vyberte znovu.",
+    "covered": "Nevyužité dny pokryjí celou cenu, takže nic neplatíte. {plan} začíná teď a platí do {date}.",
+    "keep": "Ponechat {plan}",
+    "saving": "Ukládáme…",
+    "scheduled": "Ten den se změní na {plan}, {interval}",
+    "planned": "Tarif se změní při příštím obnovení.",
+    "kept": "Zůstává vám {plan}.",
+    "failed": "Tarif se nepodařilo změnit. Zavřete okno a zkuste to znovu.",
+    "quoteFailed": "Cenu se nepodařilo spočítat. Zkuste to prosím znovu."
   }
 }
