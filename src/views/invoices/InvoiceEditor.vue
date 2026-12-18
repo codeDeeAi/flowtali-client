@@ -1347,7 +1347,7 @@ const handleSaveDraft = () => handleSave('draft')
                   <div class="relative">
                     <input type="checkbox" v-model="form.showWatermark" class="sr-only" />
                     <div :class="['w-8 h-4 rounded-full transition-colors', form.showWatermark ? 'bg-green-700' : 'bg-gray-500']"></div>
-                    <div :class="['absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all', form.showWatermark ? 'left-4' : 'left-0.5']"></div>
+                    <div :class="['absolute top-0.5 w-3 h-3 rounded-full transition-all', form.showWatermark ? 'left-4 bg-bg-100' : 'left-0.5 bg-white']"></div>
                   </div>
                 </label>
               </div>
@@ -1366,7 +1366,7 @@ const handleSaveDraft = () => handleSave('draft')
                     <div class="relative">
                       <input type="checkbox" v-model="(form as any)[field.key]" class="sr-only" />
                       <div :class="['w-8 h-4 rounded-full transition-colors', (form as any)[field.key] ? 'bg-green-700' : 'bg-gray-500']"></div>
-                      <div :class="['absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all', (form as any)[field.key] ? 'left-4' : 'left-0.5']"></div>
+                      <div :class="['absolute top-0.5 w-3 h-3 rounded-full transition-all', (form as any)[field.key] ? 'left-4 bg-bg-100' : 'left-0.5 bg-white']"></div>
                     </div>
                   </label>
                 </div>

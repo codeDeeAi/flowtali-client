@@ -1,12 +1,12 @@
 {
   "title": "Settings",
-  "subtitle": "Organization and account configuration",
+  "subtitle": "How your organization works in Flowtali, and what we tell you about.",
   "tabs": {
     "general": "General",
     "ai": "AI",
     "notifications": "Notifications",
     "security": "Security",
-    "api": "API & Integrations"
+    "api": "API keys"
   },
   "general": {
     "orgDetails": "Organization Details",
@@ -29,7 +29,10 @@
     "paymentTerms": "Payment Terms",
     "defaultTaxRate": "Default Tax Rate (%)",
     "saveChanges": "Save Changes",
-    "saved": "Saved"
+    "saved": "Saved",
+    "logoTitle": "Logo",
+    "orgHint": "The name your team and clients see.",
+    "invoiceHint": "New invoices start with these. You can change them on each one."
   },
   "notifications": {
     "title": "Notification Preferences",
@@ -67,7 +70,9 @@
     "email": "Email",
     "inApp": "In-app",
     "save": "Save Preferences",
-    "saved": "Saved"
+    "saved": "Saved",
+    "hint": "These choices are yours alone. They don't affect your team.",
+    "event": "Tell me about"
   },
   "security": {
     "title": "Security Settings",
@@ -80,11 +85,32 @@
   },
   "api": {
     "title": "API Keys",
-    "generateKey": "Generate Key",
-    "planNote": "API access is available on Pro and Business plans",
-    "planDesc": "Use API keys to integrate Flowtali with your own systems and automate workflows.",
-    "active": "Active",
-    "lastUsed": "Last used {when}",
-    "revoke": "Revoke"
+    "text": "Create, revoke and delete API keys in Org Preferences. Use them to embed Flowtali in your own product.",
+    "manage": "Manage API keys",
+    "docs": "Read the embed guide"
+  },
+  "loadFailed": "Your settings could not be loaded, so nothing can be changed yet.",
+  "retry": "Try again",
+  "saving": "Saving…",
+  "saveFailed": "Your changes were not saved. Please try again.",
+  "logoFailed": "The logo could not be updated. Use a PNG, JPG or WebP up to 2 MB.",
+  "readOnly": "You can view these settings. Ask an admin to change them.",
+  "industries": {
+    "design": "Design and creative",
+    "tech": "Technology",
+    "finance": "Finance",
+    "consulting": "Consulting",
+    "marketing": "Marketing",
+    "legal": "Legal",
+    "health": "Healthcare",
+    "education": "Education",
+    "other": "Other"
+  },
+  "sizes": {
+    "one": "Just me"
+  },
+  "terms": {
+    "receipt": "Due on receipt",
+    "days": "{n} days"
   }
 }

@@ -1,11 +1,11 @@
 {
   "title": "Nastavení",
-  "subtitle": "Konfigurace organizace a účtu",
+  "subtitle": "Jak vaše organizace ve Flowtali funguje a o čem vás informujeme.",
   "tabs": {
     "general": "Obecné",
     "notifications": "Oznámení",
     "security": "Zabezpečení",
-    "api": "API a integrace",
+    "api": "Klíče API",
     "ai": "AI"
   },
   "general": {
@@ -29,7 +29,10 @@
     "paymentTerms": "Platební podmínky",
     "defaultTaxRate": "Výchozí sazba daně (%)",
     "saveChanges": "Uložit změny",
-    "saved": "Uloženo"
+    "saved": "Uloženo",
+    "logoTitle": "Logo",
+    "orgHint": "Název, který vidí váš tým a klienti.",
+    "invoiceHint": "S těmito hodnotami začínají nové faktury. U každé je můžete změnit."
   },
   "notifications": {
     "title": "Předvolby oznámení",
@@ -67,7 +70,9 @@
     "email": "E-mail",
     "inApp": "V aplikaci",
     "save": "Uložit předvolby",
-    "saved": "Uloženo"
+    "saved": "Uloženo",
+    "hint": "Tato volba platí jen pro vás, ne pro váš tým.",
+    "event": "Informovat o"
   },
   "security": {
     "title": "Nastavení zabezpečení",
@@ -80,11 +85,32 @@
   },
   "api": {
     "title": "API klíče",
-    "generateKey": "Vygenerovat klíč",
-    "planNote": "Přístup k API je dostupný v plánech Pro a Business",
-    "planDesc": "Používejte API klíče k integraci Flowtali s vlastními systémy a automatizaci pracovních postupů.",
-    "active": "Aktivní",
-    "lastUsed": "Naposledy použito {when}",
-    "revoke": "Odvolat"
+    "text": "Klíče API vytvoříte, zneplatníte a smažete v předvolbách organizace. Slouží k vložení Flowtali do vašeho produktu.",
+    "manage": "Spravovat klíče API",
+    "docs": "Přečíst si návod k vložení"
+  },
+  "loadFailed": "Nastavení se nepodařilo načíst, zatím proto nelze nic změnit.",
+  "retry": "Zkusit znovu",
+  "saving": "Ukládání…",
+  "saveFailed": "Změny se neuložily. Zkuste to prosím znovu.",
+  "logoFailed": "Logo se nepodařilo změnit. Použijte PNG, JPG nebo WebP do 2 MB.",
+  "readOnly": "Toto nastavení můžete jen zobrazit. O změnu požádejte správce.",
+  "industries": {
+    "design": "Design a kreativa",
+    "tech": "Technologie",
+    "finance": "Finance",
+    "consulting": "Poradenství",
+    "marketing": "Marketing",
+    "legal": "Právo",
+    "health": "Zdravotnictví",
+    "education": "Vzdělávání",
+    "other": "Jiné"
+  },
+  "sizes": {
+    "one": "Jen já"
+  },
+  "terms": {
+    "receipt": "Splatné ihned",
+    "days": "{n} dní"
   }
 }

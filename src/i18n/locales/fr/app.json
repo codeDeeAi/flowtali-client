@@ -109,5 +109,12 @@
     "text": "Une courte visite montre où se trouvent vos factures, clients et paiements. Elle dure environ une minute.",
     "start": "Faire la visite",
     "skip": "Plus tard"
+  },
+  "inbox": {
+    "title": "Notifications",
+    "unread": "Notifications, {count} non lues",
+    "new": "Nouvelles : {count}",
+    "markAll": "Tout marquer comme lu",
+    "empty": "Aucune notification pour l'instant"
   }
 }

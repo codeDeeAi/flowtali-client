@@ -132,7 +132,7 @@ function isActive(to: string) {
   <!-- Sidebar: fixed overlay on mobile, static in flex on desktop -->
   <aside
     :class="[
-      'flex flex-col bg-bg-200 shrink-0 transition-[width] duration-200 relative md:m-3 md:mr-0 md:rounded-xl',
+      'flex flex-col bg-bg-200 shrink-0 transition-[width] duration-200 relative md:m-3 md:rounded-xl',
       'fixed md:relative inset-y-0 left-0 z-30',
       mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0 hidden md:flex',
       collapsed ? 'w-[68px]' : 'w-[248px]',

@@ -127,7 +127,7 @@ const clients = computed(() => {
   return top
 })
 const clientChart = computed(() => ({
-  grid: { left: 0, right: 96, top: 0, bottom: 0, containLabel: true },
+  grid: { left: 0, right: 96, top: 0, bottom: 6, containLabel: true },
   xAxis: { type: 'value', show: false },
   yAxis: { type: 'category', inverse: true, data: clients.value.map(c => c.name), ...axis.value, axisLabel: { color: ink.value.ink, fontSize: 16, margin: 14, width: 150, overflow: 'truncate' } },
   tooltip: { trigger: 'item', formatter: (a: Hit) => tipHead(a.name) + tipRow(t('analytics.paidYou'), money(a.value)) + tipRow(t('analytics.share'), `${Math.round((a.value / Math.max(clients.value.reduce((x, c) => x + c.value, 0), 1)) * 100)}%`) },
@@ -141,7 +141,7 @@ const clientChart = computed(() => ({
 const sentChart = computed(() => {
   const hi = Math.max(...months.value.map(m => m.invoices))
   return {
-    grid: { left: 0, right: 4, top: 26, bottom: 0, containLabel: true },
+    grid: { left: 0, right: 4, top: 26, bottom: 6, containLabel: true },
     xAxis: { type: 'category', data: months.value.map(m => (span.value > 6 ? m.narrow + '\u200b'.repeat(m.date.getMonth()) : m.short)), ...axis.value, axisLabel: { ...axis.value.axisLabel, interval: 0, hideOverlap: false } },
     yAxis: { ...values.value, splitNumber: 3, minInterval: 1 },
     tooltip: {

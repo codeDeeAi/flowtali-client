@@ -109,5 +109,12 @@
     "text": "Krátká prohlídka ukáže, kde najdete faktury, klienty a platby. Trvá asi minutu.",
     "start": "Spustit prohlídku",
     "skip": "Teď ne"
+  },
+  "inbox": {
+    "title": "Oznámení",
+    "unread": "Oznámení, nepřečtená: {count}",
+    "new": "Nové: {count}",
+    "markAll": "Označit vše jako přečtené",
+    "empty": "Zatím žádná oznámení"
   }
 }

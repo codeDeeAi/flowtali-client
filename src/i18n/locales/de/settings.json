@@ -1,11 +1,11 @@
 {
   "title": "Einstellungen",
-  "subtitle": "Organisations- und Kontokonfiguration",
+  "subtitle": "Wie Ihre Organisation in Flowtali arbeitet und worüber wir Sie informieren.",
   "tabs": {
     "general": "Allgemein",
     "notifications": "Benachrichtigungen",
     "security": "Sicherheit",
-    "api": "API & Integrationen",
+    "api": "API-Schlüssel",
     "ai": "AI"
   },
   "general": {
@@ -29,7 +29,10 @@
     "paymentTerms": "Zahlungsbedingungen",
     "defaultTaxRate": "Standard-Steuersatz (%)",
     "saveChanges": "Änderungen speichern",
-    "saved": "Gespeichert"
+    "saved": "Gespeichert",
+    "logoTitle": "Logo",
+    "orgHint": "Der Name, den Ihr Team und Ihre Kunden sehen.",
+    "invoiceHint": "Damit beginnen neue Rechnungen. Sie können die Werte in jeder Rechnung ändern."
   },
   "notifications": {
     "title": "Benachrichtigungseinstellungen",
@@ -67,7 +70,9 @@
     "email": "E-Mail",
     "inApp": "In-App",
     "save": "Einstellungen speichern",
-    "saved": "Gespeichert"
+    "saved": "Gespeichert",
+    "hint": "Diese Auswahl gilt nur für Sie, nicht für Ihr Team.",
+    "event": "Benachrichtigen über"
   },
   "security": {
     "title": "Sicherheitseinstellungen",
@@ -80,11 +85,32 @@
   },
   "api": {
     "title": "API-Schlüssel",
-    "generateKey": "Schlüssel generieren",
-    "planNote": "API-Zugriff ist in den Plänen Pro und Business verfügbar",
-    "planDesc": "Verwenden Sie API-Schlüssel, um Flowtali in Ihre eigenen Systeme zu integrieren und Arbeitsabläufe zu automatisieren.",
-    "active": "Aktiv",
-    "lastUsed": "Zuletzt verwendet {when}",
-    "revoke": "Widerrufen"
+    "text": "API-Schlüssel erstellen, widerrufen und löschen Sie in den Organisationseinstellungen. Damit betten Sie Flowtali in Ihr eigenes Produkt ein.",
+    "manage": "API-Schlüssel verwalten",
+    "docs": "Anleitung zum Einbetten lesen"
+  },
+  "loadFailed": "Ihre Einstellungen konnten nicht geladen werden. Änderungen sind daher noch nicht möglich.",
+  "retry": "Erneut versuchen",
+  "saving": "Wird gespeichert…",
+  "saveFailed": "Ihre Änderungen wurden nicht gespeichert. Bitte versuchen Sie es erneut.",
+  "logoFailed": "Das Logo konnte nicht geändert werden. Verwenden Sie PNG, JPG oder WebP bis 2 MB.",
+  "readOnly": "Sie können diese Einstellungen ansehen. Für Änderungen wenden Sie sich an einen Admin.",
+  "industries": {
+    "design": "Design und Kreatives",
+    "tech": "Technologie",
+    "finance": "Finanzen",
+    "consulting": "Beratung",
+    "marketing": "Marketing",
+    "legal": "Recht",
+    "health": "Gesundheitswesen",
+    "education": "Bildung",
+    "other": "Andere"
+  },
+  "sizes": {
+    "one": "Nur ich"
+  },
+  "terms": {
+    "receipt": "Sofort fällig",
+    "days": "{n} Tage"
   }
 }

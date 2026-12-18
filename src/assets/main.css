@@ -1,6 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/overpass/index.css';
-@import '@fontsource-variable/overpass-mono/index.css';
+@import './overpass.css';
 
 /* ═══════════════════════════════════════════
    Flowtali design tokens: paper on a desk.
@@ -349,7 +348,7 @@ h1, h2, h3 {
 .status-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 12px 2px;
+  padding: 3px 12px;
   border-radius: var(--radius-full);
   font-size: 14px;
   line-height: 18px;
@@ -412,7 +411,7 @@ h1, h2, h3 {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 10px 20px 9px;
+  padding: 10px 20px;
   border: 0;
   border-radius: var(--radius-full);
   font-family: var(--font-sans);
@@ -471,7 +470,7 @@ h1, h2, h3 {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 22px;
-  padding: 10px 14px 9px;
+  padding: 10px 14px;
   transition: border-color 0.15s;
 }
 @layer components {
@@ -485,7 +484,7 @@ h1, h2, h3 {
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 22px;
-    padding: 10px 14px 9px;
+    padding: 10px 14px;
     transition: border-color 0.15s;
   }
 }

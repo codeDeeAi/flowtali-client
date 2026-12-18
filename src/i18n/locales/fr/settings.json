@@ -1,11 +1,11 @@
 {
   "title": "Paramètres",
-  "subtitle": "Configuration de l'organisation et du compte",
+  "subtitle": "Le fonctionnement de votre organisation dans Flowtali et ce dont nous vous informons.",
   "tabs": {
     "general": "Général",
     "notifications": "Notifications",
     "security": "Sécurité",
-    "api": "API et intégrations",
+    "api": "Clés API",
     "ai": "AI"
   },
   "general": {
@@ -29,7 +29,10 @@
     "paymentTerms": "Conditions de paiement",
     "defaultTaxRate": "Taux de taxe par défaut (%)",
     "saveChanges": "Enregistrer les modifications",
-    "saved": "Enregistré"
+    "saved": "Enregistré",
+    "logoTitle": "Logo",
+    "orgHint": "Le nom que voient votre équipe et vos clients.",
+    "invoiceHint": "Les nouvelles factures commencent avec ces valeurs. Vous pouvez les modifier sur chacune."
   },
   "notifications": {
     "title": "Préférences de notification",
@@ -67,7 +70,9 @@
     "email": "E-mail",
     "inApp": "In-app",
     "save": "Enregistrer les préférences",
-    "saved": "Enregistré"
+    "saved": "Enregistré",
+    "hint": "Ces choix ne concernent que vous, pas votre équipe.",
+    "event": "M'informer de"
   },
   "security": {
     "title": "Paramètres de sécurité",
@@ -80,11 +85,32 @@
   },
   "api": {
     "title": "Clés API",
-    "generateKey": "Générer une clé",
-    "planNote": "L'accès à l'API est disponible sur les forfaits Pro et Business",
-    "planDesc": "Utilisez des clés API pour intégrer Flowtali à vos propres systèmes et automatiser vos flux de travail.",
-    "active": "Actif",
-    "lastUsed": "Dernière utilisation {when}",
-    "revoke": "Révoquer"
+    "text": "Créez, révoquez et supprimez vos clés API dans les préférences de l'organisation. Elles servent à intégrer Flowtali dans votre produit.",
+    "manage": "Gérer les clés API",
+    "docs": "Lire le guide d'intégration"
+  },
+  "loadFailed": "Vos paramètres n'ont pas pu être chargés. Aucune modification n'est possible pour l'instant.",
+  "retry": "Réessayer",
+  "saving": "Enregistrement…",
+  "saveFailed": "Vos modifications n'ont pas été enregistrées. Veuillez réessayer.",
+  "logoFailed": "Le logo n'a pas pu être modifié. Utilisez un PNG, JPG ou WebP de 2 Mo maximum.",
+  "readOnly": "Vous pouvez consulter ces paramètres. Demandez à un administrateur de les modifier.",
+  "industries": {
+    "design": "Design et création",
+    "tech": "Technologie",
+    "finance": "Finance",
+    "consulting": "Conseil",
+    "marketing": "Marketing",
+    "legal": "Juridique",
+    "health": "Santé",
+    "education": "Éducation",
+    "other": "Autre"
+  },
+  "sizes": {
+    "one": "Moi uniquement"
+  },
+  "terms": {
+    "receipt": "Payable à réception",
+    "days": "{n} jours"
   }
 }

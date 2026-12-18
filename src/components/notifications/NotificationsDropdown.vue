@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
 import { NotificationInboxService, type IInboxNotification } from '@/services/notification-inbox.service'
 
+const { t, locale } = useI18n()
 const authStore = useAuthStore()
 const orgId     = computed(() => authStore.getCurrentOrganization?.id ?? '')
 
@@ -38,15 +40,15 @@ function meta(type: string) {
 // ─── Time formatting ──────────────────────────────────────────────────────────
 
 function timeAgo(iso: string): string {
-  const diff = Date.now() - new Date(iso).getTime()
-  const m    = Math.floor(diff / 60_000)
-  if (m < 1)  return 'just now'
-  if (m < 60) return `${m}m ago`
-  const h = Math.floor(m / 60)
-  if (h < 24) return `${h}h ago`
-  const d = Math.floor(h / 24)
-  if (d < 30) return `${d}d ago`
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60_000)
+  const ago = new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' })
+  if (minutes < 1) return ago.format(0, 'second')
+  if (minutes < 60) return ago.format(-minutes, 'minute')
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return ago.format(-hours, 'hour')
+  const days = Math.floor(hours / 24)
+  if (days < 30) return ago.format(-days, 'day')
+  return new Date(iso).toLocaleDateString(locale.value, { month: 'short', day: 'numeric' })
 }
 
 // ─── Data loading ─────────────────────────────────────────────────────────────
@@ -116,18 +118,18 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
   <div ref="dropdownRef" class="relative">
     <!-- Bell button -->
     <button
-      class="relative flex items-center justify-center w-8 h-8 rounded-full text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+      class="relative flex items-center justify-center w-11 h-11 rounded-full text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
       @click="onOpen"
-      aria-label="Notifications"
+      :aria-label="unreadCount ? t('app.inbox.unread', { count: unreadCount }) : t('app.inbox.title')"
+      :aria-expanded="open"
     >
-      <Icon icon="lucide:bell" class="w-4 h-4" />
+      <Icon icon="lucide:bell" class="w-5 h-5" aria-hidden="true" />
       <!-- Unread badge -->
       <span
         v-if="unreadCount > 0"
-        class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-green-700 text-bg-100 text-xs font-bold leading-none px-0.5"
-      >
-        {{ unreadCount > 99 ? '99+' : unreadCount }}
-      </span>
+        class="absolute top-0.5 left-[22px] min-w-5 h-5 px-[5px] grid place-items-center rounded-full bg-green-700 text-bg-100 text-[12px] font-bold leading-none tabular-nums"
+        aria-hidden="true"
+      >{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
     </button>
 
     <!-- Dropdown panel -->
@@ -141,22 +143,20 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
     >
       <div
         v-if="open"
-        class="absolute right-0 top-full mt-2 w-80 bg-gray-200 border border-gray-400 rounded-xl shadow-2xl z-50 overflow-hidden origin-top-right"
+        class="absolute right-0 top-full mt-2 w-[min(380px,calc(100vw-32px))] max-sm:-right-12 bg-gray-200 border border-gray-400 rounded-xl shadow-2xl z-50 overflow-hidden origin-top-right"
       >
         <!-- Header -->
-        <div class="flex items-center justify-between px-4 py-3 border-b border-gray-400">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 min-h-14 px-4 py-1 border-b border-gray-400">
           <div class="flex items-center gap-2">
-            <span class="text-sm font-semibold text-gray-1000">Notifications</span>
-            <span v-if="unreadCount > 0" class="text-xs font-bold bg-green-700/15 text-green-700 px-1.5 py-0.5 rounded-full">
-              {{ unreadCount }} new
-            </span>
+            <span class="text-base font-bold text-gray-1000">{{ t('app.inbox.title') }}</span>
+            <span v-if="unreadCount > 0" class="inline-flex items-center min-h-6 px-2.5 rounded-full bg-gray-400 text-gray-1000 text-sm font-semibold leading-none">{{ t('app.inbox.new', { count: unreadCount }) }}</span>
           </div>
           <button
             v-if="unreadCount > 0"
-            class="text-xs text-gray-700 hover:text-gray-1000 transition-colors"
+            class="min-h-11 text-sm font-semibold text-gray-1000 underline underline-offset-4"
             @click="markAllRead"
           >
-            Mark all read
+            {{ t('app.inbox.markAll') }}
           </button>
         </div>
 
@@ -170,7 +170,7 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
           <!-- Empty -->
           <div v-else-if="notifications.length === 0" class="flex flex-col items-center justify-center py-10 gap-2 text-gray-700">
             <Icon icon="lucide:bell-off" class="w-8 h-8 opacity-40" />
-            <span class="text-xs">No notifications yet</span>
+            <span class="text-sm">{{ t('app.inbox.empty') }}</span>
           </div>
 
           <!-- Items -->
@@ -192,11 +192,11 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
 
             <!-- Text -->
             <div class="flex-1 min-w-0">
-              <div class="text-xs font-medium text-gray-1000 leading-snug" :class="{ 'font-semibold': !n.read_at }">
+              <div class="text-sm font-medium text-gray-1000 leading-snug" :class="{ 'font-semibold': !n.read_at }">
                 {{ n.title }}
               </div>
-              <div v-if="n.body" class="text-xs text-gray-700 mt-0.5 truncate">{{ n.body }}</div>
-              <div class="text-xs text-gray-700 mt-1">{{ timeAgo(n.created_at) }}</div>
+              <div v-if="n.body" class="text-sm text-gray-700 mt-0.5 truncate">{{ n.body }}</div>
+              <div class="text-sm text-gray-700 mt-1">{{ timeAgo(n.created_at) }}</div>
             </div>
 
             <!-- Unread dot -->

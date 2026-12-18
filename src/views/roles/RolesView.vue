@@ -400,7 +400,7 @@ const handleDelete = async () => {
                       :class="['relative w-10 h-5 rounded-full overflow-hidden transition-colors duration-200 shrink-0 mt-0.5 focus-visible:outline-2', createForm.permissions.has(perm.identifier) ? 'bg-green-700' : 'bg-gray-500 border border-gray-500']"
                       @click="togglePerm(createForm.permissions, perm.identifier)"
                     >
-                      <span :class="['absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform duration-200', createForm.permissions.has(perm.identifier) ? 'translate-x-5' : 'translate-x-0']" />
+                      <span :class="['absolute top-0.5 left-0.5 w-4 h-4 rounded-full transition-transform duration-200', createForm.permissions.has(perm.identifier) ? 'translate-x-5 bg-bg-100' : 'translate-x-0 bg-white']" />
                     </button>
                   </div>
                 </div>
@@ -496,7 +496,7 @@ const handleDelete = async () => {
                       :class="['relative w-10 h-5 rounded-full overflow-hidden transition-colors duration-200 shrink-0 mt-0.5 focus-visible:outline-2', editForm.permissions.has(perm.identifier) ? 'bg-green-700' : 'bg-gray-500 border border-gray-500']"
                       @click="togglePerm(editForm.permissions, perm.identifier)"
                     >
-                      <span :class="['absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform duration-200', editForm.permissions.has(perm.identifier) ? 'translate-x-5' : 'translate-x-0']" />
+                      <span :class="['absolute top-0.5 left-0.5 w-4 h-4 rounded-full transition-transform duration-200', editForm.permissions.has(perm.identifier) ? 'translate-x-5 bg-bg-100' : 'translate-x-0 bg-white']" />
                     </button>
                   </div>
                 </div>

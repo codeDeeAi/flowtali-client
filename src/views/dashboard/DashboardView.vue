@@ -96,7 +96,7 @@ const chartTitle = computed(() => {
   return best.value === months.value.length - 1 ? t('dashboard.chart.bestNow', { month: m.long }) : t('dashboard.chart.best', { month: m.long })
 })
 const chart = computed(() => ({
-  grid: { left: 0, right: 0, top: 28, bottom: 0, containLabel: true },
+  grid: { left: 0, right: 0, top: 28, bottom: 6, containLabel: true },
   xAxis: { type: 'category', data: months.value.map(m => m.short), axisLine: { show: true, lineStyle: { color: ink.value.grid } }, axisTick: { show: false }, axisLabel: { color: ink.value.ink, fontSize: 15, interval: 0 } },
   yAxis: { type: 'value', show: false },
   tooltip: {

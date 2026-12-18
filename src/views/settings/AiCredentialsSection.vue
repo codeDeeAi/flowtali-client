@@ -125,18 +125,11 @@ onMounted(load)
 
 <template>
   <div>
-    <!-- Section header -->
-    <div class="flex items-center gap-2 mb-1">
-      <Icon icon="lucide:sparkles" class="w-4 h-4 text-green-700" />
-      <h2 class="text-sm font-semibold text-gray-1000">
-        {{ t('ai.settings.title') }}
-        <span class="font-normal text-gray-700">{{ t('ai.settings.titleTag') }}</span>
-      </h2>
-    </div>
-    <p class="text-xs text-gray-800 mb-4">{{ t('ai.settings.subtitle') }}</p>
+    <h2 class="text-2xl font-extrabold tracking-tight">{{ t('ai.settings.title') }}</h2>
+    <p class="mt-1 mb-5 max-w-[65ch] text-base text-gray-700">{{ t('ai.settings.subtitle') }}</p>
 
     <!-- Loading skeleton -->
-    <div v-if="loading" class="bg-gray-200 border border-gray-400 rounded-2xl p-5 space-y-3">
+    <div v-if="loading" class="bg-gray-200 rounded-xl p-5 space-y-3">
       <div class="h-10 rounded-xl bg-gray-300/60 animate-pulse"></div>
       <div class="grid grid-cols-3 gap-2">
         <div class="h-16 rounded-xl bg-gray-300/60 animate-pulse"></div>
@@ -147,49 +140,49 @@ onMounted(load)
     </div>
 
     <!-- Failed to load provider catalog -->
-    <div v-else-if="loadError" class="bg-gray-200 border border-gray-400 rounded-2xl p-6 text-center">
+    <div v-else-if="loadError" class="bg-gray-200 rounded-xl p-6 text-center">
       <Icon icon="lucide:wifi-off" class="w-6 h-6 text-gray-700 mx-auto mb-2" />
-      <p class="text-xs text-gray-1000 font-medium">{{ t('ai.settings.loadError') }}</p>
-      <p class="text-[11.5px] text-gray-700 mt-1">{{ t('ai.settings.loadErrorHint') }}</p>
-      <button type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-xs px-4 py-1.5 mt-4" @click="load">
-        <Icon icon="lucide:refresh-cw" class="w-3.5 h-3.5" />
+      <p class="text-sm text-gray-1000 font-medium">{{ t('ai.settings.loadError') }}</p>
+      <p class="text-sm text-gray-700 mt-1">{{ t('ai.settings.loadErrorHint') }}</p>
+      <button type="button" class="btn-ghost" @click="load">
+        <Icon icon="lucide:refresh-cw" class="w-5 h-5" />
         {{ t('ai.settings.retry') }}
       </button>
     </div>
 
-    <div v-else class="bg-gray-200 border border-gray-400 rounded-2xl p-5">
+    <div v-else class="bg-gray-200 rounded-xl p-5 sm:p-6">
       <!-- Encryption reassurance — always visible -->
-      <div class="flex items-start gap-2.5 rounded-xl bg-green-700/5 border border-green-700/20 p-3 mb-5">
+      <div class="flex items-start gap-2.5 rounded-xl bg-gray-100 p-4 mb-5">
         <Icon icon="lucide:shield-check" class="w-4 h-4 text-green-700 mt-0.5 flex-shrink-0" />
-        <p class="text-[11.5px] leading-relaxed text-gray-900">
+        <p class="text-sm leading-relaxed text-gray-900">
           {{ t('ai.settings.encryptionNote', { org: orgName }) }}
         </p>
       </div>
 
       <!-- Connected state -->
       <div v-if="isConnected && !showForm" class="space-y-4">
-        <div class="flex items-center justify-between gap-3 rounded-xl bg-gray-100 border border-gray-400 p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-100 border border-gray-400 p-3.5">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-lg bg-gray-300 flex items-center justify-center flex-shrink-0">
               <Icon :icon="providerIcon(credential!.provider)" class="w-4 h-4 text-gray-1000" />
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-medium text-gray-1000">{{ providerMeta?.label }}</span>
-                <span class="inline-flex items-center gap-1 text-xs text-green-800 bg-green-700/10 px-1.5 py-0.5 rounded-full">
+                <span class="text-sm font-medium text-gray-1000">{{ providerMeta?.label }}</span>
+                <span class="inline-flex items-center gap-1 text-sm text-green-800 bg-green-700/10 px-1.5 py-0.5 rounded-full">
                   <span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>{{ t('ai.settings.active') }}
                 </span>
               </div>
-              <div class="text-xs text-gray-700 mt-0.5 truncate">
+              <div class="text-sm text-gray-700 mt-0.5 truncate">
                 {{ credential!.model || providerMeta?.default_model }}, {{ t('ai.settings.key') }} ••••{{ credential!.key_last_four }}
               </div>
             </div>
           </div>
           <div class="flex items-center gap-2 flex-shrink-0">
-            <button type="button" class="btn-ghost text-xs px-3 py-1.5" @click="showForm = true">
+            <button type="button" class="btn-ghost" @click="showForm = true">
               {{ t('ai.settings.replace') }}
             </button>
-            <button type="button" class="btn-error text-xs px-3 py-1.5" @click="disconnect">
+            <button type="button" class="btn-error" @click="disconnect">
               {{ t('ai.settings.disconnect') }}
             </button>
           </div>
@@ -213,7 +206,7 @@ onMounted(load)
               @click="provider = p.id; onProviderChange()"
             >
               <Icon :icon="providerIcon(p.id)" class="w-5 h-5" :class="provider === p.id ? 'text-green-700' : 'text-gray-900'" />
-              <span class="text-xs font-medium" :class="provider === p.id ? 'text-gray-1000' : 'text-gray-800'">{{ p.label }}</span>
+              <span class="text-sm font-medium" :class="provider === p.id ? 'text-gray-1000' : 'text-gray-800'">{{ p.label }}</span>
             </button>
           </div>
         </div>
@@ -221,7 +214,7 @@ onMounted(load)
         <!-- Model picker -->
         <div>
           <label class="app-label mb-1.5">{{ t('ai.settings.model') }}</label>
-          <select v-model="model" class="app-select text-sm">
+          <select v-model="model" class="app-select">
             <option v-for="m in models" :key="m.id" :value="m.id">{{ m.label }}</option>
           </select>
         </div>
@@ -234,29 +227,30 @@ onMounted(load)
             type="password"
             autocomplete="off"
             spellcheck="false"
-            class="app-inp text-sm font-mono"
+            class="app-inp font-mono"
             :placeholder="providerMeta?.key_prefix ? `${providerMeta.key_prefix}…` : t('ai.settings.apiKeyPlaceholder')"
           />
-          <p class="text-[10.5px] text-gray-700 mt-1.5">{{ t('ai.settings.validateNote') }}</p>
+          <p class="text-sm text-gray-700 mt-1.5">{{ t('ai.settings.validateNote') }}</p>
         </div>
 
         <!-- How to generate a key -->
         <div class="rounded-xl border border-gray-400 bg-gray-100 overflow-hidden">
           <button
             type="button"
-            class="w-full flex items-center justify-between px-3.5 py-2.5 text-left"
+            class="w-full flex items-center justify-between gap-3 min-h-11 px-4 py-2.5 text-left"
+            :aria-expanded="showGuide"
             @click="showGuide = !showGuide"
           >
-            <span class="flex items-center gap-2 text-xs font-medium text-gray-1000">
-              <Icon icon="lucide:key-round" class="w-3.5 h-3.5 text-green-700" />
+            <span class="flex items-center gap-2 text-sm font-medium text-gray-1000">
+              <Icon icon="lucide:key-round" class="w-5 h-5 text-green-700" />
               {{ t('ai.settings.guideTitle', { provider: providerMeta?.label }) }}
             </span>
             <Icon :icon="showGuide ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="w-4 h-4 text-gray-700" />
           </button>
-          <div v-if="showGuide" class="px-3.5 pb-3.5">
+          <div v-if="showGuide" class="px-4 pb-4">
             <ol class="space-y-2">
-              <li v-for="(step, i) in guideSteps" :key="i" class="flex gap-2.5 text-[11.5px] text-gray-900 leading-relaxed">
-                <span class="flex-shrink-0 w-4 h-4 rounded-full bg-gray-300 text-gray-1000 text-xs font-semibold flex items-center justify-center mt-0.5">{{ i + 1 }}</span>
+              <li v-for="(step, i) in guideSteps" :key="i" class="flex gap-2.5 text-sm text-gray-900 leading-relaxed">
+                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-gray-300 text-gray-1000 text-sm font-semibold grid place-items-center leading-none">{{ i + 1 }}</span>
                 <span>{{ rt(step as string) }}</span>
               </li>
             </ol>
@@ -264,9 +258,9 @@ onMounted(load)
               :href="providerMeta?.console_url"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 mt-3 text-xs text-green-700 hover:underline"
+              class="inline-flex items-center gap-1.5 mt-3 text-sm text-green-700 hover:underline"
             >
-              <Icon icon="lucide:external-link" class="w-3.5 h-3.5" />
+              <Icon icon="lucide:external-link" class="w-5 h-5" />
               {{ t('ai.settings.openConsole', { provider: providerMeta?.label }) }}
             </a>
           </div>
@@ -274,15 +268,15 @@ onMounted(load)
 
         <!-- Actions -->
         <div class="flex items-center gap-2 pt-1">
-          <button type="button" class="btn-primary inline-flex items-center justify-center gap-1.5 text-xs px-4 py-2" :disabled="saving" @click="save">
-            <Icon v-if="saving" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
-            <Icon v-else icon="lucide:check" class="w-3.5 h-3.5" />
+          <button type="button" class="btn-primary" :disabled="saving" @click="save">
+            <Icon v-if="saving" icon="lucide:loader-2" class="w-5 h-5 animate-spin" />
+            <Icon v-else icon="lucide:check" class="w-5 h-5" />
             {{ saving ? t('ai.settings.validating') : t('ai.settings.saveKey') }}
           </button>
           <button
             v-if="isConnected"
             type="button"
-            class="btn-ghost text-xs px-4 py-2"
+            class="btn-ghost"
             @click="showForm = false; apiKey = ''"
           >
             {{ t('ai.settings.cancel') }}

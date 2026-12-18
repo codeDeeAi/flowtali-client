@@ -109,5 +109,12 @@
     "text": "A short tour shows where your invoices, clients and payments live. It takes about a minute.",
     "start": "Take the tour",
     "skip": "Skip for now"
+  },
+  "inbox": {
+    "title": "Notifications",
+    "unread": "Notifications, {count} unread",
+    "new": "{count} new",
+    "markAll": "Mark all read",
+    "empty": "No notifications yet"
   }
 }

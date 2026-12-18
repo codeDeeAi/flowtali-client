@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { DEFAULT_ACCENT, INVOICE_DESIGNS } from '@/components/documents/paper/designs'
+import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissions } from '@/composables/usePermissions'
@@ -623,6 +624,7 @@ async function saveDefaults() {
 }
 
 // ── API Keys ──────────────────────────────────────────────────────────────────
+const openedAt           = useRoute().hash
 const apiKeys            = ref<IOrgApiKey[]>([])
 const apiKeysLoading     = ref(false)
 const showApiKeyForm     = ref(false)
@@ -702,7 +704,10 @@ function maskKey(key: string) {
   return key.slice(0, 14) + '••••••••••••' + key.slice(-4)
 }
 
-onMounted(loadApiKeys)
+onMounted(async () => {
+  await loadApiKeys()
+  if (openedAt === '#api-keys') document.getElementById('api-keys')?.scrollIntoView({ block: 'start' })
+})
 </script>
 
 <template>
@@ -1563,7 +1568,7 @@ onMounted(loadApiKeys)
       <PayoutAccountsSection :org-id="orgId" />
 
       <!-- ── API Keys ──────────────────────────────────────────────────────── -->
-      <div v-if="isBusinessOrg" class="bg-gray-200 border border-gray-400 rounded-xl p-5 lg:col-span-2">
+      <div v-if="isBusinessOrg" id="api-keys" class="scroll-mt-6 bg-gray-200 border border-gray-400 rounded-xl p-5 lg:col-span-2">
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.apiKeys.title') }}</h3>

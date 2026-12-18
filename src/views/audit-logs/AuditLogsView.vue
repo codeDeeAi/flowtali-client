@@ -279,11 +279,11 @@ function userInitials(user: IAuditLogUser | null | undefined) {
             <img
               v-if="log.user?.profile_photo"
               :src="log.user.profile_photo"
-              class="w-4 h-4 rounded-full object-cover shrink-0"
+              class="w-6 h-6 rounded-full object-cover shrink-0"
             />
             <div
               v-else
-              class="w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0"
+              class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0"
             >{{ userInitials(log.user) }}</div>
             <span class="text-xs text-gray-700 truncate" :class="{ 'opacity-60': log.user && !log.user.is_active }">
               {{ log.user?.name ?? t('auditLogs.system') }}
