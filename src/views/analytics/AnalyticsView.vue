@@ -204,7 +204,7 @@ const sentLabel = computed(() => `${t('analytics.invoicesSent')}. ${months.value
 </script>
 
 <template>
-  <div class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 max-w-[1240px] flex flex-col gap-11 text-gray-1000">
+  <div class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 max-w-[1760px] mx-auto flex flex-col gap-11 text-gray-1000">
     <section v-if="!canAccess" class="max-w-xl py-6">
       <h1 class="page-title">{{ t('analytics.upgrade.title') }}</h1>
       <p class="mt-3 mb-6 text-lg">{{ t('analytics.upgrade.desc') }}</p>

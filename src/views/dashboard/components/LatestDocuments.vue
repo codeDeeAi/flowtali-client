@@ -65,14 +65,14 @@ const amount = (r: Row) => formatMoney(Number(r.totals?.total ?? 0), r.currency,
         <tbody>
           <tr v-for="r in rows" :key="r.kind + r.id" class="row">
             <th scope="row" class="cell text-left font-normal">
-              <RouterLink :to="to(r)" class="cover inline-flex items-center gap-2.5 font-mono text-sm">
+              <RouterLink :to="to(r)" class="cover align-middle inline-flex items-center gap-2.5 font-mono text-sm">
                 <Icon :icon="r.kind === 'receipt' ? 'lucide:receipt-text' : 'lucide:file-text'" class="w-5 h-5 shrink-0" aria-hidden="true" />{{ r.number }}
               </RouterLink>
             </th>
             <td class="cell">{{ r.to_name || r.to_company || t('common.status.unknown') }}</td>
             <td class="cell text-gray-700 whitespace-nowrap">{{ formatDay(r.issue_date, locale) }}</td>
             <td class="cell text-right font-bold tabular-nums whitespace-nowrap">{{ amount(r) }}</td>
-            <td class="cell pl-8"><DocStatus :status="r.status" :late="late(r)" /></td>
+            <td class="cell pl-8"><DocStatus class="align-middle" :status="r.status" :late="late(r)" /></td>
           </tr>
         </tbody>
       </table>

@@ -13,6 +13,7 @@ import { esc, tipHead, useChartInk } from '@/components/charts/ink'
 import SegmentedChoice from '@/components/ui/SegmentedChoice.vue'
 import SendDocumentModal from '@/components/documents/SendDocumentModal.vue'
 import LatestDocuments from './components/LatestDocuments.vue'
+import MoneyTotal from './components/MoneyTotal.vue'
 
 const PaperChart = defineAsyncComponent(() => import('@/components/charts/PaperChart.vue'))
 
@@ -96,7 +97,7 @@ const chartTitle = computed(() => {
 })
 const chart = computed(() => ({
   grid: { left: 0, right: 0, top: 28, bottom: 0, containLabel: true },
-  xAxis: { type: 'category', data: months.value.map(m => m.short), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: ink.value.ink, fontSize: 15, interval: 0 } },
+  xAxis: { type: 'category', data: months.value.map(m => m.short), axisLine: { show: true, lineStyle: { color: ink.value.grid } }, axisTick: { show: false }, axisLabel: { color: ink.value.ink, fontSize: 15, interval: 0 } },
   yAxis: { type: 'value', show: false },
   tooltip: {
     trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: ink.value.muted, opacity: 0.1 } },
@@ -106,7 +107,7 @@ const chart = computed(() => ({
     },
   },
   series: [{
-    type: 'bar', barMaxWidth: 24, itemStyle: { borderRadius: [12, 12, 0, 0] },
+    type: 'bar', barMaxWidth: 72, barCategoryGap: '35%', itemStyle: { borderRadius: [12, 12, 0, 0] },
     label: { position: 'top', color: ink.value.ink, fontSize: 15, fontWeight: 700, formatter: (a: { value: number }) => formatMoney(a.value, data.value?.currency ?? 'USD', locale.value, { compact: true }) },
     data: months.value.map((m, i) => ({ value: m.value, label: { show: i === best.value && m.value > 0 }, itemStyle: { color: i === best.value ? ink.value.collected : ink.value.context } })),
   }],
@@ -138,7 +139,7 @@ function onSent() {
 </script>
 
 <template>
-  <div class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 max-w-[1240px] flex flex-col gap-9 text-gray-1000">
+  <div class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 max-w-[1760px] mx-auto flex flex-col gap-9 text-gray-1000">
     <header class="flex flex-wrap items-start justify-between gap-5">
       <div class="min-w-0 flex-1 basis-[400px]">
         <div v-if="loading" class="h-12 w-4/5 rounded-sm bg-gray-200 animate-pulse" role="status"><span class="sr-only">{{ t('dashboard.loading') }}</span></div>
@@ -159,23 +160,20 @@ function onSent() {
     </div>
 
     <template v-if="seesMoney && data?.currencies.length">
-      <section :aria-label="t('dashboard.money.title')">
+      <!-- With nobody to chase, the totals take that place beside the chart. -->
+      <section :aria-label="t('dashboard.money.title')" :class="data.chase.length ? '' : 'contents'">
         <div v-if="parts.some(p => p.amount > 0)" ref="bar" class="money flex gap-1 h-[76px]" aria-hidden="true">
           <div v-for="p in parts.filter(p => p.amount > 0)" :key="p.key" class="min-w-2 origin-left" :style="{ flex: `${p.amount} 1 0`, background: p.colour }" />
         </div>
-        <dl class="mt-4 flex flex-wrap gap-x-12 gap-y-4">
-          <div v-for="p in parts" :key="p.key" class="flex gap-2.5">
-            <span class="mt-1 w-4 h-4 rounded-full shrink-0" :style="{ background: p.colour }" aria-hidden="true" />
-            <div>
-              <dt class="text-base">{{ p.label }}</dt>
-              <dd class="text-2xl font-extrabold tracking-tight tabular-nums">{{ money(p.amount) }}</dd>
-              <dd class="text-sm text-gray-700">{{ t('dashboard.money.invoices', p.count, { named: { n: p.count } }) }}</dd>
-            </div>
-          </div>
+        <dl v-if="data.chase.length" class="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-3">
+          <MoneyTotal v-for="p in parts" :key="p.key" :colour="p.colour" :label="p.label" :amount="money(p.amount)" :note="t('dashboard.money.invoices', p.count, { named: { n: p.count } })" />
         </dl>
       </section>
 
-      <div class="grid gap-5" :class="data.chase.length ? 'lg:grid-cols-[1.15fr_1fr]' : ''">
+      <div class="grid gap-5" :class="data.chase.length ? 'lg:grid-cols-[1.15fr_1fr]' : 'lg:grid-cols-[minmax(260px,1fr)_2.4fr]'">
+        <dl v-if="!data.chase.length" class="rounded-xl p-6 bg-gray-200 grid gap-5 content-between sm:grid-cols-3 lg:grid-cols-1">
+          <MoneyTotal v-for="p in parts" :key="p.key" :colour="p.colour" :label="p.label" :amount="money(p.amount)" :note="t('dashboard.money.invoices', p.count, { named: { n: p.count } })" />
+        </dl>
         <section v-if="data.chase.length" class="rounded-xl p-6 bg-[var(--color-nudge)]">
           <h2 class="text-2xl font-extrabold tracking-tight">{{ t('dashboard.chase.title', data.chase.length) }}</h2>
           <ul class="mt-2">
@@ -192,9 +190,9 @@ function onSent() {
           </ul>
         </section>
 
-        <section class="rounded-xl p-6 bg-gray-200">
+        <section class="rounded-xl p-6 bg-gray-200 min-w-0">
           <h2 class="mb-4 text-2xl font-extrabold tracking-tight text-balance">{{ chartTitle }}</h2>
-          <PaperChart :option="chart" :label="chartLabel" :height="180" />
+          <PaperChart :option="chart" :label="chartLabel" :height="210" />
         </section>
       </div>
     </template>
