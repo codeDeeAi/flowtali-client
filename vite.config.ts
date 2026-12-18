@@ -32,6 +32,9 @@ export default defineConfig({
         'llms.txt',
       ],
 
+      // The glob below already caches every icon file.
+      includeManifestIcons: false,
+
       manifest: {
         name: 'Flowtali',
         short_name: 'Flowtali',
@@ -45,24 +48,25 @@ export default defineConfig({
         scope: '/',
         orientation: 'portrait-primary',
         categories: ['business', 'productivity', 'finance'],
+        // Raise ?v= whenever the artwork changes: installed apps keep an icon until its address does.
         icons: [
           {
-            src: 'pwa-64x64.png',
+            src: 'pwa-64x64.png?v=2',
             sizes: '64x64',
             type: 'image/png',
           },
           {
-            src: 'pwa-192x192.png',
+            src: 'pwa-192x192.png?v=2',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'pwa-512x512.png?v=2',
             sizes: '512x512',
             type: 'image/png',
           },
           {
-            src: 'maskable-icon-512x512.png',
+            src: 'maskable-icon-512x512.png?v=2',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',

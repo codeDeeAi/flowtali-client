@@ -61,7 +61,7 @@ useHead({
         '@type': 'Organization',
         name: 'Flowtali',
         url: 'https://flowtali.com',
-        logo: 'https://flowtali.com/logo.png',
+        logo: 'https://flowtali.com/pwa-512x512.png',
         sameAs: ['https://twitter.com/flowtali'],
       }),
     },
