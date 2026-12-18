@@ -39,7 +39,7 @@ function ago(iso: string | null): string {
   <div class="flex flex-col h-full bg-gray-100 min-w-0">
     <!-- Header -->
     <div class="flex items-center justify-between px-3 py-3 border-b border-gray-300">
-      <span class="text-[12px] font-semibold text-gray-1000">{{ t('ai.history.title') }}</span>
+      <span class="text-xs font-semibold text-gray-1000">{{ t('ai.history.title') }}</span>
       <button v-if="showClose" type="button" class="text-gray-700 hover:text-gray-1000" @click="emit('close')">
         <Icon icon="lucide:x" class="w-4 h-4" />
       </button>
@@ -49,7 +49,7 @@ function ago(iso: string | null): string {
     <div class="p-2">
       <button
         type="button"
-        class="w-full inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-gray-1000 bg-gray-300 hover:bg-gray-400 rounded-lg py-2 transition"
+        class="w-full inline-flex items-center justify-center gap-1.5 text-xs font-medium text-gray-1000 bg-gray-300 hover:bg-gray-400 rounded-lg py-2 transition"
         @click="emit('new')"
       >
         <Icon icon="lucide:plus" class="w-3.5 h-3.5" />
@@ -69,8 +69,8 @@ function ago(iso: string | null): string {
         @click="emit('open', c.id)"
       >
         <Icon icon="lucide:message-square" class="w-3.5 h-3.5 flex-shrink-0" :class="c.id === currentId ? 'text-green-700' : 'text-gray-700'" />
-        <span class="flex-1 min-w-0 truncate text-[12px]" :class="c.id === currentId ? 'text-gray-1000' : 'text-gray-900'">{{ c.title }}</span>
-        <span class="text-[10px] text-gray-700 tabular-nums flex-shrink-0 group-hover:hidden">{{ ago(c.last_message_at) }}</span>
+        <span class="flex-1 min-w-0 truncate text-xs" :class="c.id === currentId ? 'text-gray-1000' : 'text-gray-900'">{{ c.title }}</span>
+        <span class="text-xs text-gray-700 tabular-nums flex-shrink-0 group-hover:hidden">{{ ago(c.last_message_at) }}</span>
         <button
           type="button"
           class="hidden group-hover:flex text-gray-700 hover:text-red-400 flex-shrink-0"
@@ -96,7 +96,7 @@ function ago(iso: string | null): string {
 
     <!-- Retention note -->
     <div class="px-3 py-2.5 border-t border-gray-300">
-      <p class="text-[10px] text-gray-700 leading-snug">{{ t('ai.history.retention', { days: retentionDays }) }}</p>
+      <p class="text-xs text-gray-700 leading-snug">{{ t('ai.history.retention', { days: retentionDays }) }}</p>
     </div>
   </div>
 </template>

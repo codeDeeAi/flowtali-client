@@ -83,19 +83,19 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div class="auth-card w-full max-w-md p-8 relative">
+  <div class="desk min-h-[calc(100dvh-80px)] flex flex-col items-center justify-center px-4 pt-6 pb-16">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative">
 
       <div v-if="!success">
-        <router-link :to="{ name: 'forgot-password' }" class="flex items-center gap-2 text-gray-700 text-sm mb-7 hover:text-gray-1000">
+        <router-link :to="{ name: 'forgot-password' }" class="flex items-center gap-2 text-gray-700 text-base mb-7 hover:text-gray-1000">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
           Back
         </router-link>
 
-        <h1 class="font-sans text-3xl font-semibold text-gray-1000 mb-1">Set new password</h1>
-        <p class="text-gray-700 text-sm mb-7">Enter the code from your email and choose a new password.</p>
+        <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-1">Set new password</h1>
+        <p class="text-gray-700 text-base mb-7">Enter the code from your email and choose a new password.</p>
 
         <BasicAlert type="danger" class="mb-4" v-if="getError('general').value">
           <span>{{ getError('general').value }}</span>
@@ -107,7 +107,7 @@ onMounted(() => {
             label-text="Email address"
             type="email"
             :error="getError('email').value || ''"
-            input-classes="px-2 py-2 text-sm transition-colors"
+            input-classes=""
             autocomplete="email"
             placeholder=""
           />
@@ -117,7 +117,7 @@ onMounted(() => {
             label-text="Reset code"
             type="text"
             :error="getError('token').value || ''"
-            input-classes="px-2 py-2 text-sm transition-colors tracking-widest font-mono text-center"
+            input-classes=" tracking-widest font-mono text-center"
             autocomplete="off"
             placeholder="A1B2C3"
             maxlength="6"
@@ -127,7 +127,7 @@ onMounted(() => {
             v-model="form.password"
             label-text="New password"
             :error="getError('password').value || ''"
-            input-classes="px-2 py-2 text-sm transition-colors"
+            input-classes=""
             placeholder="Min. 8 characters"
             :use-strength-indicator="true"
           />
@@ -136,12 +136,12 @@ onMounted(() => {
             v-model="form.password_confirmation"
             label-text="Confirm new password"
             :error="getError('password_confirmation').value || ''"
-            input-classes="px-2 py-2 text-sm transition-colors"
+            input-classes=""
             placeholder="Repeat your new password"
           />
 
           <button
-            class="btn-primary w-full py-3.5 text-sm mt-1"
+            class="btn-primary w-full  mt-1"
             :disabled="!canSubmit || getLoader('isResetting')"
             @click="handleReset"
           >
@@ -162,9 +162,9 @@ onMounted(() => {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Password reset!</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Password reset!</h2>
         <p class="text-gray-900 text-sm mb-6">Your password has been reset. You can now sign in with your new password.</p>
-        <router-link :to="{ name: 'signin' }" class="btn-primary text-sm px-6 py-2.5 inline-block">
+        <router-link :to="{ name: 'signin' }" class="btn-primary">
           Sign in
         </router-link>
       </div>

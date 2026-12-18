@@ -6,7 +6,6 @@ import { useLoaders } from '@/composables/loaders.ts'
 import { signinSchema } from './validation/schema.ts'
 import { useFormErrors } from '@/composables/formErrors'
 import { useSeo } from '@/composables/useSeo'
-import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue'
 
 const { t } = useI18n()
 
@@ -105,14 +104,11 @@ const handleGoogleSignin = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-      style="background:radial-gradient(circle,rgba(0,200,83,0.07) 0%,transparent 70%)" />
-    <div class="auth-card w-full max-w-md p-8 relative">
+  <div class="desk min-h-[calc(100dvh-80px)] flex flex-col items-center justify-center px-4 pt-6 pb-16">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative">
       <router-link
         :to="{ name: 'home' }"
-        class="flex items-center gap-2 text-gray-700 text-sm mb-7 hover:text-gray-1000"
+        class="flex items-center gap-2 text-gray-700 text-base mb-7 hover:text-gray-1000"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -120,15 +116,12 @@ const handleGoogleSignin = async () => {
         {{ t('auth.backToFlowtali') }}
       </router-link>
 
-      <div class="mb-2">
-        <FlowtaliLogo variant="full" :size="22" />
-      </div>
-
-      <h1 class="font-sans text-3xl font-semibold text-gray-1000 mt-5 mb-1">{{ t('auth.signin.welcomeBack') }}</h1>
-      <p class="text-gray-700 text-sm mb-7">{{ t('auth.signin.subtitle') }}</p>
+      
+      <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mt-5 mb-1">{{ t('auth.signin.welcomeBack') }}</h1>
+      <p class="text-gray-700 text-base mb-7">{{ t('auth.signin.subtitle') }}</p>
 
       <button
-        class="w-full flex items-center justify-center gap-3 bg-gray-400/60 border border-gray-500/80 hover:border-gray-500 rounded-lg py-3 text-gray-1000 text-sm font-medium transition-all mb-4 disabled:opacity-60"
+        type="button" class="btn-ghost w-full mb-5"
         :disabled="getLoader('isGoogleLoading')"
         @click="handleGoogleSignin"
       >
@@ -164,28 +157,28 @@ const handleGoogleSignin = async () => {
           type="email"
           :is-required="true"
           :error="getError('email').value || ''"
-          input-classes="px-2 py-2 text-sm transition-colors"
+          input-classes=""
           autocapitalize="none"
           autocomplete="email"
           placeholder=""
         />
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="block text-xs text-gray-700 uppercase tracking-wider">{{ t('auth.password') }}</label>
-            <router-link :to="{ name: 'forgot-password' }" class="text-green-700 text-xs hover:underline">
+            <label class="text-base font-semibold">{{ t('auth.password') }}</label>
+            <router-link :to="{ name: 'forgot-password' }" class="text-green-700 text-base underline underline-offset-4">
               {{ t('auth.signin.forgotPassword') }}
             </router-link>
           </div>
           <PasswordField
             v-model="signinForm.password"
             :error="getError('password').value || ''"
-            input-classes="px-2 py-2 text-sm transition-colors"
+            input-classes=""
             :placeholder="t('auth.signin.passwordPlaceholder')"
           />
         </div>
 
         <button
-          class="btn-primary w-full py-3.5 text-sm mt-1"
+          class="btn-primary w-full  mt-1"
           @click="handleSignin"
           :disabled="!canSubmit || getLoader('isSigningIn')"
         >
@@ -200,12 +193,12 @@ const handleGoogleSignin = async () => {
       </div>
 
       <div class="text-center mt-4">
-        <router-link :to="{ name: 'auth.magic-login' }" class="text-green-700 text-sm hover:underline">
+        <router-link :to="{ name: 'auth.magic-login' }" class="text-green-700 text-base font-semibold hover:underline">
           {{ t('auth.signin.passwordless') }}
         </router-link>
       </div>
 
-      <p class="text-center text-gray-700 text-sm mt-5">
+      <p class="text-center text-gray-700 text-base mt-5">
         {{ t('auth.signin.noAccount') }}
         <router-link :to="{ name: 'signup' }" class="text-green-700 hover:underline">{{ t('auth.signin.signupFree') }}</router-link>
       </p>

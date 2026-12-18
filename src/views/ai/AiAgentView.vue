@@ -336,7 +336,7 @@ onMounted(async () => {
     <Teleport to="body">
       <Transition name="fade">
         <div v-if="sidebarOpen" class="fixed inset-0 z-40 md:hidden">
-          <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="sidebarOpen = false"></div>
+          <div class="absolute inset-0 bg-black/50" @click="sidebarOpen = false"></div>
           <div class="absolute left-0 top-0 h-full w-72 max-w-[80vw]">
             <AiChatSidebar
               :chats="chats"
@@ -367,7 +367,7 @@ onMounted(async () => {
         </div>
         <div>
           <h1 class="text-sm font-semibold text-gray-1000 leading-tight">{{ t('ai.agent.title') }}</h1>
-          <p class="text-[11px] text-gray-700 leading-tight">
+          <p class="text-xs text-gray-700 leading-tight">
             {{ state === 'ready' && modelLabel ? t('ai.agent.poweredBy', { model: modelLabel }) : t('ai.agent.subtitle') }}
           </p>
         </div>
@@ -376,11 +376,11 @@ onMounted(async () => {
         <button type="button" class="btn-ghost md:hidden inline-flex items-center justify-center px-2.5 py-1.5" :title="t('ai.history.title')" @click="sidebarOpen = true">
           <Icon icon="lucide:panel-left" class="w-4 h-4" />
         </button>
-        <button type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-[12px] px-3 py-1.5" @click="showExamples = true">
+        <button type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5" @click="showExamples = true">
           <Icon icon="lucide:lightbulb" class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ t('ai.agent.moreExamples') }}</span>
         </button>
-        <button v-if="messages.length" type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-[12px] px-3 py-1.5" @click="newChat">
+        <button v-if="messages.length" type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-xs px-3 py-1.5" @click="newChat">
           <Icon icon="lucide:plus" class="w-3.5 h-3.5" />
           {{ t('ai.agent.newChat') }}
         </button>
@@ -389,7 +389,7 @@ onMounted(async () => {
 
     <!-- Checking status -->
     <div v-if="state === 'checking'" class="flex-1 flex items-center justify-center">
-      <div class="flex items-center gap-2 text-[13px] text-gray-700">
+      <div class="flex items-center gap-2 text-xs text-gray-700">
         <Icon icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
         {{ t('ai.agent.checking') }}
       </div>
@@ -401,13 +401,13 @@ onMounted(async () => {
         <Icon icon="lucide:key-round" class="w-7 h-7 text-green-700" />
       </div>
       <h2 class="text-lg font-semibold text-gray-1000">{{ t('ai.agent.setupTitle') }}</h2>
-      <p class="text-[13px] text-gray-700 mt-2 max-w-md leading-relaxed">{{ t('ai.agent.setupBody') }}</p>
+      <p class="text-xs text-gray-700 mt-2 max-w-md leading-relaxed">{{ t('ai.agent.setupBody') }}</p>
 
-      <button v-if="canSetup" type="button" class="btn-primary inline-flex items-center justify-center gap-1.5 text-[13px] px-5 py-2.5 mt-6" @click="goToSetup">
+      <button v-if="canSetup" type="button" class="btn-primary inline-flex items-center justify-center gap-1.5 text-xs px-5 py-2.5 mt-6" @click="goToSetup">
         <Icon icon="lucide:sparkles" class="w-4 h-4" />
         {{ t('ai.agent.setupCta') }}
       </button>
-      <p v-else class="text-[12px] text-gray-700 mt-6 max-w-sm">{{ t('ai.agent.setupAdminNote') }}</p>
+      <p v-else class="text-xs text-gray-700 mt-6 max-w-sm">{{ t('ai.agent.setupAdminNote') }}</p>
 
       <!-- Provider marks, subtle -->
       <div class="flex items-center gap-4 mt-8 opacity-60">
@@ -433,7 +433,7 @@ onMounted(async () => {
               v-for="(s, i) in suggestions"
               :key="i"
               type="button"
-              class="text-left rounded-xl border border-gray-400 bg-gray-100 hover:border-gray-500 p-3 text-[12px] text-gray-900 transition"
+              class="text-left rounded-xl border border-gray-400 bg-gray-100 hover:border-gray-500 p-3 text-xs text-gray-900 transition"
               @click="send(rt(s as string))"
             >
               {{ rt(s as string) }}
@@ -442,13 +442,13 @@ onMounted(async () => {
 
           <button
             type="button"
-            class="mt-4 inline-flex items-center gap-1.5 text-[12px] text-gray-700 hover:text-gray-1000 transition"
+            class="mt-4 inline-flex items-center gap-1.5 text-xs text-gray-700 hover:text-gray-1000 transition"
             @click="showExamples = true"
           >
             <Icon icon="lucide:lightbulb" class="w-3.5 h-3.5" /> {{ t('ai.agent.moreExamples') }}
           </button>
 
-          <p class="mt-8 inline-flex items-center gap-1.5 text-[11px] text-gray-700">
+          <p class="mt-8 inline-flex items-center gap-1.5 text-xs text-gray-700">
             <Icon icon="lucide:clock" class="w-3 h-3" /> {{ t('ai.history.retentionNote') }}
           </p>
         </div>
@@ -467,13 +467,13 @@ onMounted(async () => {
               <!-- Assistant replies are Markdown → sanitized HTML; user text stays literal. -->
               <div
                 v-if="m.role === 'assistant'"
-                class="ai-md rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed max-w-full bg-gray-200 border border-gray-400 text-gray-1000"
+                class="ai-md rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed max-w-full bg-gray-200 border border-gray-400 text-gray-1000"
                 v-html="renderMarkdown(m.content, m.links)"
                 @click="onLinkClick"
               ></div>
               <div
                 v-else
-                class="rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap max-w-full bg-gray-300 text-gray-1000"
+                class="rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap max-w-full bg-gray-300 text-gray-1000"
               >{{ m.content }}</div>
 
               <!-- Per-message actions (hover-revealed) -->
@@ -485,7 +485,7 @@ onMounted(async () => {
                 <button
                   v-if="m.role === 'assistant'"
                   type="button"
-                  class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] text-gray-700 hover:text-gray-1000 hover:bg-gray-300 transition"
+                  class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs text-gray-700 hover:text-gray-1000 hover:bg-gray-300 transition"
                   @click="copyMessage(i)"
                 >
                   <Icon :icon="copiedIndex === i ? 'lucide:check' : 'lucide:copy'" class="w-3.5 h-3.5" :class="copiedIndex === i ? 'text-green-700' : ''" />
@@ -496,7 +496,7 @@ onMounted(async () => {
                 <template v-else>
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] text-gray-700 hover:text-gray-1000 hover:bg-gray-300 transition disabled:opacity-40"
+                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs text-gray-700 hover:text-gray-1000 hover:bg-gray-300 transition disabled:opacity-40"
                     :disabled="sending"
                     @click="editMessage(i)"
                   >
@@ -504,7 +504,7 @@ onMounted(async () => {
                   </button>
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] text-gray-700 hover:text-gray-1000 hover:bg-gray-300 transition disabled:opacity-40"
+                    class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs text-gray-700 hover:text-gray-1000 hover:bg-gray-300 transition disabled:opacity-40"
                     :disabled="sending"
                     @click="resendMessage(i)"
                   >
@@ -524,7 +524,7 @@ onMounted(async () => {
               <span class="text-[12.5px] text-gray-1000">{{ t('ai.agent.error') }}</span>
               <button
                 type="button"
-                class="inline-flex items-center gap-1 text-[12px] font-medium text-green-700 hover:text-green-600 transition"
+                class="inline-flex items-center gap-1 text-xs font-medium text-green-700 hover:text-green-600 transition"
                 @click="retry"
               >
                 <Icon icon="lucide:rotate-cw" class="w-3.5 h-3.5" /> {{ t('ai.agent.retry') }}
@@ -554,12 +554,12 @@ onMounted(async () => {
             v-model="input"
             rows="1"
             :placeholder="t('ai.agent.inputPlaceholder')"
-            class="composer-input flex-1 bg-transparent resize-none outline-none text-[13px] text-gray-1000 placeholder:text-gray-700 max-h-40 py-1"
+            class="composer-input flex-1 bg-transparent resize-none outline-none text-xs text-gray-1000 placeholder:text-gray-700 max-h-40 py-1"
             @keydown.enter="onEnter"
           />
           <button
             type="button"
-            class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition"
+            class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition"
             :class="canSend ? 'bg-green-700 text-black hover:bg-green-800' : 'bg-gray-300 text-gray-700 cursor-not-allowed'"
             :disabled="!canSend"
             @click="send()"
@@ -567,7 +567,7 @@ onMounted(async () => {
             <Icon icon="lucide:arrow-up" class="w-4 h-4" />
           </button>
         </div>
-        <p class="text-[10px] text-gray-700 mt-1.5 text-center">{{ t('ai.agent.disclaimer') }}</p>
+        <p class="text-xs text-gray-700 mt-1.5 text-center">{{ t('ai.agent.disclaimer') }}</p>
       </div>
     </template>
       </div>
@@ -594,7 +594,7 @@ onMounted(async () => {
 
           <div class="overflow-y-auto px-5 py-4 space-y-4">
             <div v-for="(g, gi) in suggestionGroups" :key="gi">
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-1.5">{{ g.label }}</p>
+              <p class="text-xs text-gray-700 mb-1.5">{{ g.label }}</p>
               <div class="space-y-1.5">
                 <button
                   v-for="(item, ii) in g.items"

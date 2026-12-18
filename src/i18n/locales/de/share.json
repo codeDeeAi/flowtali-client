@@ -1,0 +1,13 @@
+{
+  "print": "Drucken oder PDF",
+  "loading": "Dokument wird geöffnet",
+  "missingTitle": "Dieser Link funktioniert nicht mehr",
+  "missingBody": "Er ist abgelaufen oder wurde deaktiviert. Bitten Sie den Absender um einen neuen.",
+  "lockedTitle": "Zugangscode eingeben",
+  "lockedBody": "Der Absender hat dieses Dokument geschützt. Der Code steht in seiner Nachricht.",
+  "code": "Zugangscode",
+  "wrongCode": "Der Code stimmt nicht. Bitte prüfen und erneut versuchen.",
+  "open": "Dokument öffnen",
+  "checking": "Wird geprüft…",
+  "footer": "Gesendet mit Flowtali"
+}

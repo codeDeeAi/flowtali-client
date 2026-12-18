@@ -150,7 +150,7 @@ async function handleDelete() {
     <template v-else-if="receipt">
 
       <!-- Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex flex-col gap-4">
         <div class="flex items-center gap-3">
           <button @click="router.push({ name: 'receipts' })" class="p-1.5 rounded-lg hover:bg-gray-400 text-gray-700 hover:text-gray-1000 transition-colors shrink-0">
             <Icon icon="lucide:arrow-left" class="w-4 h-4" />
@@ -160,24 +160,24 @@ async function handleDelete() {
               <h1 class="page-title font-mono">{{ receipt.number }}</h1>
               <span :class="['status-badge', statusClass[receipt.status] ?? 'status-draft']">{{ statusLabel(receipt.status) }}</span>
             </div>
-            <p class="page-subtitle">{{ receipt.to_name || '—' }} · {{ receipt.paid_at ? t('receiptView.paidOn', { date: formatDate(receipt.paid_at) }) : t('receiptView.noPaymentDate') }}</p>
+            <p class="page-subtitle">{{ receipt.to_name || '—' }}, {{ receipt.paid_at ? t('receiptView.paidOn', { date: formatDate(receipt.paid_at) }) : t('receiptView.noPaymentDate') }}</p>
           </div>
         </div>
-        <div class="flex items-center flex-wrap gap-2 ml-9 sm:ml-0">
-          <button @click="handlePrint" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-700 hover:text-gray-1000 rounded-lg transition-colors" :title="t('invoiceView.actions.print')">
+        <div class="flex items-center flex-wrap gap-2 ">
+          <button @click="handlePrint" class="flex items-center gap-1.5 px-3 min-h-11 text-base font-semibold border border-[var(--color-control)] hover:bg-gray-200 text-gray-1000 rounded-full transition-colors" :title="t('invoiceView.actions.print')">
             <Icon icon="lucide:printer" class="w-3.5 h-3.5" /><span class="hidden sm:inline"> {{ t('invoiceView.actions.print') }}</span>
           </button>
           <button
             @click="showShareModal = true"
-            class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-700 hover:text-gray-1000 rounded-lg transition-colors"
+            class="flex items-center gap-1.5 px-3 min-h-11 text-base font-semibold border border-[var(--color-control)] hover:bg-gray-200 text-gray-1000 rounded-full transition-colors"
             :title="t('invoiceView.actions.share')"
           >
             <Icon icon="lucide:share-2" class="w-3.5 h-3.5" /><span class="hidden sm:inline"> {{ t('invoiceView.actions.share') }}</span>
-            <span v-if="activeLinks > 0" class="ml-0.5 px-1.5 py-0.5 bg-green-700/20 text-green-700 text-[9px] font-bold rounded-full">{{ activeLinks }}</span>
+            <span v-if="activeLinks > 0" class="ml-0.5 px-1.5 py-0.5 bg-green-700/20 text-green-700 text-xs font-bold rounded-full">{{ activeLinks }}</span>
           </button>
           <button
             @click="showSendModal = true"
-            class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-700 hover:text-gray-1000 rounded-lg transition-colors"
+            class="flex items-center gap-1.5 px-3 min-h-11 text-base font-semibold border border-[var(--color-control)] hover:bg-gray-200 text-gray-1000 rounded-full transition-colors"
             :title="t('delivery.receipt.title')"
           >
             <Icon icon="lucide:send" class="w-3.5 h-3.5" /><span class="hidden sm:inline"> {{ t('delivery.actions.email') }}</span>
@@ -186,27 +186,27 @@ async function handleDelete() {
             v-if="receipt.status !== 'finalized'"
             @click="finalizeReceipt"
             :disabled="isFinalizing"
-            class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-400 rounded-lg transition-colors disabled:opacity-50"
+            class="flex items-center gap-1.5 px-3 min-h-11 text-base font-semibold bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-400 rounded-full transition-colors disabled:opacity-50"
             :title="t('receipts.actions.finalize')"
           >
             <Icon v-if="isFinalizing" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
             <Icon v-else icon="lucide:check-circle" class="w-3.5 h-3.5" />
             <span class="hidden sm:inline">{{ t('receipts.actions.finalize') }}</span>
           </button>
-          <button @click="router.push({ name: 'receipts.edit', params: { id: receipt.id } })" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-green-700 hover:bg-green-800 text-bg-100 font-semibold rounded-lg transition-colors">
+          <button @click="router.push({ name: 'receipts.edit', params: { id: receipt.id } })" class="flex items-center gap-1.5 px-3 min-h-11 text-base font-semibold bg-green-700 hover:bg-green-800 text-bg-100 font-semibold rounded-full transition-colors">
             <Icon icon="lucide:pencil" class="w-3.5 h-3.5" /> {{ t('invoiceView.actions.edit') }}
           </button>
-          <button @click="showDeleteConfirm = true" class="flex items-center gap-1.5 px-2 py-2 text-xs font-medium bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 rounded-lg transition-colors" :title="t('invoiceView.actions.delete')">
+          <button @click="showDeleteConfirm = true" class="flex items-center gap-1.5 px-2 py-2 text-xs font-medium bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 rounded-full transition-colors" :title="t('invoiceView.actions.delete')">
             <Icon icon="lucide:trash-2" class="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
       <!-- Two-column: receipt preview + links analytics -->
-      <div class="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-5">
+      <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_360px] gap-5">
 
         <!-- Receipt document — shared with the editor preview, share link and PDF -->
-        <div class="bg-gray-400/30 rounded-xl p-3 sm:p-6">
+        <div class="desk rounded-xl p-3 sm:p-8">
           <ReceiptDocument :form="receiptToForm(receipt)" :stamp-color="receipt.stamp_color" fit class="mx-auto" />
         </div>
 
@@ -216,10 +216,10 @@ async function handleDelete() {
           <!-- Stats -->
           <div class="bg-gray-200 border border-gray-400 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold text-gray-900 uppercase tracking-wider">{{ t('invoiceView.links.title') }}</p>
+              <p class="text-xs font-semibold text-gray-900">{{ t('invoiceView.links.title') }}</p>
               <button
                 @click="showShareModal = true"
-                class="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-green-700 hover:text-green-700/80 bg-green-700/10 hover:bg-green-700/15 rounded-md transition-colors"
+                class="flex items-center gap-1 px-2 py-1 text-xs font-medium text-green-700 hover:text-green-700/80 bg-green-700/10 hover:bg-green-700/15 rounded-full transition-colors"
               >
                 <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('invoiceView.links.newLink') }}
               </button>
@@ -227,15 +227,15 @@ async function handleDelete() {
             <div class="grid grid-cols-3 gap-2">
               <div class="bg-gray-100/50 rounded-lg p-2.5 text-center">
                 <div class="text-lg font-bold text-gray-1000">{{ links.length }}</div>
-                <div class="text-[9px] text-gray-700 uppercase tracking-wide mt-0.5">{{ t('invoiceView.links.total') }}</div>
+                <div class="text-xs text-gray-700 mt-0.5">{{ t('invoiceView.links.total') }}</div>
               </div>
               <div class="bg-gray-100/50 rounded-lg p-2.5 text-center">
                 <div class="text-lg font-bold text-green-400">{{ activeLinks }}</div>
-                <div class="text-[9px] text-gray-700 uppercase tracking-wide mt-0.5">{{ t('invoiceView.links.active') }}</div>
+                <div class="text-xs text-gray-700 mt-0.5">{{ t('invoiceView.links.active') }}</div>
               </div>
               <div class="bg-gray-100/50 rounded-lg p-2.5 text-center">
                 <div class="text-lg font-bold text-gray-1000">{{ totalViews }}</div>
-                <div class="text-[9px] text-gray-700 uppercase tracking-wide mt-0.5">{{ t('invoiceView.links.views') }}</div>
+                <div class="text-xs text-gray-700 mt-0.5">{{ t('invoiceView.links.views') }}</div>
               </div>
             </div>
             <div class="flex items-center gap-3 text-xs text-gray-700 pt-0.5">
@@ -254,18 +254,18 @@ async function handleDelete() {
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-xs font-semibold text-gray-1000 truncate">{{ link.label || t('invoiceView.links.defaultLabel') }}</span>
-                    <span :class="['text-[9px] px-1.5 py-0.5 rounded border font-medium', linkStatusLabel(link).cls]">{{ linkStatusLabel(link).text }}</span>
+                    <span :class="['text-xs px-1.5 py-0.5 rounded border font-medium', linkStatusLabel(link).cls]">{{ linkStatusLabel(link).text }}</span>
                   </div>
-                  <p class="text-[10px] text-gray-700 mt-0.5">{{ expiryLabel(link) }}</p>
+                  <p class="text-xs text-gray-700 mt-0.5">{{ expiryLabel(link) }}</p>
                 </div>
-                <span class="text-[9px] px-1.5 py-0.5 rounded border font-medium text-gray-700 border-gray-500 bg-gray-400 shrink-0">
+                <span class="text-xs px-1.5 py-0.5 rounded border font-medium text-gray-700 border-gray-500 bg-gray-400 shrink-0">
                   {{ link.visibility === 'private' ? t('invoiceView.links.visibilityPrivate') : t('invoiceView.links.visibilityPublic') }}
                 </span>
               </div>
 
               <div class="flex items-center gap-1.5">
                 <div class="flex-1 min-w-0 bg-gray-100/60 border border-gray-400 rounded px-2 py-1">
-                  <p class="text-[10px] font-mono text-gray-700 truncate">{{ linkUrl(link.token) }}</p>
+                  <p class="text-xs font-mono text-gray-700 truncate">{{ linkUrl(link.token) }}</p>
                 </div>
                 <button
                   @click="copyLink(link.token)"
@@ -276,17 +276,17 @@ async function handleDelete() {
 
               <div v-if="link.visibility === 'private' && link.access_code" class="flex items-center gap-1.5">
                 <Icon icon="lucide:key-round" class="w-3 h-3 text-green-700 shrink-0" />
-                <span class="text-[10px] font-mono text-green-700 tracking-widest">{{ link.access_code }}</span>
+                <span class="text-xs font-mono text-green-700 tracking-widest">{{ link.access_code }}</span>
               </div>
 
-              <div class="flex items-center gap-3 text-[10px] text-gray-700 border-t border-gray-400/50 pt-2">
+              <div class="flex items-center gap-3 text-xs text-gray-700 border-t border-gray-400/50 pt-2">
                 <span class="flex items-center gap-1"><Icon icon="lucide:eye" class="w-3 h-3" /> {{ link.views }}</span>
                 <span class="flex items-center gap-1 ml-auto"><Icon icon="lucide:clock" class="w-3 h-3" /> {{ fmtDateTime(link.last_viewed_at) }}</span>
               </div>
 
               <div v-if="link.view_log.length > 0" class="space-y-1 border-t border-gray-400/50 pt-2">
-                <p class="text-[9px] uppercase tracking-wider text-gray-700">{{ t('invoiceView.links.recentViews') }}</p>
-                <div v-for="(entry, i) in link.view_log.slice(0, 5)" :key="i" class="flex items-center justify-between text-[10px] text-gray-700">
+                <p class="text-xs text-gray-700">{{ t('invoiceView.links.recentViews') }}</p>
+                <div v-for="(entry, i) in link.view_log.slice(0, 5)" :key="i" class="flex items-center justify-between text-xs text-gray-700">
                   <span>{{ entry.browser }}</span>
                   <span>{{ fmtDateTime(entry.timestamp) }}</span>
                 </div>
@@ -298,8 +298,8 @@ async function handleDelete() {
           <div v-else class="bg-gray-200 border border-dashed border-gray-500 rounded-xl p-6 flex flex-col items-center text-center gap-2">
             <Icon icon="lucide:share-2" class="w-8 h-8 text-gray-700" />
             <p class="text-xs font-medium text-gray-900">{{ t('invoiceView.links.emptyTitle') }}</p>
-            <p class="text-[11px] text-gray-700">{{ t('receiptView.linksEmptyBody') }}</p>
-            <button @click="showShareModal = true" class="mt-2 flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-green-700/10 hover:bg-green-700/15 border border-green-700/20 text-green-700 rounded-lg transition-colors">
+            <p class="text-xs text-gray-700">{{ t('receiptView.linksEmptyBody') }}</p>
+            <button @click="showShareModal = true" class="mt-2 flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-green-700/10 hover:bg-green-700/15 border border-green-700/20 text-green-700 rounded-full transition-colors">
               <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('invoiceView.links.createLink') }}
             </button>
           </div>
@@ -332,7 +332,7 @@ async function handleDelete() {
     <!-- Delete confirm -->
     <Teleport to="body">
       <Transition name="modal">
-        <div v-if="showDeleteConfirm && receipt" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
+        <div v-if="showDeleteConfirm && receipt" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
@@ -344,8 +344,8 @@ async function handleDelete() {
               </div>
             </div>
             <div class="flex justify-end gap-2">
-              <button @click="showDeleteConfirm = false" :disabled="isDeleting" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors disabled:opacity-50">{{ t('receipts.deleteModal.cancel') }}</button>
-              <button @click="handleDelete" :disabled="isDeleting" class="px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5">
+              <button @click="showDeleteConfirm = false" :disabled="isDeleting" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors disabled:opacity-50">{{ t('receipts.deleteModal.cancel') }}</button>
+              <button @click="handleDelete" :disabled="isDeleting" class="px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-full transition-colors disabled:opacity-50 flex items-center gap-1.5">
                 <Icon v-if="isDeleting" icon="lucide:loader-2" class="w-3 h-3 animate-spin" />
                 {{ t('receipts.deleteModal.confirm') }}
               </button>
@@ -362,17 +362,3 @@ async function handleDelete() {
 .modal-enter-from, .modal-leave-to { opacity: 0; }
 </style>
 
-<style>
-@media print {
-  body * { visibility: hidden; }
-  .print-document, .print-document * {
-    visibility: visible;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .print-document {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%; box-shadow: none !important;
-  }
-  @page { margin: 0; size: A4; }
-}
-</style>

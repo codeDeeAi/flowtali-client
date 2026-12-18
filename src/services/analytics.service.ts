@@ -42,7 +42,24 @@ export interface IReceiptStats {
   }
 }
 
+/** A late invoice worth a reminder; may be in any currency. */
+export interface IChaseInvoice {
+  id: string
+  number: string
+  client: string | null
+  currency: string
+  total: number
+  days_late: number
+  last_reminder_at: string | null
+}
+
 export interface IAnalyticsData {
+  /** Every amount below is in this one currency; they are never added together. */
+  currency: string
+  currencies: { code: string; invoice_count: number }[]
+  open: Record<'sent' | 'overdue', { count: number; amount: number }>
+  chase: IChaseInvoice[]
+  daily_collected: { date: string; amount: number; count: number }[]
   period:    string
   date_from: string | null
   date_to:   string | null
@@ -63,10 +80,10 @@ export interface IAnalyticsData {
 }
 
 export const AnalyticsService = {
-  get(orgId: string, period: string = '30d') {
+  get(orgId: string, period: string = '30d', currency?: string) {
     return http.get<{ data: IAnalyticsData }>(
       `/api/v1/orgs/${orgId}/analytics`,
-      { params: { period } },
+      { params: { period, currency } },
     )
   },
 }

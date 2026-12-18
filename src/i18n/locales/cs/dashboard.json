@@ -1,54 +1,43 @@
 {
-  "greeting": {
-    "morning": "Dobré ráno",
-    "afternoon": "Dobré odpoledne",
-    "evening": "Dobrý večer"
-  },
-  "defaultName": "vítejte",
-  "defaultOrg": "vaši organizaci",
-  "subtitle": "Co se dnes děje v {org}",
   "newInvoice": "Nová faktura",
-  "stats": {
-    "totalRevenue": "Celkové tržby",
-    "outstanding": "Nezaplaceno",
-    "invoicesSent": "Odeslané faktury",
-    "collectionRate": "Míra inkasa",
-    "receiptsIssued": "Vydané účtenky"
+  "headline": {
+    "owed": "{amount} je ještě na cestě k vám",
+    "clear": "Všechny odeslané faktury jsou zaplacené",
+    "first": "Pošlete první fakturu",
+    "plain": "{org}"
   },
-  "quickActions": {
-    "title": "Rychlé akce",
-    "createInvoice": "Vytvořit fakturu",
-    "createReceipt": "Vytvořit účtenku",
-    "createLetterhead": "Vytvořit hlavičkový papír",
-    "addClient": "Přidat klienta",
-    "inviteMember": "Pozvat člena"
+  "today": "K {date}, faktury v měně {currency}.",
+  "currency": "Měna",
+  "loading": "Načítání součtů",
+  "failed": "Součty se nepodařilo načíst.",
+  "retry": "Zkusit znovu",
+  "money": {
+    "title": "Peníze tento měsíc a dluhy",
+    "paid": "Zaplaceno: {month}",
+    "waiting": "Čeká na platbu",
+    "overdue": "Po splatnosti",
+    "invoices": "{n} faktur | {n} faktura | {n} faktury | {n} faktur"
   },
-  "planUsage": {
-    "title": "Využití plánu",
-    "invoicesPerMo": "Faktury/měs.",
-    "receiptsPerMo": "Účtenky/měs.",
-    "letterheadsPerMo": "Hlavičky/měs.",
-    "projects": "Projekty",
-    "teamMembers": "Členové týmu",
-    "upgrade": "Vylepšit plán",
-    "manage": "Spravovat plán"
+  "chart": {
+    "best": "Nejlepší měsíc z posledních šesti: {month}",
+    "bestNow": "Nejlepší měsíc z posledních šesti: {month}",
+    "none": "Zde uvidíte přijaté peníze",
+    "received": "Přijato {amount}"
   },
-  "revenue": {
-    "title": "Přehled tržeb",
-    "subtitle": "Přijaté platby faktur",
-    "noData": "Zatím žádná data o tržbách"
+  "chase": {
+    "title": "{n} faktur čeká na připomenutí | Jedna faktura čeká na připomenutí | {n} faktury čekají na připomenutí | {n} faktur čeká na připomenutí",
+    "late": "{number}: {n} dní po splatnosti | {number}: {n} den po splatnosti | {number}: {n} dny po splatnosti | {number}: {n} dní po splatnosti",
+    "overdue": "{number} je po splatnosti",
+    "last": "Poslední připomínka {date}",
+    "send": "Poslat připomínku",
+    "sent": "Připomínka odeslána",
+    "failed": "Fakturu se nepodařilo otevřít. Zkuste to znovu."
   },
-  "statusChart": {
-    "title": "Stav faktur",
-    "thisMonth": "Tento měsíc",
-    "total": "celkem"
-  },
-  "recentInvoices": {
-    "title": "Nedávné faktury",
-    "empty": "Zatím žádné faktury"
-  },
-  "recentReceipts": {
-    "title": "Nedávné účtenky",
-    "empty": "Zatím žádné účtenky"
+  "latest": {
+    "title": "Poslední dokumenty",
+    "all": "Všechny faktury",
+    "document": "Dokument",
+    "empty": "Zde uvidíte své faktury a účtenky.",
+    "failed": "Dokumenty se nepodařilo načíst. Obnovte stránku."
   }
 }

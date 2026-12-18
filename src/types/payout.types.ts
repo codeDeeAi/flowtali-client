@@ -56,6 +56,10 @@ export interface IPayLinkSummary {
     status: string
     paid_at: string | null
     accent_color: string | null
+    /** First line of each item's description, and its amount. */
+    items?: { description: string; amount: number }[]
+    /** Tax less any discount. */
+    adjustment?: number
   }
   payable: boolean
   reason: 'paid' | 'void' | 'unavailable' | 'currency' | 'empty' | null

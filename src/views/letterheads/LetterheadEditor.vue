@@ -2,6 +2,9 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import LetterSheet, { type LetterDoc } from '@/components/documents/paper/LetterSheet.vue'
+import DesignPicker from '@/components/documents/paper/DesignPicker.vue'
+import { ACCENT_SWATCHES, DEFAULT_ACCENT, DESIGN_FONT_VALUE, FONT_CHOICES } from '@/components/documents/paper/designs'
 import { Icon } from '@iconify/vue'
 import { useLoaders } from '@/composables/loaders.ts'
 import { useNotification } from '@/composables/notification.ts'
@@ -57,8 +60,8 @@ const form = ref({
   footerRight: 'Page {page} of {total}',
 
   // Design
-  theme:        'classic' as 'classic' | 'modern' | 'minimal' | 'bold' | 'legal' | 'executive',
-  accentColor:  '#00c853',
+  theme:        'classic' as string,
+  accentColor:  DEFAULT_ACCENT,
   fontFamily:   "var(--font-sans)",
   headerLayout: 'left' as 'left' | 'center' | 'right' | 'split',
   watermark:    '',
@@ -250,33 +253,60 @@ const fillCompany = (p: { name: string; company: string | null; email: string | 
 }
 
 // ─── Themes ────────────────────────────────────────────────────────────────────
-const themes = computed(() => [
-  { id: 'classic',   label: t('letterheads.themes.classic'),   desc: t('letterheadEditor.themeDesc.classic') },
-  { id: 'modern',    label: t('letterheads.themes.modern'),    desc: t('letterheadEditor.themeDesc.modern') },
-  { id: 'minimal',   label: t('letterheads.themes.minimal'),   desc: t('letterheadEditor.themeDesc.minimal') },
-  { id: 'bold',      label: t('letterheads.themes.bold'),      desc: t('letterheadEditor.themeDesc.bold') },
-  { id: 'legal',     label: t('letterheads.themes.legal'),     desc: t('letterheadEditor.themeDesc.legal') },
-  { id: 'executive', label: t('letterheads.themes.executive'), desc: t('letterheadEditor.themeDesc.executive') },
-])
+const accentPresets = ACCENT_SWATCHES
 
-const accentPresets = ['#00c853','#60a5fa','#4ade80','#f87171','#a78bfa','#fb923c','#38bdf8','#1a1a1a']
-
-const fonts = [
-  { value: "var(--font-sans)",       label: 'Geist Sans (Default)' },
-  { value: "'Inter', sans-serif",          label: 'Inter (Modern)' },
-  { value: "var(--font-sans)",  label: 'Geist Sans (Elegant)' },
-  { value: "var(--font-sans)",    label: 'Geist Sans (Editorial)' },
-  { value: "'Lato', sans-serif",           label: 'Lato (Clean)' },
-  { value: "'Montserrat', sans-serif",     label: 'Montserrat (Contemporary)' },
-  { value: "var(--font-mono)",         label: 'Geist Mono (Technical)' },
-  { value: "Georgia, serif",               label: 'Georgia (Traditional)' },
-]
+const fonts = computed(() => [{ value: DESIGN_FONT_VALUE, label: t('designs.ownFont') }, ...FONT_CHOICES])
 
 const orgStamps = computed(() => draftData.value?.organization?.stamps ?? [])
 const stampColorFor = (label: string) =>
   orgStamps.value.find(s => s.text === label)?.color ?? '#9ca3af'
 
 const orgBrandColors = computed(() => draftData.value?.organization?.brand_colors ?? [])
+
+// The preview, the view page and the shared link all render through LetterSheet.
+const previewDoc = computed<LetterDoc>(() => ({
+  text: form.value.body,
+  company: form.value.company,
+  tagline: form.value.tagline,
+  email: form.value.email,
+  phone: form.value.phone,
+  website: form.value.website,
+  address: form.value.address,
+  reg_number: form.value.regNumber,
+  vat_number: form.value.vatNumber,
+  logo_url: form.value.logoUrl,
+  signature_url: form.value.signatureUrl,
+  subject: form.value.subject,
+  salutation: form.value.salutation,
+  body: form.value.body,
+  closing: form.value.closing,
+  signer_name: form.value.signerName,
+  signer_title: form.value.signerTitle,
+  footer_left: form.value.footerLeft,
+  footer_center: form.value.footerCenter,
+  footer_right: form.value.footerRight,
+  date: form.value.date,
+  ref_number: form.value.refNumber,
+  show_date: form.value.showDate,
+  show_ref: form.value.showRef,
+  theme: form.value.theme,
+  accent_color: form.value.accentColor,
+  font_family: form.value.fontFamily,
+  header_layout: form.value.headerLayout,
+  watermark: form.value.watermark,
+  show_watermark: form.value.showWatermark,
+  watermark_color: form.value.watermarkColor,
+  stamp: form.value.stamp,
+  show_top_bar: form.value.showTopBar,
+  show_bottom_bar: form.value.showBottomBar,
+  show_logo: form.value.showLogo,
+  show_divider: form.value.showDivider,
+  show_footer: form.value.showFooter,
+  show_line_numbers: form.value.showLineNumbers,
+  paper_size: form.value.paperSize,
+  orientation: form.value.orientation,
+  stamp_color: stampColorFor(form.value.stamp),
+}))
 
 const toggleFields = computed(() => [
   { key: 'showTopBar',       label: t('letterheadEditor.toggles.topBar') },
@@ -289,23 +319,9 @@ const toggleFields = computed(() => [
   { key: 'showLineNumbers',  label: t('letterheadEditor.toggles.lineNumbers') },
 ])
 
-// ─── Date format ───────────────────────────────────────────────────────────────
-const formatDate = (d: string) => {
-  if (!d) return ''
-  const [y, m, day] = d.split('-')
-  if (!y || !m || !day) return d
-  return new Date(+y, +m - 1, +day).toLocaleDateString(locale.value, { year: 'numeric', month: 'long', day: 'numeric' })
-}
-
 // ─── Header-layout / orientation display labels ─────────────────────────────────
 const layoutLabel = (l: string) => t(`letterheadEditor.design.layout${l.charAt(0).toUpperCase()}${l.slice(1)}`)
 const orientationLabel = (o: string) => t(`letterheadEditor.settings.${o}`)
-
-// ─── Body lines (for line-number display) ──────────────────────────────────────
-const bodyLines = computed(() => form.value.body.split('\n'))
-
-// ─── Footer page placeholder ───────────────────────────────────────────────────
-const fmtFooter = (s: string) => s.replace('{page}', '1').replace('{total}', '1')
 
 // ─── Print ─────────────────────────────────────────────────────────────────────
 const handlePrint = () => window.print()
@@ -405,16 +421,16 @@ const handleSave = async () => {
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button @click="handlePrint" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-lg transition-colors" :title="t('invoiceEditor.toolbar.print')">
+        <button @click="handlePrint" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-full transition-colors" :title="t('invoiceEditor.toolbar.print')">
           <Icon icon="lucide:printer" class="w-3.5 h-3.5" /><span class="hidden sm:inline"> {{ t('invoiceEditor.toolbar.print') }}</span>
         </button>
-        <button @click="showShareModal = true" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-lg transition-colors" :title="t('invoiceEditor.toolbar.share')">
+        <button @click="showShareModal = true" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-full transition-colors" :title="t('invoiceEditor.toolbar.share')">
           <Icon icon="lucide:share-2" class="w-3.5 h-3.5" /><span class="hidden sm:inline"> {{ t('invoiceEditor.toolbar.share') }}</span>
         </button>
         <button
           @click="handleSave"
           :disabled="getLoader('isSaving')"
-          class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-semibold rounded-lg transition-colors bg-green-700 hover:bg-green-700/90 text-bg-100 disabled:opacity-60 disabled:cursor-not-allowed"
+          class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-semibold rounded-full transition-colors bg-green-700 hover:bg-green-700/90 text-bg-100 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <Icon v-if="getLoader('isSaving')" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
           <Icon v-else icon="lucide:check" class="w-3.5 h-3.5" />
@@ -603,7 +619,7 @@ const handleSave = async () => {
                   <div class="flex flex-wrap gap-1">
                     <button
                       v-for="o in toneOptions" :key="o" type="button"
-                      class="px-2.5 py-1 rounded-md text-[11px] border transition"
+                      class="px-2.5 py-1 rounded-full text-[11px] border transition"
                       :class="aiTone === o ? 'bg-green-700 text-bg-100 border-green-700' : 'border-gray-400 text-gray-700 hover:text-gray-1000'"
                       @click="aiTone = o"
                     >{{ t(`letterheadEditor.ai.tones.${o}`) }}</button>
@@ -615,7 +631,7 @@ const handleSave = async () => {
                   <div class="flex flex-wrap gap-1">
                     <button
                       v-for="o in lengthOptions" :key="o" type="button"
-                      class="px-2.5 py-1 rounded-md text-[11px] border transition"
+                      class="px-2.5 py-1 rounded-full text-[11px] border transition"
                       :class="aiLength === o ? 'bg-green-700 text-bg-100 border-green-700' : 'border-gray-400 text-gray-700 hover:text-gray-1000'"
                       @click="aiLength = o"
                     >{{ t(`letterheadEditor.ai.lengths.${o}`) }}</button>
@@ -656,7 +672,7 @@ const handleSave = async () => {
                 </span>
                 <button
                   v-for="a in bodyActions" :key="a" type="button"
-                  class="px-2 py-0.5 rounded-md text-[10.5px] border border-gray-400 text-gray-700 hover:text-gray-1000 hover:border-gray-500 transition disabled:opacity-50 inline-flex items-center gap-1"
+                  class="px-2 py-0.5 rounded-full text-[10.5px] border border-gray-400 text-gray-700 hover:text-gray-1000 hover:border-gray-500 transition disabled:opacity-50 inline-flex items-center gap-1"
                   :disabled="!!aiBusyAction"
                   @click="transformBody(a)"
                 >
@@ -706,30 +722,7 @@ const handleSave = async () => {
             <!-- Theme picker -->
             <div>
               <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.design.theme') }}</p>
-              <div class="grid grid-cols-3 gap-2">
-                <button
-                  v-for="th in themes" :key="th.id"
-                  @click="form.theme = th.id as any"
-                  :class="[
-                    'p-2 rounded-lg border text-left transition-all',
-                    form.theme === th.id ? 'border-green-700 bg-green-700/10' : 'border-gray-500 bg-gray-400/30 hover:border-gray-500'
-                  ]"
-                >
-                  <!-- Mini preview -->
-                  <div class="bg-white rounded mb-1.5 overflow-hidden h-12 relative">
-                    <div v-if="['classic','bold','executive'].includes(th.id)" class="h-1 w-full" :style="{ backgroundColor: form.accentColor }"></div>
-                    <div v-if="th.id === 'modern'" class="absolute left-0 top-0 bottom-0 w-3" :style="{ backgroundColor: form.accentColor }"></div>
-                    <div class="p-1.5" :class="th.id === 'modern' ? 'ml-3' : ''">
-                      <div class="h-1 rounded mb-1" :style="{ backgroundColor: form.accentColor, width: '50%' }"></div>
-                      <div class="h-px bg-gray-200 mb-1"></div>
-                      <div class="h-px bg-gray-100 w-5/6 mb-0.5"></div>
-                      <div class="h-px bg-gray-100 w-4/6"></div>
-                    </div>
-                    <div v-if="th.id === 'legal'" class="absolute bottom-0 left-0 right-0 h-1" :style="{ backgroundColor: form.accentColor }"></div>
-                  </div>
-                  <p :class="['text-[9px] font-semibold leading-tight', form.theme === th.id ? 'text-green-700' : 'text-gray-900']">{{ th.label }}</p>
-                </button>
-              </div>
+              <DesignPicker v-model:design="form.theme" v-model:accent="form.accentColor" kind="letterhead" :brand-colours="orgBrandColors" />
             </div>
 
             <div class="h-px bg-gray-400"></div>
@@ -913,391 +906,7 @@ const handleSave = async () => {
             :style="{ transform: `scale(${zoom})`, transformOrigin: 'top center', width: '794px', marginBottom: `${(zoom - 1) * -100}%` }"
           >
 
-            <!-- ════════════════════ CLASSIC ════════════════════ -->
-            <div
-              v-if="form.theme === 'classic'"
-              class="print-document bg-white shadow-2xl relative overflow-hidden"
-              :style="{ fontFamily: form.fontFamily, color: '#1f2937', fontSize: '13px', minHeight: '1080px' }"
-            >
-              <div v-if="form.showTopBar" class="h-1.5 w-full" :style="{ backgroundColor: form.accentColor }"></div>
-              <!-- Watermark -->
-              <div v-if="form.showWatermark && form.watermark" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-35deg); z-index: 1">
-                <span class="text-8xl font-black tracking-widest opacity-[0.04] whitespace-nowrap" :style="{ color: form.watermarkColor }">{{ form.watermark }}</span>
-              </div>
-              <!-- Stamp -->
-              <div v-if="form.stamp" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-25deg); z-index: 2">
-                <div class="text-6xl font-extrabold tracking-widest border-4 px-8 py-4 rounded opacity-[0.15]" :style="{ color: stampColorFor(form.stamp), borderColor: stampColorFor(form.stamp) }">{{ form.stamp }}</div>
-              </div>
-
-              <div class="p-12" style="position: relative; z-index: 3">
-                <!-- Header -->
-                <div :class="['mb-8', form.headerLayout === 'center' ? 'text-center' : form.headerLayout === 'right' ? 'text-right' : form.headerLayout === 'split' ? 'flex justify-between items-start' : 'flex items-start gap-4']">
-                  <div :class="form.headerLayout === 'split' ? '' : ''">
-                    <img v-if="form.logoUrl && form.showLogo" :src="form.logoUrl" alt="Logo" :class="['h-14 w-auto object-contain mb-2', form.headerLayout === 'center' ? 'mx-auto' : form.headerLayout === 'right' ? 'ml-auto' : '']" />
-                    <div class="text-lg font-bold" :style="{ color: form.accentColor }">{{ form.company }}</div>
-                    <div v-if="form.tagline" class="text-xs text-gray-400 mt-0.5">{{ form.tagline }}</div>
-                  </div>
-                  <div v-if="form.headerLayout === 'split'" class="text-right text-xs text-gray-500 space-y-0.5">
-                    <div v-if="form.email">{{ form.email }}</div>
-                    <div v-if="form.phone">{{ form.phone }}</div>
-                    <div v-if="form.website">{{ form.website }}</div>
-                    <div v-if="form.address" class="whitespace-pre-line">{{ form.address }}</div>
-                  </div>
-                </div>
-                <div v-if="form.headerLayout !== 'split'" class="text-xs text-gray-500 mb-6 space-y-0.5" :class="form.headerLayout === 'center' ? 'text-center' : form.headerLayout === 'right' ? 'text-right' : ''">
-                  <div v-if="form.email">{{ form.email }}</div>
-                  <div v-if="form.phone">{{ form.phone }}</div>
-                  <div v-if="form.website">{{ form.website }}</div>
-                  <div v-if="form.address" class="whitespace-pre-line">{{ form.address }}</div>
-                </div>
-
-                <div v-if="form.showDivider" class="h-px mb-8" :style="{ backgroundColor: form.accentColor + '40' }"></div>
-
-                <!-- Date / Ref -->
-                <div v-if="form.showDate || form.showRef" class="flex gap-8 mb-6 text-xs">
-                  <div v-if="form.showDate">
-                    <div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:10px">{{ t('letterheadView.doc.date') }}</div>
-                    <div class="font-semibold text-gray-700">{{ formatDate(form.date) }}</div>
-                  </div>
-                  <div v-if="form.showRef">
-                    <div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:10px">{{ t('letterheadView.doc.reference') }}</div>
-                    <div class="font-semibold text-gray-700 font-mono">{{ form.refNumber }}</div>
-                  </div>
-                </div>
-
-                <!-- Subject -->
-                <div v-if="form.subject" class="mb-6">
-                  <span class="font-semibold text-gray-800">{{ t('letterheadView.doc.re') }} </span>
-                  <span class="text-gray-700">{{ form.subject }}</span>
-                </div>
-
-                <!-- Salutation -->
-                <p v-if="form.salutation" class="text-gray-700 mb-4">{{ form.salutation }}</p>
-
-                <!-- Body -->
-                <div class="text-gray-600 leading-relaxed mb-8 whitespace-pre-line" style="line-height: 1.8">
-                  <template v-if="form.showLineNumbers">
-                    <div v-for="(line, i) in bodyLines" :key="i" class="flex gap-4">
-                      <span class="text-gray-300 select-none w-6 text-right shrink-0" style="font-size:11px">{{ i + 1 }}</span>
-                      <span>{{ line }}</span>
-                    </div>
-                  </template>
-                  <template v-else>{{ form.body }}</template>
-                </div>
-
-                <!-- Closing -->
-                <div class="mb-10">
-                  <p class="text-gray-700 mb-12">{{ form.closing }}</p>
-                  <img v-if="form.signatureUrl" :src="form.signatureUrl" alt="Signature" class="h-12 w-auto object-contain mb-1" />
-                  <div class="font-semibold text-gray-800">{{ form.signerName }}</div>
-                  <div class="text-xs text-gray-500">{{ form.signerTitle }}</div>
-                  <div v-if="form.company" class="text-xs text-gray-400">{{ form.company }}</div>
-                </div>
-
-                <!-- Company details strip -->
-                <div v-if="form.regNumber || form.vatNumber" class="border-t border-gray-100 pt-4 text-xs text-gray-400 flex flex-wrap gap-x-6">
-                  <span v-if="form.regNumber">Reg. No: {{ form.regNumber }}</span>
-                  <span v-if="form.vatNumber">VAT: {{ form.vatNumber }}</span>
-                </div>
-
-                <!-- Footer -->
-                <div v-if="form.showFooter" class="absolute bottom-8 left-12 right-12 flex justify-between items-center" style="font-size: 10px">
-                  <span class="text-gray-400">{{ fmtFooter(form.footerLeft) || form.website }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerCenter) || form.company }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerRight) }}</span>
-                </div>
-                <div v-if="form.showBottomBar" class="absolute bottom-0 left-0 right-0 h-1.5" :style="{ backgroundColor: form.accentColor }"></div>
-              </div>
-            </div>
-
-            <!-- ════════════════════ MODERN (sidebar) ════════════════════ -->
-            <div
-              v-else-if="form.theme === 'modern'"
-              class="print-document bg-white shadow-2xl relative overflow-hidden flex"
-              :style="{ fontFamily: form.fontFamily, color: '#1f2937', fontSize: '13px', minHeight: '1080px' }"
-            >
-              <!-- Watermark -->
-              <div v-if="form.showWatermark && form.watermark" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-35deg); z-index: 1">
-                <span class="text-8xl font-black tracking-widest opacity-[0.04] whitespace-nowrap" :style="{ color: form.watermarkColor }">{{ form.watermark }}</span>
-              </div>
-              <div v-if="form.stamp" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-25deg); z-index: 2">
-                <div class="text-6xl font-extrabold tracking-widest border-4 px-8 py-4 rounded opacity-[0.15]" :style="{ color: stampColorFor(form.stamp), borderColor: stampColorFor(form.stamp) }">{{ form.stamp }}</div>
-              </div>
-
-              <!-- Left panel -->
-              <div class="shrink-0 flex flex-col p-8" :style="{ backgroundColor: form.accentColor, width: '220px', position: 'relative', zIndex: 3 }">
-                <img v-if="form.logoUrl && form.showLogo" :src="form.logoUrl" alt="Logo" class="h-12 w-auto object-contain mb-6 brightness-0 invert" />
-                <div v-else class="mb-6"></div>
-                <div class="text-white font-bold text-lg leading-tight mb-1">{{ form.company }}</div>
-                <div v-if="form.tagline" class="text-white/70 text-xs mb-6">{{ form.tagline }}</div>
-                <div class="space-y-4 mt-auto">
-                  <div>
-                    <div class="text-white/50 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.contact') }}</div>
-                    <div v-if="form.email"   class="text-white/80 text-xs">{{ form.email }}</div>
-                    <div v-if="form.phone"   class="text-white/80 text-xs">{{ form.phone }}</div>
-                    <div v-if="form.website" class="text-white/80 text-xs">{{ form.website }}</div>
-                  </div>
-                  <div v-if="form.address">
-                    <div class="text-white/50 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('invoiceEditor.from.address') }}</div>
-                    <div class="text-white/80 text-xs whitespace-pre-line leading-relaxed">{{ form.address }}</div>
-                  </div>
-                  <div v-if="form.regNumber || form.vatNumber">
-                    <div class="text-white/50 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.registration') }}</div>
-                    <div v-if="form.regNumber" class="text-white/70 text-xs font-mono">{{ form.regNumber }}</div>
-                    <div v-if="form.vatNumber" class="text-white/70 text-xs font-mono">{{ form.vatNumber }}</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right content -->
-              <div class="flex-1 p-10 flex flex-col" style="position: relative; z-index: 3">
-                <!-- Date / Ref -->
-                <div class="flex justify-end gap-6 mb-8 text-xs">
-                  <div v-if="form.showDate" class="text-right">
-                    <div class="text-gray-400 uppercase tracking-widest mb-0.5" style="font-size:9px">{{ t('letterheadView.doc.date') }}</div>
-                    <div class="font-semibold text-gray-700">{{ formatDate(form.date) }}</div>
-                  </div>
-                  <div v-if="form.showRef" class="text-right">
-                    <div class="text-gray-400 uppercase tracking-widest mb-0.5" style="font-size:9px">{{ t('letterheadView.doc.reference') }}</div>
-                    <div class="font-semibold text-gray-700 font-mono">{{ form.refNumber }}</div>
-                  </div>
-                </div>
-                <div v-if="form.subject" class="text-base font-bold text-gray-800 mb-6" :style="{ color: form.accentColor }">Re: {{ form.subject }}</div>
-                <p v-if="form.salutation" class="text-gray-700 mb-4">{{ form.salutation }}</p>
-                <div class="text-gray-600 leading-relaxed mb-10 whitespace-pre-line flex-1" style="line-height: 1.8">{{ form.body }}</div>
-                <div class="mb-6">
-                  <p class="text-gray-700 mb-10">{{ form.closing }}</p>
-                  <img v-if="form.signatureUrl" :src="form.signatureUrl" alt="Signature" class="h-10 w-auto object-contain mb-1" />
-                  <div class="font-semibold text-gray-800">{{ form.signerName }}</div>
-                  <div class="text-xs text-gray-500">{{ form.signerTitle }}</div>
-                </div>
-                <div v-if="form.showFooter" class="border-t border-gray-100 pt-4 flex justify-between" style="font-size:10px">
-                  <span class="text-gray-400">{{ fmtFooter(form.footerLeft) || form.website }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerCenter) }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerRight) }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ════════════════════ MINIMAL ════════════════════ -->
-            <div
-              v-else-if="form.theme === 'minimal'"
-              class="print-document bg-white shadow-2xl relative overflow-hidden"
-              :style="{ fontFamily: form.fontFamily, color: '#1f2937', fontSize: '13px', minHeight: '1080px' }"
-            >
-              <div v-if="form.showWatermark && form.watermark" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-35deg); z-index: 1">
-                <span class="text-8xl font-black tracking-widest opacity-[0.04] whitespace-nowrap" :style="{ color: form.watermarkColor }">{{ form.watermark }}</span>
-              </div>
-              <div v-if="form.stamp" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-25deg); z-index: 2">
-                <div class="text-6xl font-extrabold tracking-widest border-4 px-8 py-4 rounded opacity-[0.15]" :style="{ color: stampColorFor(form.stamp), borderColor: stampColorFor(form.stamp) }">{{ form.stamp }}</div>
-              </div>
-              <div class="p-14" style="position: relative; z-index: 3; max-width: 600px; margin: 0 auto">
-                <div class="mb-10">
-                  <img v-if="form.logoUrl && form.showLogo" :src="form.logoUrl" alt="Logo" class="h-10 w-auto object-contain mb-3" />
-                  <div class="font-bold text-xl text-gray-900">{{ form.company }}</div>
-                  <div v-if="form.tagline" class="text-xs text-gray-400 mt-0.5">{{ form.tagline }}</div>
-                </div>
-                <div v-if="form.showDivider" class="w-8 mb-8" style="height: 2px" :style="{ backgroundColor: form.accentColor }"></div>
-                <div class="flex gap-8 mb-8 text-xs text-gray-500">
-                  <div v-if="form.showDate">{{ formatDate(form.date) }}</div>
-                  <div v-if="form.showRef" class="font-mono">{{ form.refNumber }}</div>
-                </div>
-                <div v-if="form.subject" class="font-semibold text-gray-800 mb-6">{{ form.subject }}</div>
-                <p v-if="form.salutation" class="text-gray-700 mb-5">{{ form.salutation }}</p>
-                <div class="text-gray-600 leading-loose mb-12 whitespace-pre-line" style="line-height: 2">{{ form.body }}</div>
-                <p class="text-gray-700 mb-14">{{ form.closing }}</p>
-                <img v-if="form.signatureUrl" :src="form.signatureUrl" alt="Signature" class="h-10 w-auto object-contain mb-1" />
-                <div class="font-semibold text-gray-800">{{ form.signerName }}</div>
-                <div class="text-xs text-gray-500">{{ form.signerTitle }}</div>
-                <div v-if="form.showFooter" class="absolute bottom-10 left-14 right-14 flex justify-between border-t border-gray-100 pt-4" style="font-size:10px">
-                  <span class="text-gray-400">{{ fmtFooter(form.footerLeft) || form.company }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerRight) }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ════════════════════ BOLD ════════════════════ -->
-            <div
-              v-else-if="form.theme === 'bold'"
-              class="print-document bg-white shadow-2xl relative overflow-hidden"
-              :style="{ fontFamily: form.fontFamily, color: '#1f2937', fontSize: '13px', minHeight: '1080px' }"
-            >
-              <div v-if="form.showWatermark && form.watermark" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-35deg); z-index: 1">
-                <span class="text-8xl font-black tracking-widest opacity-[0.04] whitespace-nowrap" :style="{ color: form.watermarkColor }">{{ form.watermark }}</span>
-              </div>
-              <div v-if="form.stamp" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-25deg); z-index: 2">
-                <div class="text-6xl font-extrabold tracking-widest border-4 px-8 py-4 rounded opacity-[0.15]" :style="{ color: stampColorFor(form.stamp), borderColor: stampColorFor(form.stamp) }">{{ form.stamp }}</div>
-              </div>
-              <!-- Bold header block -->
-              <div class="px-12 py-10 relative" :style="{ backgroundColor: form.accentColor, zIndex: 3 }">
-                <div class="flex justify-between items-end">
-                  <div>
-                    <img v-if="form.logoUrl && form.showLogo" :src="form.logoUrl" alt="Logo" class="h-12 w-auto object-contain mb-3 brightness-0 invert" />
-                    <div class="text-white font-black text-2xl tracking-tight">{{ form.company }}</div>
-                    <div v-if="form.tagline" class="text-white/70 text-sm">{{ form.tagline }}</div>
-                  </div>
-                  <div class="text-right text-white/80 text-xs space-y-0.5">
-                    <div v-if="form.email">{{ form.email }}</div>
-                    <div v-if="form.phone">{{ form.phone }}</div>
-                    <div v-if="form.website">{{ form.website }}</div>
-                  </div>
-                </div>
-              </div>
-              <div class="p-12" style="position: relative; z-index: 3">
-                <div class="flex gap-8 mb-8 text-xs">
-                  <div v-if="form.showDate"><div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.date') }}</div><div class="font-bold text-gray-800">{{ formatDate(form.date) }}</div></div>
-                  <div v-if="form.showRef"><div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.reference') }}</div><div class="font-bold text-gray-800 font-mono">{{ form.refNumber }}</div></div>
-                </div>
-                <div v-if="form.subject" class="text-lg font-black text-gray-900 mb-6 pb-3" :style="{ borderBottom: `3px solid ${form.accentColor}` }">{{ form.subject }}</div>
-                <p v-if="form.salutation" class="text-gray-700 mb-4">{{ form.salutation }}</p>
-                <div class="text-gray-600 leading-relaxed mb-10 whitespace-pre-line" style="line-height: 1.9">{{ form.body }}</div>
-                <p class="text-gray-700 mb-12">{{ form.closing }}</p>
-                <img v-if="form.signatureUrl" :src="form.signatureUrl" alt="Signature" class="h-10 w-auto object-contain mb-1" />
-                <div class="font-bold text-gray-800">{{ form.signerName }}</div>
-                <div class="text-xs text-gray-500">{{ form.signerTitle }}</div>
-                <div v-if="form.address" class="mt-6 p-4 rounded text-xs text-gray-500 leading-relaxed" :style="{ backgroundColor: form.accentColor + '10', borderLeft: `3px solid ${form.accentColor}` }">
-                  <span class="font-semibold text-gray-700">{{ t('letterheadView.doc.addressInline') }} </span>{{ form.address.replace(/\n/g, ', ') }}
-                  <span v-if="form.regNumber"> · Reg: {{ form.regNumber }}</span>
-                  <span v-if="form.vatNumber"> · VAT: {{ form.vatNumber }}</span>
-                </div>
-                <div v-if="form.showFooter" class="absolute bottom-8 left-12 right-12 flex justify-between" style="font-size:10px">
-                  <span class="text-gray-400">{{ fmtFooter(form.footerLeft) || form.website }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerCenter) }}</span>
-                  <span class="text-gray-400">{{ fmtFooter(form.footerRight) }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ════════════════════ LEGAL ════════════════════ -->
-            <div
-              v-else-if="form.theme === 'legal'"
-              class="print-document bg-white shadow-2xl relative overflow-hidden"
-              :style="{ fontFamily: `'Times New Roman', Times, serif`, color: '#111827', fontSize: '13px', minHeight: '1080px' }"
-            >
-              <div v-if="form.showWatermark && form.watermark" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-35deg); z-index: 1">
-                <span class="text-8xl font-black tracking-widest opacity-[0.04] whitespace-nowrap" :style="{ color: form.watermarkColor }">{{ form.watermark }}</span>
-              </div>
-              <div v-if="form.stamp" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-25deg); z-index: 2">
-                <div class="text-6xl font-extrabold tracking-widest border-4 px-8 py-4 rounded opacity-[0.15]" :style="{ color: stampColorFor(form.stamp), borderColor: stampColorFor(form.stamp) }">{{ form.stamp }}</div>
-              </div>
-              <div class="p-12 pb-24" style="position: relative; z-index: 3">
-                <!-- Legal header: centred -->
-                <div class="text-center mb-8">
-                  <img v-if="form.logoUrl && form.showLogo" :src="form.logoUrl" alt="Logo" class="h-12 w-auto object-contain mx-auto mb-3" />
-                  <div class="text-base font-bold uppercase tracking-widest text-gray-900">{{ form.company }}</div>
-                  <div v-if="form.tagline" class="text-xs text-gray-500 mt-0.5">{{ form.tagline }}</div>
-                  <div class="text-xs text-gray-500 mt-1">{{ [form.email, form.phone, form.website].filter(Boolean).join(' · ') }}</div>
-                  <div v-if="form.address" class="text-xs text-gray-500 mt-0.5">{{ form.address.replace(/\n/g, ', ') }}</div>
-                </div>
-                <div class="h-px bg-gray-400 mb-1"></div>
-                <div class="h-px bg-gray-200 mb-8"></div>
-                <div class="flex justify-between text-xs text-gray-500 mb-8">
-                  <span v-if="form.showDate">{{ formatDate(form.date) }}</span>
-                  <span v-if="form.showRef" class="font-mono">Ref: {{ form.refNumber }}</span>
-                </div>
-                <div v-if="form.subject" class="text-center font-bold uppercase text-gray-800 mb-8 tracking-wider">{{ form.subject }}</div>
-                <p v-if="form.salutation" class="mb-6 text-gray-800">{{ form.salutation }}</p>
-                <div class="text-gray-700 leading-relaxed mb-12 whitespace-pre-line text-justify" style="line-height: 2">
-                  <template v-if="form.showLineNumbers">
-                    <div v-for="(line, i) in bodyLines" :key="i" class="flex gap-6">
-                      <span class="text-gray-400 select-none w-8 text-right shrink-0" style="font-size:11px">{{ i + 1 }}</span>
-                      <span>{{ line }}</span>
-                    </div>
-                  </template>
-                  <template v-else>{{ form.body }}</template>
-                </div>
-                <p class="text-gray-800 mb-14">{{ form.closing }}</p>
-                <img v-if="form.signatureUrl" :src="form.signatureUrl" alt="Signature" class="h-12 w-auto object-contain mb-1" />
-                <div class="font-bold text-gray-800">{{ form.signerName }}</div>
-                <div class="text-sm text-gray-600">{{ form.signerTitle }}</div>
-                <div v-if="form.company" class="text-sm text-gray-600">{{ form.company }}</div>
-                <div v-if="form.regNumber || form.vatNumber" class="mt-4 text-xs text-gray-400">
-                  <span v-if="form.regNumber">Reg. No: {{ form.regNumber }}</span>
-                  <span v-if="form.regNumber && form.vatNumber"> · </span>
-                  <span v-if="form.vatNumber">VAT: {{ form.vatNumber }}</span>
-                </div>
-              </div>
-              <!-- Legal footer with double rule -->
-              <div v-if="form.showFooter" class="absolute bottom-0 left-0 right-0 px-12 pb-6">
-                <div class="h-px bg-gray-400 mb-0.5"></div>
-                <div class="h-px bg-gray-200 mb-3"></div>
-                <div class="flex justify-between text-xs text-gray-400">
-                  <span>{{ fmtFooter(form.footerLeft) || form.company }}</span>
-                  <span>{{ fmtFooter(form.footerCenter) }}</span>
-                  <span>{{ fmtFooter(form.footerRight) }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ════════════════════ EXECUTIVE ════════════════════ -->
-            <div
-              v-else-if="form.theme === 'executive'"
-              class="print-document bg-white shadow-2xl relative overflow-hidden"
-              :style="{ fontFamily: form.fontFamily, color: '#1f2937', fontSize: '13px', minHeight: '1080px' }"
-            >
-              <div v-if="form.showTopBar" class="h-2 w-full" :style="{ backgroundColor: form.accentColor }"></div>
-              <div v-if="form.showWatermark && form.watermark" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-35deg); z-index: 1">
-                <span class="text-8xl font-black tracking-widest opacity-[0.04] whitespace-nowrap" :style="{ color: form.watermarkColor }">{{ form.watermark }}</span>
-              </div>
-              <div v-if="form.stamp" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="transform: rotate(-25deg); z-index: 2">
-                <div class="text-6xl font-extrabold tracking-widest border-4 px-8 py-4 rounded opacity-[0.15]" :style="{ color: stampColorFor(form.stamp), borderColor: stampColorFor(form.stamp) }">{{ form.stamp }}</div>
-              </div>
-              <div class="px-12 py-10" style="position: relative; z-index: 3">
-                <!-- Executive header: two columns -->
-                <div class="flex justify-between items-start mb-8">
-                  <div>
-                    <img v-if="form.logoUrl && form.showLogo" :src="form.logoUrl" alt="Logo" class="h-14 w-auto object-contain mb-3" />
-                    <div class="text-2xl font-bold" :style="{ color: form.accentColor }">{{ form.company }}</div>
-                    <div v-if="form.tagline" class="text-xs text-gray-400 mt-0.5">{{ form.tagline }}</div>
-                  </div>
-                  <div class="text-right text-xs text-gray-500 space-y-0.5 mt-1">
-                    <div v-if="form.email">{{ form.email }}</div>
-                    <div v-if="form.phone">{{ form.phone }}</div>
-                    <div v-if="form.website">{{ form.website }}</div>
-                    <div v-if="form.address" class="whitespace-pre-line mt-1 text-right">{{ form.address }}</div>
-                  </div>
-                </div>
-
-                <!-- Accent rule -->
-                <div class="flex mb-8" style="height: 3px; border-radius: 2px" :style="{ backgroundColor: form.accentColor }"></div>
-
-                <!-- Meta strip -->
-                <div class="grid grid-cols-3 gap-4 border border-gray-100 rounded p-4 mb-8 text-xs" :style="{ backgroundColor: form.accentColor + '08' }">
-                  <div v-if="form.showDate">
-                    <div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.date') }}</div>
-                    <div class="font-semibold text-gray-700">{{ formatDate(form.date) }}</div>
-                  </div>
-                  <div v-if="form.showRef">
-                    <div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.reference') }}</div>
-                    <div class="font-semibold text-gray-700 font-mono">{{ form.refNumber }}</div>
-                  </div>
-                  <div v-if="form.subject">
-                    <div class="text-gray-400 uppercase tracking-widest mb-1" style="font-size:9px">{{ t('letterheadView.doc.subject') }}</div>
-                    <div class="font-semibold text-gray-700">{{ form.subject }}</div>
-                  </div>
-                </div>
-
-                <p v-if="form.salutation" class="text-gray-700 mb-5">{{ form.salutation }}</p>
-                <div class="text-gray-600 leading-relaxed mb-10 whitespace-pre-line" style="line-height: 1.9">{{ form.body }}</div>
-                <p class="text-gray-700 mb-12">{{ form.closing }}</p>
-                <img v-if="form.signatureUrl" :src="form.signatureUrl" alt="Signature" class="h-12 w-auto object-contain mb-1" />
-                <div class="font-semibold text-gray-800">{{ form.signerName }}</div>
-                <div class="text-xs text-gray-500">{{ form.signerTitle }}</div>
-                <div v-if="form.company" class="text-xs text-gray-400">{{ form.company }}</div>
-                <div v-if="form.regNumber || form.vatNumber" class="mt-2 text-xs text-gray-400">
-                  <span v-if="form.regNumber">Reg: {{ form.regNumber }}</span>
-                  <span v-if="form.vatNumber"> · VAT: {{ form.vatNumber }}</span>
-                </div>
-
-                <div v-if="form.showFooter" class="absolute bottom-8 left-12 right-12 border-t-2 pt-4 flex justify-between" :style="{ borderColor: form.accentColor + '40' }">
-                  <span class="text-gray-400" style="font-size:10px">{{ fmtFooter(form.footerLeft) || form.website }}</span>
-                  <span class="text-gray-400" style="font-size:10px">{{ fmtFooter(form.footerCenter) || form.company }}</span>
-                  <span class="text-gray-400" style="font-size:10px">{{ fmtFooter(form.footerRight) }}</span>
-                </div>
-                <div v-if="form.showBottomBar" class="absolute bottom-0 left-0 right-0 h-2" :style="{ backgroundColor: form.accentColor }"></div>
-              </div>
-            </div>
-
+            <LetterSheet :doc="previewDoc" :zoom="1" />
           </div>
         </div>
       </main>
@@ -1315,23 +924,3 @@ const handleSave = async () => {
   />
 </template>
 
-<style>
-@media print {
-  body * { visibility: hidden; }
-  .print-zoom-wrapper { transform: none !important; width: 100% !important; margin: 0 !important; }
-  .print-document, .print-document * {
-    visibility: visible;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .print-document {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    box-shadow: none !important;
-  }
-  @page { margin: 0; size: A4; }
-}
-</style>

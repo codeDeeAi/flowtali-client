@@ -283,7 +283,7 @@ const statusBadge = (status: string) => {
     completed: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     cancelled: 'bg-red-500/10 text-red-400 border-red-500/20',
   };
-  return 'text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ' + (map[status] ?? map.draft);
+  return 'text-xs font-semibold px-1.5 py-0.5 rounded-full border ' + (map[status] ?? map.draft);
 };
 
 const PROJECT_STATUSES = ['draft', 'active', 'on_hold', 'completed', 'cancelled'];
@@ -355,9 +355,9 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="page-title">{{ project.title }}</h1>
               <span :class="statusBadge(project.status)">{{ statusLabel(project.status) }}</span>
-              <span v-if="project.status_tracking === 'auto'" class="text-[10px] text-green-700 border border-green-700/30 bg-green-700/8 px-1.5 py-0.5 rounded-full font-semibold">{{ t('projects.tracking.auto') }}</span>
+              <span v-if="project.status_tracking === 'auto'" class="text-xs text-green-700 border border-green-700/30 bg-green-700/8 px-1.5 py-0.5 rounded-full font-semibold">{{ t('projects.tracking.auto') }}</span>
             </div>
-            <p class="page-subtitle">{{ project.number }}{{ project.client ? ` · ${project.client.name}` : '' }}</p>
+            <p class="page-subtitle">{{ project.number }}{{ project.client ? `, ${project.client.name}` : '' }}</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
@@ -366,7 +366,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               v-if="can('invoices.create')"
               @click="router.push({ name: 'invoices.create', query: { project_id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
               title="New Invoice for this project"
             >
               <Icon icon="lucide:file-plus" class="w-3.5 h-3.5" /> Invoice
@@ -374,7 +374,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               v-if="can('receipts.create')"
               @click="router.push({ name: 'receipts.create', query: { project_id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
               title="New Receipt for this project"
             >
               <Icon icon="lucide:receipt" class="w-3.5 h-3.5" /> Receipt
@@ -382,7 +382,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               v-if="can('letterheads.create')"
               @click="router.push({ name: 'letterheads.create', query: { project_id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
               title="New Letterhead for this project"
             >
               <Icon icon="lucide:file" class="w-3.5 h-3.5" /> Letterhead
@@ -392,14 +392,14 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
           <div v-if="can('projects.update')" class="flex items-center gap-1.5">
             <button
               @click="router.push({ name: 'projects.edit', params: { id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-green-700/10 hover:bg-green-700/20 text-green-700 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-green-700/10 hover:bg-green-700/20 text-green-700 text-xs transition-colors"
             >
               <Icon icon="lucide:pencil" class="w-3.5 h-3.5" /> Edit
             </button>
             <button
               v-if="can('projects.delete')"
               @click="showDeleteConfirm = true"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-900/20 hover:bg-red-900/40 text-red-400 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-red-900/20 hover:bg-red-900/40 text-red-400 text-xs transition-colors"
             >
               <Icon icon="lucide:trash-2" class="w-3.5 h-3.5" />
             </button>
@@ -483,7 +483,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
           </dl>
           <!-- Progress bar -->
           <div v-if="(project.financials?.total_invoiced ?? 0) > 0">
-            <div class="flex justify-between text-[10px] text-gray-700 mb-1">
+            <div class="flex justify-between text-xs text-gray-700 mb-1">
               <span>{{ t('projects.financials.paymentProgress') }}</span>
               <span>{{ paidPercent }}%</span>
             </div>
@@ -510,7 +510,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
           <button
             v-if="can('projects.update')"
             @click="openAssignClient"
-            class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
+            class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
           >
             <Icon icon="lucide:user-plus" class="w-3.5 h-3.5" /> Assign Client
           </button>
@@ -533,7 +533,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             </div>
             <button
               @click="router.push({ name: 'clients.view', params: { id: project.client.id } })"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
             >
               <Icon icon="lucide:external-link" class="w-3.5 h-3.5" /> View Client
             </button>
@@ -552,14 +552,14 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
           <div v-if="can('projects.update')" class="px-5 py-3 border-t border-gray-400 flex items-center gap-2">
             <button
               @click="openAssignClient"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
             >
               <Icon icon="lucide:refresh-cw" class="w-3.5 h-3.5" /> Change Client
             </button>
             <button
               @click="assignClient(null)"
               :disabled="isAssigningClient"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-red-900/30 text-gray-700 hover:text-red-400 text-xs transition-colors disabled:opacity-40"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-red-900/30 text-gray-700 hover:text-red-400 text-xs transition-colors disabled:opacity-40"
             >
               <Icon icon="lucide:user-x" class="w-3.5 h-3.5" /> Remove Client
             </button>
@@ -576,14 +576,14 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               v-if="can('invoices.create')"
               @click="router.push({ name: 'invoices.create', query: { project_id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
             >
               <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> Create Invoice
             </button>
             <button
               v-if="can('projects.update')"
               @click="openAttach('invoice')"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
             >
               <Icon icon="lucide:link" class="w-3.5 h-3.5" /> Link Existing
             </button>
@@ -599,7 +599,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <Icon icon="lucide:file-text" class="w-4 h-4 text-gray-700 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium text-gray-1000">{{ inv.number }}</div>
-              <div class="text-[11px] text-gray-700">{{ inv.to_name ?? '—' }} · {{ inv.issue_date ?? '—' }}</div>
+              <div class="text-xs text-gray-700">{{ inv.to_name ?? '—' }}, {{ inv.issue_date ?? '—' }}</div>
             </div>
             <span :class="statusBadge(inv.status)">{{ statusLabel(inv.status) }}</span>
             <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -622,14 +622,14 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               v-if="can('receipts.create')"
               @click="router.push({ name: 'receipts.create', query: { project_id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
             >
               <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> Create Receipt
             </button>
             <button
               v-if="can('projects.update')"
               @click="openAttach('receipt')"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
             >
               <Icon icon="lucide:link" class="w-3.5 h-3.5" /> Link Existing
             </button>
@@ -645,9 +645,9 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <Icon icon="lucide:receipt" class="w-4 h-4 text-gray-700 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium text-gray-1000">{{ rec.number }}</div>
-              <div class="text-[11px] text-gray-700">{{ rec.to_name ?? '—' }} · {{ rec.paid_at ?? '—' }}</div>
+              <div class="text-xs text-gray-700">{{ rec.to_name ?? '—' }}, {{ rec.paid_at ?? '—' }}</div>
             </div>
-            <span v-if="rec.stamp" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full border border-gray-500 bg-gray-500 text-gray-900">{{ rec.stamp }}</span>
+            <span v-if="rec.stamp" class="text-xs font-semibold px-1.5 py-0.5 rounded-full border border-gray-500 bg-gray-500 text-gray-900">{{ rec.stamp }}</span>
             <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <button @click="router.push({ name: 'receipts.view', params: { id: rec.id } })" class="p-1.5 rounded hover:bg-gray-500 text-gray-700 hover:text-gray-1000 transition-colors">
                 <Icon icon="lucide:external-link" class="w-3.5 h-3.5" />
@@ -668,14 +668,14 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               v-if="can('letterheads.create')"
               @click="router.push({ name: 'letterheads.create', query: { project_id: projectId } })"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors"
             >
               <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> Create Letterhead
             </button>
             <button
               v-if="can('projects.update')"
               @click="openAttach('letterhead')"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-xs transition-colors"
             >
               <Icon icon="lucide:link" class="w-3.5 h-3.5" /> Link Existing
             </button>
@@ -691,7 +691,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <Icon icon="lucide:file" class="w-4 h-4 text-gray-700 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium text-gray-1000">{{ lh.name }}</div>
-              <div class="text-[11px] text-gray-700">{{ formatDate(lh.created_at) }}</div>
+              <div class="text-xs text-gray-700">{{ formatDate(lh.created_at) }}</div>
             </div>
             <span :class="statusBadge(lh.status)">{{ statusLabel(lh.status) }}</span>
             <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -727,8 +727,8 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <Icon :icon="file.type === 'upload' ? 'lucide:file-up' : 'lucide:link'" class="w-4 h-4 text-gray-700 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-medium text-gray-1000 group-hover:text-green-700 transition-colors truncate">{{ file.name }}</div>
-              <div class="text-[11px] text-gray-700">
-                {{ file.mime_type ?? file.type }}{{ file.file_size ? ` · ${formatBytes(file.file_size)}` : '' }}
+              <div class="text-xs text-gray-700">
+                {{ file.mime_type ?? file.type }}{{ file.file_size ? `, ${formatBytes(file.file_size)}` : '' }}
               </div>
             </div>
             <button
@@ -757,7 +757,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <button
               @click="handleAddNote"
               :disabled="!noteText.trim() || isSavingNote"
-              class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Icon v-if="isSavingNote" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
               {{ isSavingNote ? t('projects.saving') : t('projects.notes.addBtn') }}
@@ -775,7 +775,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
             <div class="flex-1 pb-5 min-w-0">
               <div class="text-xs font-medium text-gray-1000">{{ activity.title }}</div>
               <div v-if="activity.body" class="text-xs text-gray-900 mt-0.5 leading-relaxed">{{ activity.body }}</div>
-              <div class="text-[11px] text-gray-700 mt-1 flex items-center gap-2">
+              <div class="text-xs text-gray-700 mt-1 flex items-center gap-2">
                 <span v-if="activity.user">{{ activity.user.name }}</span>
                 <span>{{ formatDateTime(activity.created_at) }}</span>
               </div>
@@ -789,7 +789,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
     <!-- ── Delete confirm modal ─────────────────────────── -->
     <Teleport to="body">
       <Transition name="modal">
-        <div v-if="showDeleteConfirm" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
+        <div v-if="showDeleteConfirm" class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
             <h2 class="text-lg font-semibold text-gray-1000 mb-2">{{ t('projects.deleteModal.title') }}</h2>
             <p class="text-sm text-gray-700 mb-5">{{ t('projects.deleteModal.body') }}</p>
@@ -806,7 +806,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
 
       <!-- Attach Invoice modal -->
       <Transition name="modal">
-        <div v-if="showAttachInvoice" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4" @click.self="showAttachInvoice = false">
+        <div v-if="showAttachInvoice" class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4" @click.self="showAttachInvoice = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-5 w-full max-w-md shadow-2xl">
             <h2 class="text-base font-semibold text-gray-1000 mb-4">{{ t('projects.linkModal.invoice') }}</h2>
             <div class="relative mb-3">
@@ -823,7 +823,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
               >
                 <div class="flex-1 min-w-0">
                   <div class="text-xs font-medium text-gray-1000">{{ inv.number }}</div>
-                  <div class="text-[11px] text-gray-700">{{ inv.to_name ?? '—' }}</div>
+                  <div class="text-xs text-gray-700">{{ inv.to_name ?? '—' }}</div>
                 </div>
                 <span :class="statusBadge(inv.status)">{{ statusLabel(inv.status) }}</span>
               </button>
@@ -835,7 +835,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
 
       <!-- Attach Receipt modal -->
       <Transition name="modal">
-        <div v-if="showAttachReceipt" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4" @click.self="showAttachReceipt = false">
+        <div v-if="showAttachReceipt" class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4" @click.self="showAttachReceipt = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-5 w-full max-w-md shadow-2xl">
             <h2 class="text-base font-semibold text-gray-1000 mb-4">{{ t('projects.linkModal.receipt') }}</h2>
             <div class="relative mb-3">
@@ -852,7 +852,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
               >
                 <div class="flex-1 min-w-0">
                   <div class="text-xs font-medium text-gray-1000">{{ rec.number }}</div>
-                  <div class="text-[11px] text-gray-700">{{ rec.to_name ?? '—' }}</div>
+                  <div class="text-xs text-gray-700">{{ rec.to_name ?? '—' }}</div>
                 </div>
                 <span :class="statusBadge(rec.status)">{{ statusLabel(rec.status) }}</span>
               </button>
@@ -864,7 +864,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
 
       <!-- Attach Letterhead modal -->
       <Transition name="modal">
-        <div v-if="showAttachLetterhead" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4" @click.self="showAttachLetterhead = false">
+        <div v-if="showAttachLetterhead" class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4" @click.self="showAttachLetterhead = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-5 w-full max-w-md shadow-2xl">
             <h2 class="text-base font-semibold text-gray-1000 mb-4">{{ t('projects.linkModal.letterhead') }}</h2>
             <div class="relative mb-3">
@@ -881,7 +881,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
               >
                 <div class="flex-1 min-w-0">
                   <div class="text-xs font-medium text-gray-1000">{{ lh.name }}</div>
-                  <div class="text-[11px] text-gray-700">{{ formatDate(lh.created_at) }}</div>
+                  <div class="text-xs text-gray-700">{{ formatDate(lh.created_at) }}</div>
                 </div>
                 <span :class="statusBadge(lh.status)">{{ statusLabel(lh.status) }}</span>
               </button>
@@ -893,7 +893,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
 
       <!-- Add File modal -->
       <Transition name="modal">
-        <div v-if="showAddFile" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4" @click.self="showAddFile = false">
+        <div v-if="showAddFile" class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4" @click.self="showAddFile = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-5 w-full max-w-sm shadow-2xl">
             <h2 class="text-base font-semibold text-gray-1000 mb-4">{{ t('projects.fileModal.title') }}</h2>
             <div class="space-y-3">
@@ -932,7 +932,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
 
       <!-- Assign Client modal -->
       <Transition name="modal">
-        <div v-if="showAssignClient" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4" @click.self="showAssignClient = false">
+        <div v-if="showAssignClient" class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4" @click.self="showAssignClient = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-5 w-full max-w-md shadow-2xl">
             <h2 class="text-base font-semibold text-gray-1000 mb-4">{{ project?.client ? t('projects.clientPanel.changeClient') : t('projects.clientPanel.assignClient') }}</h2>
             <div class="relative mb-3">
@@ -965,7 +965,7 @@ const paidPercent = computed(() => project.value?.financials?.paid_percent ?? 0)
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="text-xs font-medium text-gray-1000 truncate">{{ c.full_name }}</div>
-                  <div v-if="c.company" class="text-[11px] text-gray-700 truncate">{{ c.company }}</div>
+                  <div v-if="c.company" class="text-xs text-gray-700 truncate">{{ c.company }}</div>
                 </div>
                 <Icon v-if="project?.client?.id === c.id" icon="lucide:check" class="w-3.5 h-3.5 text-green-700 shrink-0" />
               </button>

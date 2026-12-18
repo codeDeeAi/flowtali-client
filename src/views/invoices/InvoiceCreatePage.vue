@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Icon } from '@iconify/vue'
 import InvoiceEditor from './InvoiceEditor.vue'
 import QuickInvoiceForm from '@/components/documents/QuickInvoiceForm.vue'
 import CreateModeHeader from '@/components/documents/CreateModeHeader.vue'
@@ -29,7 +28,7 @@ const editorPrefill = computed(() =>
 </script>
 
 <template>
-  <div v-if="mode === 'quick'" class="p-4 md:p-6 space-y-5 min-h-full">
+  <div v-if="mode === 'quick'" class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 space-y-8 max-w-[1320px]">
     <CreateModeHeader
       v-model="mode"
       :title="t('quickCreate.invoice.title')"
@@ -44,9 +43,9 @@ const editorPrefill = computed(() =>
     <button
       v-if="!isEmbed"
       type="button" @click="mode = 'quick'"
-      class="fixed bottom-4 left-4 md:left-auto md:right-4 z-30 flex items-center gap-1.5 text-xs bg-gray-200 border border-gray-500 hover:border-green-700 text-gray-1000 px-3 py-2 rounded-full shadow-lg transition-colors"
+      class="fixed bottom-4 left-4 md:left-auto md:right-4 z-30 flex items-center gap-1.5 text-xs bg-gray-200 border border-gray-500 hover:border-green-700 text-gray-1000 px-3 py-2 rounded-full min-h-11 shadow-popover transition-colors"
     >
-      <Icon icon="lucide:zap" class="w-3.5 h-3.5 text-green-700" /> {{ t('quickCreate.switchToQuick') }}
+      {{ t('quickCreate.switchToQuick') }}
     </button>
   </div>
 </template>

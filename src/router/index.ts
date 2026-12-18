@@ -1,7 +1,6 @@
 import { appRoutes } from './app'
 import { embedRoutes } from './embed'
 import { authRoutes } from '@/router/auth'
-import Homepage from '@/views/home/HomeView.vue'
 import { layouts, type TLayout } from '@/types/layout'
 import { createRouter, createWebHistory, START_LOCATION, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -121,7 +120,7 @@ const router = createRouter({
     {
       path: localizePath('/'),
       name: 'home',
-      component: Homepage,
+      component: () => import('@/views/home/HomeView.vue'),
       meta: { layout: layouts.Default },
     },
     ...authRoutes,

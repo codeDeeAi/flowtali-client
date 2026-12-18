@@ -2,7 +2,7 @@
   "title": "Répéter cette facture",
   "subtitle": "Une nouvelle copie de {number} est émise à chaque date.",
   "action": "Répéter",
-  "badge": "Se répète {freq} · prochaine le {date}",
+  "badge": "Se répète {freq}, prochaine le {date}",
   "issuedFrom": "Issue d'une facture récurrente",
   "freq": {
     "weekly": "Chaque semaine",

@@ -98,5 +98,7 @@
     "filled": "Formulaire rempli — vérifiez-le avant d'enregistrer.",
     "nothing": "Aucun client ni article trouvé. Ajoutez des montants.",
     "failed": "L'IA n'a pas pu lire cela. Veuillez réessayer."
-  }
+  },
+  "preview": "Ce que voit votre client",
+  "design": "Choisir un modèle"
 }

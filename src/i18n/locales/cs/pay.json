@@ -25,10 +25,17 @@
   "cancelled": "Platba byla zrušena. Můžete to zkusit znovu, kdykoli budete chtít.",
   "email": "E-mail pro potvrzení",
   "name": "Vaše jméno",
-  "emailInvalid": "Zadejte platnou e-mailovou adresu.",
+  "emailInvalid": "Zadejte celou e-mailovou adresu, např. jmeno{'@'}obchod.cz.",
   "startFailed": "Platbu se nepodařilo zahájit. Zkuste to znovu.",
   "payButton": "Zaplatit {amount}",
   "processedBy": "Bezpečně zpracovává {provider}. Bankovní údaje příjemce se nikdy nesdílejí.",
-  "footer": "Běží na Flowtali · flowtali.com",
-  "shareBanner": "Tuto fakturu můžete zaplatit online"
+  "footer": "Odesláno přes Flowtali",
+  "shareBanner": "Tuto fakturu můžete zaplatit online",
+  "sentYou": "vám posílá fakturu",
+  "paidOn": "Zaplaceno {date}",
+  "wasDue": "Splatnost byla {date}",
+  "moreItems": "Další položky na faktuře: {n}",
+  "starting": "Otevírání platby…",
+  "slip": "Přijato {amount}, plátce: {name}",
+  "openFailed": "Platbu se nepodařilo ověřit. Opakovaným ověřením vám nic znovu nestrhneme."
 }

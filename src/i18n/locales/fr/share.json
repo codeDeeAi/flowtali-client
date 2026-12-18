@@ -1,0 +1,13 @@
+{
+  "print": "Imprimer ou PDF",
+  "loading": "Ouverture du document",
+  "missingTitle": "Ce lien ne fonctionne plus",
+  "missingBody": "Il a peut-être expiré ou été désactivé. Demandez-en un nouveau à l’expéditeur.",
+  "lockedTitle": "Saisissez le code d’accès",
+  "lockedBody": "L’expéditeur a protégé ce document. Le code figure dans son message.",
+  "code": "Code d’accès",
+  "wrongCode": "Ce code est incorrect. Vérifiez-le et réessayez.",
+  "open": "Ouvrir le document",
+  "checking": "Vérification…",
+  "footer": "Envoyé avec Flowtali"
+}

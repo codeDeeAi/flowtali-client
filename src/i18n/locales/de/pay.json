@@ -25,10 +25,17 @@
   "cancelled": "Die Zahlung wurde abgebrochen. Sie können es jederzeit erneut versuchen.",
   "email": "E-Mail für Ihre Quittung",
   "name": "Ihr Name",
-  "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+  "emailInvalid": "Geben Sie eine vollständige E-Mail-Adresse ein, z. B. name{'@'}laden.de.",
   "startFailed": "Die Zahlung konnte nicht gestartet werden. Bitte erneut versuchen.",
   "payButton": "{amount} bezahlen",
   "processedBy": "Sicher abgewickelt von {provider}. Die Bankdaten des Empfängers werden nie weitergegeben.",
-  "footer": "Bereitgestellt von Flowtali · flowtali.com",
-  "shareBanner": "Sie können diese Rechnung online bezahlen"
+  "footer": "Gesendet mit Flowtali",
+  "shareBanner": "Sie können diese Rechnung online bezahlen",
+  "sentYou": "hat Ihnen eine Rechnung geschickt",
+  "paidOn": "Bezahlt am {date}",
+  "wasDue": "War fällig am {date}",
+  "moreItems": "{n} weitere auf der Rechnung",
+  "starting": "Zahlung wird geöffnet…",
+  "slip": "{amount} erhalten von {name}",
+  "openFailed": "Die Zahlung konnte nicht geprüft werden. Erneutes Prüfen belastet Sie nicht noch einmal."
 }

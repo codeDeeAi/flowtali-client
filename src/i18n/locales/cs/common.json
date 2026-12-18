@@ -17,5 +17,13 @@
   },
   "actions": {
     "viewAll": "Zobrazit vše"
+  },
+  "notFound": {
+    "slip": "Nic tu není",
+    "total": "Celkem",
+    "title": "Tuhle stránku nemůžeme najít",
+    "text": "Odkaz je možná starý nebo špatně napsaný. Vaše dokumenty jsou v pořádku.",
+    "home": "Přejít na přehled",
+    "back": "Zpět"
   }
 }

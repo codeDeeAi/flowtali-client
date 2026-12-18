@@ -1,6 +1,6 @@
 {
   "nav": {
-    "dashboard": "Tableau de bord",
+    "dashboard": "Accueil",
     "projects": "Projets",
     "invoices": "Factures",
     "receipts": "Reçus",
@@ -14,7 +14,8 @@
     "analytics": "Analytique",
     "billing": "Facturation",
     "settings": "Paramètres",
-    "profile": "Mon profil"
+    "profile": "Mon profil",
+    "ai": "Flowtali AI"
   },
   "sections": {
     "documents": "Documents",
@@ -64,11 +65,12 @@
     "selectOrg": "Sélectionner une organisation",
     "yourOrgs": "Vos organisations",
     "createOrg": "Créer une organisation",
-    "collapse": "Réduire la barre latérale",
-    "expand": "Développer la barre latérale",
+    "collapse": "Masquer les libellés",
+    "expand": "Afficher les libellés",
     "close": "Fermer la barre latérale",
     "feedback": "Commentaires",
-    "shareFeedback": "Partager un commentaire"
+    "shareFeedback": "Partager un commentaire",
+    "menu": "Menu de l’application"
   },
   "createOrg": {
     "title": "Créer une organisation",
@@ -95,5 +97,17 @@
     "clients": "Clients",
     "more": "Plus",
     "newInvoice": "Nouvelle facture"
+  },
+  "theme": {
+    "label": "Couleurs",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Auto"
+  },
+  "welcome": {
+    "title": "Bienvenue sur Flowtali",
+    "text": "Une courte visite montre où se trouvent vos factures, clients et paiements. Elle dure environ une minute.",
+    "start": "Faire la visite",
+    "skip": "Plus tard"
   }
 }

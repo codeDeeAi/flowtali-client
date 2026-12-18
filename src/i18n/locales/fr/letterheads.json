@@ -33,7 +33,7 @@
   "card": {
     "view": "Voir",
     "startFromTemplate": "Partir d'un modèle",
-    "usesAndLastUsed": "{uses} utilisations · Dernière utilisation {lastUsed}"
+    "usesAndLastUsed": "{uses} utilisations, Dernière utilisation {lastUsed}"
   },
   "table": {
     "name": "Nom",

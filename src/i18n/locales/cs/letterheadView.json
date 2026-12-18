@@ -1,5 +1,5 @@
 {
-  "subtitle": "{company} · {uses} použití · Naposledy použito {lastUsed}",
+  "subtitle": "{company}, {uses} použití, Naposledy použito {lastUsed}",
   "doc": {
     "date": "Datum",
     "reference": "Reference",

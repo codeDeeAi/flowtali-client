@@ -205,10 +205,10 @@ const statusClass: Record<string, string> = {
     <div class="flex items-center justify-between mb-3">
       <div>
         <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.payouts.title') }}</h3>
-        <p class="text-[11px] text-gray-700 mt-0.5">{{ t('orgPref.payouts.subtitle') }}</p>
+        <p class="text-xs text-gray-700 mt-0.5">{{ t('orgPref.payouts.subtitle') }}</p>
       </div>
       <button
-        class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors shrink-0"
+        class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors shrink-0"
         :disabled="loading"
         @click="openForm"
       >
@@ -240,19 +240,19 @@ const statusClass: Record<string, string> = {
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-sm font-semibold text-gray-1000 truncate">{{ account.label }}</span>
-            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded" :class="statusClass[account.status]">
+            <span class="text-xs font-medium px-1.5 py-0.5 rounded" :class="statusClass[account.status]">
               {{ t(`orgPref.payouts.status.${account.status}`) }}
             </span>
           </div>
-          <div class="text-[11px] text-gray-700 truncate">
+          <div class="text-xs text-gray-700 truncate">
             <span class="text-green-700/80 font-medium">{{ account.provider === 'paystack' ? 'Paystack' : 'Bachs' }}</span>
-            <span class="mx-1">·</span>
+            <span class="mr-1">,</span>
             <span>{{ account.chargeable_currencies.join(', ') }}</span>
             <template v-if="account.account_name">
-              <span class="mx-1">·</span>{{ account.account_name }}
+              <span class="mr-1">,</span>{{ account.account_name }}
               <span v-if="account.account_last4" class="font-mono"> ••{{ account.account_last4 }}</span>
             </template>
-            <span class="mx-1">·</span>
+            <span class="mr-1">,</span>
             <span>{{ t('orgPref.payouts.feeShort', { fee: fmtFee(account.platform_fee_percent) }) }}</span>
           </div>
           <div v-if="account.status === 'pending' && account.requirements_due.length" class="text-[10.5px] text-amber-500 mt-0.5">
@@ -265,7 +265,7 @@ const statusClass: Record<string, string> = {
           <template v-else-if="account.status !== 'inactive'">
             <button
               v-if="account.requires_onboarding"
-              class="text-[11px] bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-2.5 py-1 rounded-md transition-colors"
+              class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-2.5 py-1 rounded-full transition-colors"
               @click="continueOnboarding(account)"
             >{{ t('orgPref.payouts.continueOnboarding') }}</button>
             <button
@@ -309,7 +309,7 @@ const statusClass: Record<string, string> = {
             @click="provider = p"
           >
             <div class="text-xs font-semibold text-gray-1000">{{ t(`orgPref.payouts.providers.${p}.title`) }}</div>
-            <div class="text-[11px] text-gray-700 mt-0.5">{{ t(`orgPref.payouts.providers.${p}.body`) }}</div>
+            <div class="text-xs text-gray-700 mt-0.5">{{ t(`orgPref.payouts.providers.${p}.body`) }}</div>
             <div v-if="p === 'bachs' && hasLiveBachs" class="text-[10.5px] text-amber-500 mt-1">{{ t('orgPref.payouts.providers.bachs.exists') }}</div>
           </button>
         </div>
@@ -353,7 +353,7 @@ const statusClass: Record<string, string> = {
             <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.payouts.fields.contactEmail') }} <span class="text-red-400">*</span></label>
             <input v-model="form.contact_email" type="email" class="app-inp w-full text-sm" />
           </div>
-          <p class="sm:col-span-2 text-[11px] text-gray-700 leading-relaxed">{{ t('orgPref.payouts.providers.bachs.onboardingNote') }}</p>
+          <p class="sm:col-span-2 text-xs text-gray-700 leading-relaxed">{{ t('orgPref.payouts.providers.bachs.onboardingNote') }}</p>
         </div>
 
         <div>
@@ -372,9 +372,9 @@ const statusClass: Record<string, string> = {
         <p v-if="formError" class="text-xs text-red-400">{{ formError }}</p>
 
         <div class="flex justify-end gap-2 pt-1">
-          <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showForm = false">{{ t('orgPref.common.cancel') }}</button>
+          <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showForm = false">{{ t('orgPref.common.cancel') }}</button>
           <button
-            class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+            class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
             :disabled="!canSubmit"
             @click="save"
           >{{ saving ? t('orgPref.common.saving') : (provider === 'bachs' ? t('orgPref.payouts.saveAndOnboard') : t('orgPref.payouts.save')) }}</button>

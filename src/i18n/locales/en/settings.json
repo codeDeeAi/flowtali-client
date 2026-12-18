@@ -11,7 +11,7 @@
   "general": {
     "orgDetails": "Organization Details",
     "logo": "Organization Logo",
-    "logoHint": "PNG, JPG or WebP · max 2 MB",
+    "logoHint": "PNG, JPG or WebP, max 2 MB",
     "uploadLogo": "Upload logo",
     "uploading": "Uploading…",
     "removing": "Removing…",

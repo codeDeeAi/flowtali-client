@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-1">
-    <label v-if="labelText" class="flex capitalize text-sm text-gray-700" :class="[
+    <label v-if="labelText" class="flex text-base font-semibold text-gray-1000" :class="[
       labelClass,
       {
         'label__color -': !error,
@@ -16,7 +16,7 @@
         @change="handleChange" @keydown="handleKeyDown" @focus="handleFocus" @blur="handleBlur" />
       <small v-if="error" class="error__color text-xs">{{ error }}</small>
 
-      <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-1000"
+      <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-1000"
         @click="handleTypeChange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2">
           <path v-if="type === 'password'" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
@@ -147,26 +147,15 @@ defineExpose({
 </script>
 <style scoped>
 .error__color {
-  color: #e4626f;
+  color: var(--color-late);
 }
 
 .label__color {
-  color: #616161;
+  color: var(--color-gray-700);
 }
-
-input {
-  border-color: #e3e3e3;
-}
-
 
 input.error {
-  border-color: #e4626f !important;
-}
-
-input:focus,
-input:focus-visible {
-  outline: none;
-  box-shadow: none;
+  border-color: var(--color-late) !important;
 }
 
 /* For Webkit Browsers (Chrome, Safari, Edge) */

@@ -1,6 +1,6 @@
 {
   "title": "Rollen & Berechtigungen",
-  "subtitle": "keine Rollen · Zugriffssteuerung verwalten | eine Rolle · Zugriffssteuerung verwalten | {count} Rollen · Zugriffssteuerung verwalten",
+  "subtitle": "keine Rollen, Zugriffssteuerung verwalten | eine Rolle, Zugriffssteuerung verwalten | {count} Rollen, Zugriffssteuerung verwalten",
   "businessRequired": "Business-Plan erforderlich",
   "createRole": "Rolle erstellen",
   "upgrade": {

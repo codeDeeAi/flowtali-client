@@ -1,6 +1,6 @@
 {
   "title": "Roles & Permissions",
-  "subtitle": "no roles · manage access control | one role · manage access control | {count} roles · manage access control",
+  "subtitle": "no roles, manage access control | one role, manage access control | {count} roles, manage access control",
   "businessRequired": "Business plan required",
   "createRole": "Create Role",
   "upgrade": {

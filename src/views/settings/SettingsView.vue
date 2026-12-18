@@ -243,7 +243,7 @@ onMounted(async () => {
             <!-- Preview -->
             <div class="w-16 h-16 rounded-xl border border-gray-500 overflow-hidden bg-gray-400 flex items-center justify-center shrink-0">
               <img v-if="orgLogoUrl" :src="orgLogoUrl" :alt="orgName" class="w-full h-full object-cover" />
-              <Icon v-else icon="lucide:building-2" class="w-7 h-7 text-gray-700/40" />
+              <Icon v-else icon="lucide:building-2" class="w-7 h-7 text-gray-700" />
             </div>
             <!-- Actions -->
             <div>
@@ -255,7 +255,7 @@ onMounted(async () => {
                   v-if="can('settings.update')"
                   type="button"
                   :disabled="isUploadingLogo"
-                  class="flex items-center gap-1.5 text-xs bg-gray-400 hover:bg-gray-500 border border-gray-500 hover:border-gray-500 text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                  class="flex items-center gap-1.5 text-xs bg-gray-400 hover:bg-gray-500 border border-gray-500 hover:border-gray-500 text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                   @click="logoInput?.click()"
                 >
                   <Icon v-if="isUploadingLogo" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
@@ -266,7 +266,7 @@ onMounted(async () => {
                   v-if="orgLogoUrl && can('settings.update')"
                   type="button"
                   :disabled="isDeletingLogo"
-                  class="text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50"
+                  class="text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                   @click="deleteLogo"
                 >
                   {{ isDeletingLogo ? t('settings.general.removing') : t('settings.general.remove') }}
@@ -346,7 +346,7 @@ onMounted(async () => {
             <button
               :disabled="isSavingGen"
               @click="saveGeneral"
-              class="bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center gap-2"
+              class="bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-full transition-colors disabled:opacity-60 flex items-center gap-2"
             >
               <Icon v-if="isSavingGen" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
               {{ t('settings.general.saveChanges') }}
@@ -361,7 +361,7 @@ onMounted(async () => {
         <div v-if="activeTab === 'notifications'" class="bg-gray-200 border border-gray-400 rounded-xl p-5">
           <h3 class="text-sm font-semibold text-gray-1000 mb-4">{{ t('settings.notifications.title') }}</h3>
           <div v-for="group in notifGroups" :key="group.group" class="mb-5">
-            <div class="text-[10px] font-semibold uppercase tracking-widest text-gray-700 mb-3">{{ group.group }}</div>
+            <div class="text-xs font-semibold text-gray-700 mb-3">{{ group.group }}</div>
             <div v-for="item in group.items" :key="item.key" class="flex items-center justify-between py-3 border-b border-gray-400 last:border-0">
               <div class="flex-1 pr-4">
                 <div class="text-sm text-gray-1000">{{ item.label }}</div>
@@ -383,7 +383,7 @@ onMounted(async () => {
             <button
               :disabled="isSavingNotif"
               @click="saveNotifPrefs"
-              class="bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center gap-2"
+              class="bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-full transition-colors disabled:opacity-60 flex items-center gap-2"
             >
               <Icon v-if="isSavingNotif" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
               {{ t('settings.notifications.save') }}
@@ -426,7 +426,7 @@ onMounted(async () => {
             <button
               :disabled="isSavingSec"
               @click="saveSecurity"
-              class="bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center gap-2"
+              class="bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-full transition-colors disabled:opacity-60 flex items-center gap-2"
             >
               <Icon v-if="isSavingSec" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
               {{ t('settings.security.save') }}
@@ -442,7 +442,7 @@ onMounted(async () => {
           <div class="bg-gray-200 border border-gray-400 rounded-xl p-5">
             <div class="flex items-center justify-between mb-4">
               <h3 class="text-sm font-semibold text-gray-1000">{{ t('settings.api.title') }}</h3>
-              <button class="flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors">
+              <button class="flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-1.5 rounded-full transition-colors">
                 <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('settings.api.generateKey') }}
               </button>
             </div>
@@ -460,10 +460,10 @@ onMounted(async () => {
                   <div class="font-mono text-xs text-gray-700 bg-gray-100 px-2 py-1 rounded w-fit">{{ key.masked }}</div>
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="status-badge status-active text-[9px]">{{ t('settings.api.active') }}</span>
-                  <div class="text-[10px] text-gray-700 mt-1">{{ t('settings.api.lastUsed', { when: key.lastUsed }) }}</div>
+                  <span class="status-badge status-active text-xs">{{ t('settings.api.active') }}</span>
+                  <div class="text-xs text-gray-700 mt-1">{{ t('settings.api.lastUsed', { when: key.lastUsed }) }}</div>
                 </div>
-                <button class="text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 px-2.5 py-1.5 rounded-md transition-colors shrink-0">
+                <button class="text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 px-2.5 py-1.5 rounded-full transition-colors shrink-0">
                   {{ t('settings.api.revoke') }}
                 </button>
               </div>

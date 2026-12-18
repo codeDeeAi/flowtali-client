@@ -87,7 +87,7 @@ function itemLine(item: unknown): string {
     <Transition name="fade">
       <div
         v-if="action"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
         @click.self="!busy && emit('cancel')"
       >
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-md shadow-2xl">
@@ -98,9 +98,9 @@ function itemLine(item: unknown): string {
             </div>
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-1000">{{ t('ai.confirm.title') }}</h3>
-              <p class="text-[12px] text-gray-700 mt-0.5">{{ title }}</p>
+              <p class="text-xs text-gray-700 mt-0.5">{{ title }}</p>
             </div>
-            <span v-if="queueTotal > 1" class="ml-auto text-[10px] text-gray-700 font-mono">
+            <span v-if="queueTotal > 1" class="ml-auto text-xs text-gray-700 font-mono">
               {{ queueIndex + 1 }}/{{ queueTotal }}
             </span>
           </div>
@@ -109,13 +109,13 @@ function itemLine(item: unknown): string {
           <div class="rounded-xl border border-gray-400 bg-gray-100 divide-y divide-gray-400/60 mb-4">
             <template v-for="row in rows" :key="row.key">
               <div v-if="!row.isList" class="flex items-start justify-between gap-3 px-3.5 py-2.5">
-                <span class="text-[11px] text-gray-700">{{ row.key }}</span>
-                <span class="text-[12px] text-gray-1000 text-right break-words">{{ row.value }}</span>
+                <span class="text-xs text-gray-700">{{ row.key }}</span>
+                <span class="text-xs text-gray-1000 text-right break-words">{{ row.value }}</span>
               </div>
               <div v-else class="px-3.5 py-2.5">
-                <div class="text-[11px] text-gray-700 mb-1.5">{{ row.key }}</div>
+                <div class="text-xs text-gray-700 mb-1.5">{{ row.key }}</div>
                 <ul class="space-y-1">
-                  <li v-for="(item, idx) in (row.value as unknown[])" :key="idx" class="text-[12px] text-gray-1000 font-mono">
+                  <li v-for="(item, idx) in (row.value as unknown[])" :key="idx" class="text-xs text-gray-1000 font-mono">
                     {{ itemLine(item) }}
                   </li>
                 </ul>
@@ -127,17 +127,17 @@ function itemLine(item: unknown): string {
           <div v-if="warning" class="flex items-start gap-2 rounded-lg p-2.5 mb-4"
                :class="isDestructive ? 'bg-red-500/5 border border-red-500/25' : 'bg-amber-500/5 border border-amber-500/25'">
             <Icon icon="lucide:alert-triangle" class="w-3.5 h-3.5 mt-0.5 flex-shrink-0" :class="isDestructive ? 'text-red-400' : 'text-amber-500'" />
-            <p class="text-[11px] text-gray-900">{{ warning }}</p>
+            <p class="text-xs text-gray-900">{{ warning }}</p>
           </div>
 
           <!-- Actions -->
           <div class="flex items-center gap-2 justify-end">
-            <button type="button" class="btn-ghost text-[13px] px-4 py-2" :disabled="busy" @click="emit('cancel')">
+            <button type="button" class="btn-ghost text-xs px-4 py-2" :disabled="busy" @click="emit('cancel')">
               {{ t('ai.confirm.cancel') }}
             </button>
             <button
               type="button"
-              class="inline-flex items-center justify-center gap-1.5 text-[13px] px-4 py-2"
+              class="inline-flex items-center justify-center gap-1.5 text-xs px-4 py-2"
               :class="isDestructive ? 'btn-error' : 'btn-primary'"
               :disabled="busy"
               @click="emit('confirm')"

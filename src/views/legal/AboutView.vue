@@ -122,7 +122,7 @@ const values = computed(() => (tm('about.values') as any[]).map((v) => ({ title:
         <router-link :to="{ name: 'terms' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.terms') }}</router-link>
         <router-link :to="{ name: 'contact' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.contact') }}</router-link>
       </div>
-      <p class="text-xs text-gray-700/50 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
+      <p class="text-xs text-gray-700 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
     </footer>
   </div>
 </template>

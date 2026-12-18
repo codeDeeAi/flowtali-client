@@ -1,11 +1,13 @@
 {
-  "products": "Produits",
-  "features": "Fonctionnalités",
   "pricing": "Tarifs",
-  "reviews": "Avis",
   "faq": "FAQ",
   "developers": "Développeurs",
   "dashboard": "Tableau de bord",
   "login": "Se connecter",
-  "getStartedFree": "Commencer gratuitement"
+  "getStartedFree": "Commencer gratuitement",
+  "documents": "Documents",
+  "designs": "Modèles",
+  "menu": "Menu",
+  "close": "Fermer le menu",
+  "main": "Principal"
 }

@@ -1,0 +1,35 @@
+{
+  "title": "Vyberte vzhled",
+  "intro": "Každý vzhled je vyplněný ukázkou. Nahradí ji vaše logo a údaje.",
+  "larger": "Zobrazit větší",
+  "back": "Zpět k dokumentu",
+  "colour": "Barva",
+  "use": "Použít {name}",
+  "ownFont": "Písmo daného vzhledu",
+  "names": {
+    "classic": "Klasický",
+    "modern": "Moderní",
+    "minimal": "Minimalistický",
+    "bold": "Výrazný",
+    "executive": "Reprezentativní",
+    "trade": "Řemeslo",
+    "till": "Pokladní účtenka",
+    "book": "Příjmový blok",
+    "legal": "Právní",
+    "proposal": "Nabídka",
+    "school": "Škola"
+  },
+  "for": {
+    "classic": "Pro každou firmu",
+    "modern": "Studia a agentury",
+    "minimal": "Fotografové, konzultanti",
+    "bold": "Akce a catering",
+    "executive": "Právo a poradenství",
+    "trade": "Opravy a stavby",
+    "till": "Obchody a občerstvení",
+    "book": "Hotovost a převody",
+    "legal": "Kanceláře a úřední dopisy",
+    "proposal": "Nabídky a prezentace",
+    "school": "Oznámení se znakem"
+  }
+}

@@ -81,7 +81,7 @@ export interface IDocumentDefaults {
   payment_link_ids: string[]
   logo_url: string | null
   signature_url: string | null
-  theme: 'classic' | 'modern' | 'minimal' | 'bold' | 'executive'
+  theme: 'classic' | 'modern' | 'minimal' | 'bold' | 'executive' | 'trade'
   accent_color: string | null
   font_family: string | null
   payment_terms: string | null

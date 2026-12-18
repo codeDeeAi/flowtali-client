@@ -136,7 +136,7 @@ const s8Items = computed(() => (tm('privacy.s8.items') as any[]).map((x) => rt(x
         <router-link :to="{ name: 'privacy' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.privacyPolicy') }}</router-link>
         <router-link :to="{ name: 'terms' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.termsOfService') }}</router-link>
       </div>
-      <p class="text-xs text-gray-700/50 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
+      <p class="text-xs text-gray-700 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
     </footer>
   </div>
 </template>

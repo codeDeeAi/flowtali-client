@@ -8,16 +8,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Default SEO — overridden per-page via @unhead/vue -->
-    <title>Flowtali — Invoices, Receipts, Projects & Letterheads for Freelancers</title>
-    <meta name="description" content="Create professional invoices, payment receipts, and branded letterheads — then track everything under projects. Multi-currency, real-time preview, PDF export, client management, and team roles. Built for freelancers and small businesses." />
+    <title>Flowtali: invoices, receipts and letterheads that look the part</title>
+    <meta name="description" content="Write an invoice in about a minute, send a link your client can pay from, and get the receipt written for you. Free for two months." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://flowtali.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Flowtali" />
-    <meta property="og:title" content="Flowtali — Invoices, Receipts, Projects & Letterheads" />
-    <meta property="og:description" content="The complete document platform for freelancers: invoices, payment receipts, project tracking, and branded letterheads — all in one place." />
+    <meta property="og:title" content="Flowtali: invoices that come back paid" />
+    <meta property="og:description" content="Write an invoice in about a minute and send a link your client can pay from. When the money arrives, Flowtali writes the receipt." />
     <meta property="og:url" content="https://flowtali.com/" />
     <meta property="og:image" content="https://flowtali.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -26,20 +26,31 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@flowtali" />
-    <meta name="twitter:title" content="Flowtali — Invoices, Receipts, Projects & Letterheads" />
-    <meta name="twitter:description" content="The complete document platform for freelancers: invoices, payment receipts, project tracking, and branded letterheads — all in one place." />
+    <meta name="twitter:title" content="Flowtali: invoices that come back paid" />
+    <meta name="twitter:description" content="Write an invoice in about a minute and send a link your client can pay from. When the money arrives, Flowtali writes the receipt." />
     <meta name="twitter:image" content="https://flowtali.com/og-image.png" />
 
     <!-- Theme / PWA -->
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0b3b2a" />
     <meta name="application-name" content="Flowtali" />
 
     <!-- iOS PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Flowtali" />
+
+    <!-- Pick the saved theme before first paint, so dark users get no white flash. -->
+    <script>
+      try {
+        if (location.pathname.startsWith('/app')) {
+          var c = (JSON.parse(localStorage.getItem('theme-store') || '{}').choice) || 'system'
+          if (c === 'dark' || (c === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+            document.documentElement.dataset.theme = 'dark'
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="grain">
+  <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

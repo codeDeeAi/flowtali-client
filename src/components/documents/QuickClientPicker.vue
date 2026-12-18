@@ -85,16 +85,16 @@ const close = () => setTimeout(() => { open.value = false }, 150)
         >
           <span class="min-w-0">
             <span class="block text-sm text-gray-1000 truncate">{{ c.name }}</span>
-            <span class="block text-[11px] text-gray-700 truncate">{{ [c.company, c.email].filter(Boolean).join(' · ') }}</span>
+            <span class="block text-xs text-gray-700 truncate">{{ [c.company, c.email].filter(Boolean).join(', ') }}</span>
           </span>
           <Icon v-if="client.clientId === c.id" icon="lucide:check" class="w-3.5 h-3.5 text-green-700 shrink-0" />
         </button>
       </div>
     </div>
 
-    <div v-if="client.clientId" class="flex items-center gap-1.5 text-[11px] text-gray-700">
+    <div v-if="client.clientId" class="flex items-center gap-1.5 text-xs text-gray-700">
       <Icon icon="lucide:user-check" class="w-3 h-3 text-green-700" />
-      {{ [client.company, client.email].filter(Boolean).join(' · ') || t('quickCreate.client.saved') }}
+      {{ [client.company, client.email].filter(Boolean).join(', ') || t('quickCreate.client.saved') }}
     </div>
 
     <!-- New client: just the essentials -->

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { DEFAULT_ACCENT, INVOICE_DESIGNS } from '@/components/documents/paper/designs'
 import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissions } from '@/composables/usePermissions'
@@ -521,7 +522,7 @@ async function deletePaymentLink(index: number) {
 // Applied to every new invoice/receipt so users don't re-pick sender, bank,
 // branding and terms each time.
 const MAX_DEFAULT_BANKS  = 3
-const defaultThemes      = ['classic', 'modern', 'minimal', 'bold', 'executive'] as const
+const defaultThemes      = INVOICE_DESIGNS
 const defaultTermOptions = ['Net 15', 'Net 30', 'Net 45', 'Net 60', 'Due on Receipt']
 const defaultsSaving     = ref(false)
 const defaultsForm       = ref({
@@ -531,7 +532,7 @@ const defaultsForm       = ref({
   logo_url:         '' as string,
   signature_url:    '' as string,
   theme:            'classic' as IDocumentDefaults['theme'],
-  accent_color:     '#00c853',
+  accent_color:     DEFAULT_ACCENT,
   payment_terms:    'Net 30',
   tax_label:        '',
   tax_rate:         0,
@@ -553,7 +554,7 @@ function setDefaultsForm(d: IDocumentDefaults) {
     logo_url:         d.logo_url ?? '',
     signature_url:    d.signature_url ?? '',
     theme:            d.theme ?? 'classic',
-    accent_color:     d.accent_color ?? '#00c853',
+    accent_color:     d.accent_color ?? DEFAULT_ACCENT,
     payment_terms:    d.payment_terms ?? 'Net 30',
     tax_label:        d.tax?.label ?? '',
     tax_rate:         Number(d.tax?.rate ?? 0),
@@ -731,10 +732,10 @@ onMounted(loadApiKeys)
         <div class="flex items-start justify-between gap-3 mb-4">
           <div>
             <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.defaults.title') }}</h3>
-            <p class="text-[11px] text-gray-700 mt-0.5">{{ t('orgPref.defaults.subtitle') }}</p>
+            <p class="text-xs text-gray-700 mt-0.5">{{ t('orgPref.defaults.subtitle') }}</p>
           </div>
           <button
-            class="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50 shrink-0"
+            class="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50 shrink-0"
             :disabled="defaultsSaving"
             @click="saveDefaults"
           >
@@ -746,7 +747,7 @@ onMounted(loadApiKeys)
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
           <!-- Sender -->
           <div class="space-y-4">
-            <p class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('orgPref.defaults.senderSection') }}</p>
+            <p class="text-xs text-gray-700">{{ t('orgPref.defaults.senderSection') }}</p>
 
             <div>
               <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.profile') }}</label>
@@ -759,7 +760,7 @@ onMounted(loadApiKeys)
             <div>
               <label class="text-xs text-gray-700 mb-1 block">
                 {{ t('orgPref.defaults.banks') }}
-                <span class="text-gray-700/60">{{ t('orgPref.defaults.banksMax', { n: MAX_DEFAULT_BANKS }) }}</span>
+                <span class="text-gray-700">{{ t('orgPref.defaults.banksMax', { n: MAX_DEFAULT_BANKS }) }}</span>
               </label>
               <div v-if="bankAccounts.length" class="flex flex-wrap gap-1.5">
                 <button
@@ -772,7 +773,7 @@ onMounted(loadApiKeys)
                   {{ b.label }}
                 </button>
               </div>
-              <p v-else class="text-[11px] text-gray-700/70">{{ t('orgPref.defaults.noBanks') }}</p>
+              <p v-else class="text-xs text-gray-700">{{ t('orgPref.defaults.noBanks') }}</p>
             </div>
 
             <div>
@@ -788,7 +789,7 @@ onMounted(loadApiKeys)
                   {{ l.label || l.type }}
                 </button>
               </div>
-              <p v-else class="text-[11px] text-gray-700/70">{{ t('orgPref.defaults.noLinks') }}</p>
+              <p v-else class="text-xs text-gray-700">{{ t('orgPref.defaults.noLinks') }}</p>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -811,13 +812,13 @@ onMounted(loadApiKeys)
 
           <!-- Look & terms -->
           <div class="space-y-4">
-            <p class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('orgPref.defaults.lookSection') }}</p>
+            <p class="text-xs text-gray-700">{{ t('orgPref.defaults.lookSection') }}</p>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.theme') }}</label>
                 <select v-model="defaultsForm.theme" class="app-select w-full text-sm">
-                  <option v-for="th in defaultThemes" :key="th" :value="th">{{ t(`invoiceEditor.themes.${th}`) }}</option>
+                  <option v-for="th in defaultThemes" :key="th" :value="th">{{ t(`designs.names.${th}`) }}</option>
                 </select>
               </div>
               <div>
@@ -866,7 +867,7 @@ onMounted(loadApiKeys)
                 <input v-model="defaultsForm.receipt_prefix" type="text" maxlength="20" class="app-inp w-full text-sm font-mono" />
               </div>
             </div>
-            <p class="text-[11px] text-gray-700/70 -mt-2">{{ t('orgPref.defaults.prefixHint', { example: `${defaultsForm.invoice_prefix || 'INV-'}0001` }) }}</p>
+            <p class="text-xs text-gray-700 -mt-2">{{ t('orgPref.defaults.prefixHint', { example: `${defaultsForm.invoice_prefix || 'INV-'}0001` }) }}</p>
           </div>
 
           <!-- Text -->
@@ -891,7 +892,7 @@ onMounted(loadApiKeys)
               <input v-model="defaultsForm.auto_reminders" type="checkbox" class="accent-green-700 mt-0.5" />
               <span>
                 <span class="block text-sm text-gray-1000">{{ t('orgPref.defaults.autoReminders') }}</span>
-                <span class="block text-[11px] text-gray-700">{{ t('orgPref.defaults.autoRemindersHint') }}</span>
+                <span class="block text-xs text-gray-700">{{ t('orgPref.defaults.autoRemindersHint') }}</span>
               </span>
             </label>
             <div v-if="defaultsForm.auto_reminders" class="flex flex-wrap gap-1.5 pl-7">
@@ -914,7 +915,7 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.stamps.title') }}</h3>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors"
             @click="openAddStamp"
           >
             <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('orgPref.stamps.add') }}
@@ -934,7 +935,7 @@ onMounted(loadApiKeys)
             >
               {{ stamp.text }}
             </div>
-            <span class="text-[10px] text-gray-700">{{ stamp.text }}</span>
+            <span class="text-xs text-gray-700">{{ stamp.text }}</span>
             <button
               class="absolute top-1 right-1 w-5 h-5 hidden group-hover:flex items-center justify-center rounded text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors"
               @click.stop="deleteStamp(i)"
@@ -976,9 +977,9 @@ onMounted(loadApiKeys)
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showStampForm = false">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showStampForm = false">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="stampSaving || !stampForm.text.trim()"
                 @click="saveStamp"
               >{{ stampSaving ? t('orgPref.common.saving') : t('orgPref.common.save') }}</button>
@@ -992,7 +993,7 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.signatures.title') }}</h3>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors"
             @click="openSigForm"
           >
             <Icon icon="lucide:upload" class="w-3 h-3" /> {{ t('orgPref.signatures.upload') }}
@@ -1009,7 +1010,7 @@ onMounted(loadApiKeys)
               <div class="text-xs text-gray-700 truncate">{{ sig.extras.role }}</div>
             </div>
             <button
-              class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-40"
+              class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-40"
               :disabled="deletingId === sig.id"
               @click="deleteSignature(sig.id)"
             >
@@ -1056,7 +1057,7 @@ onMounted(loadApiKeys)
                       <Icon v-else icon="lucide:x" class="w-3 h-3" />
                     </button>
                   </div>
-                  <span class="text-[10px] text-green-400 flex items-center gap-1">
+                  <span class="text-xs text-green-400 flex items-center gap-1">
                     <Icon icon="lucide:check-circle" class="w-3 h-3" /> {{ t('orgPref.signatures.uploaded') }}
                   </span>
                 </div>
@@ -1064,7 +1065,7 @@ onMounted(loadApiKeys)
                 <div v-else-if="sigUploadError" class="flex flex-col items-center gap-1">
                   <Icon icon="lucide:alert-circle" class="w-5 h-5 text-red-400" />
                   <span class="text-xs text-red-400">{{ sigUploadError }}</span>
-                  <span class="text-[10px] text-gray-700">{{ t('orgPref.signatures.tryAgain') }}</span>
+                  <span class="text-xs text-gray-700">{{ t('orgPref.signatures.tryAgain') }}</span>
                 </div>
                 <!-- Empty state -->
                 <div v-else class="text-xs text-gray-700">
@@ -1088,9 +1089,9 @@ onMounted(loadApiKeys)
             </div>
 
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="closeSigForm">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="closeSigForm">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="sigSubmitting || sigUploading || !sigMediaId || !sigForm.name.trim() || !sigForm.role.trim()"
                 @click="submitSignature"
               >
@@ -1107,7 +1108,7 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.colors.title') }}</h3>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors"
             @click="openAddColor"
           >
             <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('orgPref.colors.add') }}
@@ -1123,7 +1124,7 @@ onMounted(loadApiKeys)
             <div class="w-5 h-5 rounded shrink-0" :style="{ backgroundColor: color.hex, border: '1px solid rgba(255,255,255,0.1)' }"></div>
             <div>
               <div class="text-xs font-medium text-gray-1000">{{ color.name }}</div>
-              <div class="text-[10px] font-mono text-gray-700">{{ color.hex }}</div>
+              <div class="text-xs font-mono text-gray-700">{{ color.hex }}</div>
             </div>
             <button
               class="absolute -top-1.5 -right-1.5 w-4 h-4 hidden group-hover:flex items-center justify-center rounded-full bg-gray-400 text-gray-700 hover:text-red-400 transition-colors"
@@ -1157,9 +1158,9 @@ onMounted(loadApiKeys)
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showColorForm = false">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showColorForm = false">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="colorSaving || !colorForm.name.trim() || !colorForm.hex.trim()"
                 @click="saveColor"
               >{{ colorSaving ? t('orgPref.common.saving') : t('orgPref.common.save') }}</button>
@@ -1173,7 +1174,7 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.logos.title') }}</h3>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors"
             @click="openLogoForm"
           >
             <Icon icon="lucide:upload" class="w-3 h-3" /> {{ t('orgPref.logos.upload') }}
@@ -1189,11 +1190,11 @@ onMounted(loadApiKeys)
               <div class="text-sm font-medium text-gray-1000 truncate">{{ logo.extras.label }}</div>
               <div class="text-xs text-gray-700">
                 {{ logo.extras.mime_type?.replace('image/', '').toUpperCase() ?? t('orgPref.logos.imageFallback') }}
-                <template v-if="logo.extras.size"> · {{ Math.round((logo.extras.size as number) / 1024) }} KB</template>
+                <template v-if="logo.extras.size">, {{ Math.round((logo.extras.size as number) / 1024) }} KB</template>
               </div>
             </div>
             <button
-              class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-40"
+              class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-40"
               :disabled="deletingId === logo.id"
               @click="deleteLogo(logo.id)"
             >
@@ -1238,14 +1239,14 @@ onMounted(loadApiKeys)
                       <Icon v-else icon="lucide:x" class="w-3 h-3" />
                     </button>
                   </div>
-                  <span class="text-[10px] text-green-400 flex items-center gap-1">
+                  <span class="text-xs text-green-400 flex items-center gap-1">
                     <Icon icon="lucide:check-circle" class="w-3 h-3" /> {{ t('orgPref.signatures.uploaded') }}
                   </span>
                 </div>
                 <div v-else-if="logoUploadError" class="flex flex-col items-center gap-1">
                   <Icon icon="lucide:alert-circle" class="w-5 h-5 text-red-400" />
                   <span class="text-xs text-red-400">{{ logoUploadError }}</span>
-                  <span class="text-[10px] text-gray-700">{{ t('orgPref.signatures.tryAgain') }}</span>
+                  <span class="text-xs text-gray-700">{{ t('orgPref.signatures.tryAgain') }}</span>
                 </div>
                 <div v-else class="text-xs text-gray-700">
                   <Icon icon="lucide:image-up" class="w-5 h-5 mx-auto mb-1 text-gray-900" />
@@ -1262,9 +1263,9 @@ onMounted(loadApiKeys)
             </div>
 
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="closeLogoForm">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="closeLogoForm">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="flex items-center gap-1.5 text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="logoSubmitting || logoUploading || !logoMediaId || !logoForm.label.trim()"
                 @click="submitLogo"
               >
@@ -1281,10 +1282,10 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.profiles.title') }}</h3>
-            <p class="text-[11px] text-gray-700 mt-0.5">{{ t('orgPref.profiles.subtitle') }}</p>
+            <p class="text-xs text-gray-700 mt-0.5">{{ t('orgPref.profiles.subtitle') }}</p>
           </div>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors shrink-0"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors shrink-0"
             @click="openAddProfile"
           >
             <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('orgPref.profiles.add') }}
@@ -1300,7 +1301,7 @@ onMounted(loadApiKeys)
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-sm font-semibold text-gray-1000 truncate">{{ profile.name }}</div>
-                <div v-if="profile.tagline" class="text-[11px] text-gray-700 truncate">{{ profile.tagline }}</div>
+                <div v-if="profile.tagline" class="text-xs text-gray-700 truncate">{{ profile.tagline }}</div>
               </div>
               <button
                 class="w-5 h-5 hidden group-hover:flex items-center justify-center rounded text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
@@ -1309,7 +1310,7 @@ onMounted(loadApiKeys)
                 <Icon icon="lucide:x" class="w-3 h-3" />
               </button>
             </div>
-            <div class="grid grid-cols-1 gap-0.5 text-[11px] text-gray-700">
+            <div class="grid grid-cols-1 gap-0.5 text-xs text-gray-700">
               <span v-if="profile.email" class="flex items-center gap-1 truncate"><Icon icon="lucide:mail" class="w-3 h-3 shrink-0" />{{ profile.email }}</span>
               <span v-if="profile.phone" class="flex items-center gap-1 truncate"><Icon icon="lucide:phone" class="w-3 h-3 shrink-0" />{{ profile.phone }}</span>
               <span v-if="profile.website" class="flex items-center gap-1 truncate"><Icon icon="lucide:globe" class="w-3 h-3 shrink-0" />{{ profile.website }}</span>
@@ -1359,9 +1360,9 @@ onMounted(loadApiKeys)
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showProfileForm = false">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showProfileForm = false">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="profileSaving || !profileForm.name.trim()"
                 @click="saveProfile"
               >{{ profileSaving ? t('orgPref.common.saving') : t('orgPref.profiles.save') }}</button>
@@ -1375,10 +1376,10 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.banks.title') }}</h3>
-            <p class="text-[11px] text-gray-700 mt-0.5">{{ t('orgPref.banks.subtitle') }}</p>
+            <p class="text-xs text-gray-700 mt-0.5">{{ t('orgPref.banks.subtitle') }}</p>
           </div>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors shrink-0"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors shrink-0"
             @click="openAddBank"
           >
             <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('orgPref.banks.add') }}
@@ -1394,7 +1395,7 @@ onMounted(loadApiKeys)
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-sm font-semibold text-gray-1000 truncate">{{ bank.label }}</div>
-                <div v-if="bank.bank_name" class="text-[11px] text-gray-700 truncate">{{ bank.bank_name }}</div>
+                <div v-if="bank.bank_name" class="text-xs text-gray-700 truncate">{{ bank.bank_name }}</div>
               </div>
               <button
                 class="w-5 h-5 hidden group-hover:flex items-center justify-center rounded text-gray-700 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
@@ -1403,7 +1404,7 @@ onMounted(loadApiKeys)
                 <Icon icon="lucide:x" class="w-3 h-3" />
               </button>
             </div>
-            <div class="grid grid-cols-1 gap-0.5 text-[11px] font-mono text-gray-700">
+            <div class="grid grid-cols-1 gap-0.5 text-xs font-mono text-gray-700">
               <span v-if="bank.account_name">{{ bank.account_name }}</span>
               <span v-if="bank.account_number">{{ t('orgPref.banks.acct', { n: bank.account_number }) }}</span>
               <span v-if="bank.iban">IBAN: {{ bank.iban }}</span>
@@ -1462,9 +1463,9 @@ onMounted(loadApiKeys)
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showBankForm = false">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showBankForm = false">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="bankSaving || !bankForm.label.trim()"
                 @click="saveBank"
               >{{ bankSaving ? t('orgPref.common.saving') : t('orgPref.banks.save') }}</button>
@@ -1478,10 +1479,10 @@ onMounted(loadApiKeys)
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-sm font-semibold text-gray-1000">{{ t('orgPref.links.title') }}</h3>
-            <p class="text-[11px] text-gray-700 mt-0.5">{{ t('orgPref.links.subtitle') }}</p>
+            <p class="text-xs text-gray-700 mt-0.5">{{ t('orgPref.links.subtitle') }}</p>
           </div>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors shrink-0"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors shrink-0"
             @click="openAddPaymentLink"
           >
             <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('orgPref.links.add') }}
@@ -1499,9 +1500,9 @@ onMounted(loadApiKeys)
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold text-gray-1000 truncate">{{ link.label }}</div>
-              <div class="text-[11px] text-gray-700 truncate">
+              <div class="text-xs text-gray-700 truncate">
                 <span class="text-green-700/80 font-medium">{{ link.type }}</span>
-                <span class="mx-1">·</span>
+                <span class="mr-1">,</span>
                 <span class="font-mono">{{ link.value }}</span>
               </div>
             </div>
@@ -1547,9 +1548,9 @@ onMounted(loadApiKeys)
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showPaymentLinkForm = false">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showPaymentLinkForm = false">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="paymentLinkSaving || !paymentLinkForm.label.trim() || !paymentLinkForm.value.trim()"
                 @click="savePaymentLink"
               >{{ paymentLinkSaving ? t('orgPref.common.saving') : t('orgPref.links.save') }}</button>
@@ -1569,7 +1570,7 @@ onMounted(loadApiKeys)
             <p class="text-xs text-gray-700 mt-0.5">{{ t('orgPref.apiKeys.subtitle') }}</p>
           </div>
           <button
-            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-md transition-colors"
+            class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1.5 rounded-full transition-colors"
             @click="openApiKeyForm"
           >
             <Icon icon="lucide:plus" class="w-3 h-3" /> {{ t('orgPref.apiKeys.new') }}
@@ -1600,12 +1601,12 @@ onMounted(loadApiKeys)
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-medium text-gray-1000 truncate">{{ key.name }}</span>
-                <span v-if="!key.is_active" class="text-[10px] bg-gray-400 text-gray-700 px-1.5 py-0.5 rounded">{{ t('orgPref.apiKeys.revoked') }}</span>
+                <span v-if="!key.is_active" class="text-xs bg-gray-400 text-gray-700 px-1.5 py-0.5 rounded">{{ t('orgPref.apiKeys.revoked') }}</span>
               </div>
               <div class="flex items-center gap-3 mt-0.5 flex-wrap">
-                <code class="text-[11px] text-gray-700 font-mono">{{ maskKey(key.publishable_key) }}</code>
-                <span v-if="key.last_used_at" class="text-[10px] text-gray-700">{{ t('orgPref.apiKeys.lastUsed', { date: new Date(key.last_used_at).toLocaleDateString(locale) }) }}</span>
-                <span v-else class="text-[10px] text-gray-700">{{ t('orgPref.apiKeys.neverUsed') }}</span>
+                <code class="text-xs text-gray-700 font-mono">{{ maskKey(key.publishable_key) }}</code>
+                <span v-if="key.last_used_at" class="text-xs text-gray-700">{{ t('orgPref.apiKeys.lastUsed', { date: new Date(key.last_used_at).toLocaleDateString(locale) }) }}</span>
+                <span v-else class="text-xs text-gray-700">{{ t('orgPref.apiKeys.neverUsed') }}</span>
               </div>
             </div>
 
@@ -1613,7 +1614,7 @@ onMounted(loadApiKeys)
             <div class="flex items-center gap-1 flex-shrink-0">
               <button
                 v-if="key.is_active"
-                class="text-[11px] text-gray-900 hover:text-green-700 px-2 py-1 rounded hover:bg-gray-400 transition-colors disabled:opacity-40"
+                class="text-xs text-gray-900 hover:text-green-700 px-2 py-1 rounded hover:bg-gray-400 transition-colors disabled:opacity-40"
                 :disabled="apiKeyActionId === key.id"
                 @click="revokeApiKey(key.id)"
                 title="Revoke key"
@@ -1622,7 +1623,7 @@ onMounted(loadApiKeys)
                 <span v-else>{{ t('orgPref.apiKeys.revoke') }}</span>
               </button>
               <button
-                class="text-[11px] text-red-400/70 hover:text-red-400 px-2 py-1 rounded hover:bg-gray-400 transition-colors disabled:opacity-40"
+                class="text-xs text-red-400/70 hover:text-red-400 px-2 py-1 rounded hover:bg-gray-400 transition-colors disabled:opacity-40"
                 :disabled="apiKeyActionId === key.id"
                 @click="deleteApiKey(key.id)"
                 title="Delete key"
@@ -1649,7 +1650,7 @@ onMounted(loadApiKeys)
                 />
               </div>
               <div>
-                <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.apiKeys.allowedDomains') }} <span class="text-gray-700/50">{{ t('orgPref.apiKeys.allowedDomainsHint') }}</span></label>
+                <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.apiKeys.allowedDomains') }} <span class="text-gray-700">{{ t('orgPref.apiKeys.allowedDomainsHint') }}</span></label>
                 <input
                   v-model="apiKeyFormDomains"
                   type="text"
@@ -1659,9 +1660,9 @@ onMounted(loadApiKeys)
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-1">
-              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-md hover:bg-gray-400 transition-colors" @click="showApiKeyForm = false">{{ t('orgPref.common.cancel') }}</button>
+              <button class="text-xs text-gray-900 hover:text-gray-1000 px-3 py-1.5 rounded-full hover:bg-gray-400 transition-colors" @click="showApiKeyForm = false">{{ t('orgPref.common.cancel') }}</button>
               <button
-                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-md transition-colors disabled:opacity-50"
+                class="text-xs bg-green-700 hover:bg-green-800 text-bg-100 font-semibold px-3 py-1.5 rounded-full transition-colors disabled:opacity-50"
                 :disabled="apiKeySaving || !apiKeyFormName.trim()"
                 @click="createApiKey"
               >
@@ -1673,7 +1674,7 @@ onMounted(loadApiKeys)
         </Transition>
 
         <!-- Docs link -->
-        <div class="mt-3 flex items-center gap-1.5 text-[11px] text-gray-700">
+        <div class="mt-3 flex items-center gap-1.5 text-xs text-gray-700">
           <Icon icon="lucide:book-open" class="w-3 h-3" />
           <span>{{ t('orgPref.apiKeys.docsQuestion') }}</span>
           <router-link to="/docs/embed" class="text-green-700 hover:underline">{{ t('orgPref.apiKeys.readDocs') }}</router-link>
@@ -1685,7 +1686,7 @@ onMounted(loadApiKeys)
     <!-- ── Secret Key Modal ─────────────────────────────────────────────────── -->
     <Teleport to="body">
       <Transition name="fade">
-        <div v-if="newSecretModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div v-if="newSecretModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-md shadow-2xl">
             <!-- Header -->
             <div class="flex items-start gap-3 mb-5">
@@ -1701,13 +1702,13 @@ onMounted(loadApiKeys)
             <!-- Keys display -->
             <div class="space-y-3 mb-5">
               <div>
-                <div class="text-[10px] text-gray-700 uppercase tracking-wider mb-1">{{ t('orgPref.secretModal.publishable') }}</div>
+                <div class="text-xs text-gray-700 mb-1">{{ t('orgPref.secretModal.publishable') }}</div>
                 <div class="flex items-center gap-2 bg-gray-100 border border-gray-500 rounded-lg px-3 py-2">
                   <code class="text-xs text-gray-1000 font-mono flex-1 break-all">{{ newSecretModal.key.publishable_key }}</code>
                 </div>
               </div>
               <div>
-                <div class="text-[10px] text-green-700 uppercase tracking-wider mb-1 flex items-center gap-1">
+                <div class="text-xs text-green-700 mb-1 flex items-center gap-1">
                   <Icon icon="lucide:alert-triangle" class="w-3 h-3" /> {{ t('orgPref.secretModal.secret') }}
                 </div>
                 <div class="flex items-center gap-2 bg-gray-100 border border-green-700/30 rounded-lg px-3 py-2">

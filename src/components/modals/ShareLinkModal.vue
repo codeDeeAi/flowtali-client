@@ -165,7 +165,7 @@ function expiryLabel(link: ISharedLink): string {
 <template>
   <Teleport to="body">
     <Transition name="modal">
-      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" @click.self="emit('close')">
+      <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="emit('close')">
         <div class="bg-gray-200 border border-gray-400 rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[90vh]">
 
           <!-- Header -->
@@ -176,7 +176,7 @@ function expiryLabel(link: ISharedLink): string {
               </div>
               <div>
                 <h3 class="text-sm font-semibold text-gray-1000">Share Link</h3>
-                <p class="text-[11px] text-gray-700">{{ resourceName }}</p>
+                <p class="text-xs text-gray-700">{{ resourceName }}</p>
               </div>
             </div>
             <button @click="emit('close')" class="p-1.5 rounded-lg hover:bg-gray-400 text-gray-700 hover:text-gray-1000 transition-colors">
@@ -189,17 +189,17 @@ function expiryLabel(link: ISharedLink): string {
 
             <!-- Create new link -->
             <div v-if="showCreate" class="bg-gray-100/60 border border-gray-400 rounded-xl p-4 space-y-3">
-              <p class="text-xs font-semibold text-gray-900 uppercase tracking-wider">New Link</p>
+              <p class="text-xs font-semibold text-gray-900">New Link</p>
 
               <!-- Label -->
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">Label (optional)</label>
+                <label class="text-xs text-gray-700">Label (optional)</label>
                 <input v-model="form.label" class="app-inp text-sm w-full" placeholder="e.g. Client review" />
               </div>
 
               <!-- Visibility -->
               <div class="space-y-1.5">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">Access</label>
+                <label class="text-xs text-gray-700">Access</label>
                 <div class="grid grid-cols-2 gap-2">
                   <button
                     @click="form.visibility = 'public'"
@@ -208,7 +208,7 @@ function expiryLabel(link: ISharedLink): string {
                     <Icon icon="lucide:globe" class="w-3.5 h-3.5 shrink-0" />
                     <div>
                       <div>Public</div>
-                      <div class="text-[10px] opacity-70 font-normal">Anyone with link</div>
+                      <div class="text-xs opacity-70 font-normal">Anyone with link</div>
                     </div>
                   </button>
                   <button
@@ -218,7 +218,7 @@ function expiryLabel(link: ISharedLink): string {
                     <Icon icon="lucide:lock" class="w-3.5 h-3.5 shrink-0" />
                     <div>
                       <div>Private</div>
-                      <div class="text-[10px] opacity-70 font-normal">Requires access code</div>
+                      <div class="text-xs opacity-70 font-normal">Requires access code</div>
                     </div>
                   </button>
                 </div>
@@ -226,13 +226,13 @@ function expiryLabel(link: ISharedLink): string {
 
               <!-- Access code -->
               <div v-if="form.visibility === 'private'" class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">Access Code <span class="normal-case opacity-60">(leave blank to auto-generate)</span></label>
+                <label class="text-xs text-gray-700">Access Code <span class="normal-case opacity-60">(leave blank to auto-generate)</span></label>
                 <input v-model="form.accessCode" class="app-inp text-sm font-mono w-full" placeholder="Auto-generated" maxlength="20" />
               </div>
 
               <!-- Validity -->
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">Validity Period</label>
+                <label class="text-xs text-gray-700">Validity Period</label>
                 <div class="flex flex-wrap gap-1.5">
                   <button
                     v-for="opt in validityOptions" :key="String(opt.value)"
@@ -244,11 +244,11 @@ function expiryLabel(link: ISharedLink): string {
 
               <!-- Actions -->
               <div class="flex gap-2 pt-1">
-                <button @click="handleCreate" :disabled="isCreating" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-green-700 hover:bg-green-700/90 text-bg-100 rounded-lg transition-colors disabled:opacity-60">
+                <button @click="handleCreate" :disabled="isCreating" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-green-700 hover:bg-green-700/90 text-bg-100 rounded-full transition-colors disabled:opacity-60">
                   <Icon v-if="isCreating" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
                   <Icon v-else icon="lucide:link" class="w-3.5 h-3.5" /> Generate Link
                 </button>
-                <button v-if="links.length > 0" @click="showCreate = false" class="px-3 py-2 text-xs text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors">
+                <button v-if="links.length > 0" @click="showCreate = false" class="px-3 py-2 text-xs text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors">
                   Cancel
                 </button>
               </div>
@@ -265,7 +265,7 @@ function expiryLabel(link: ISharedLink): string {
 
             <!-- Existing links -->
             <div v-if="links.length > 0" class="space-y-2">
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 px-0.5">{{ links.length }} Link{{ links.length !== 1 ? 's' : '' }}</p>
+              <p class="text-xs text-gray-700 px-0.5">{{ links.length }} Link{{ links.length !== 1 ? 's' : '' }}</p>
 
               <div v-for="link in links" :key="link.id" class="bg-gray-100/40 border border-gray-400 rounded-xl p-3.5 space-y-3">
 
@@ -274,21 +274,21 @@ function expiryLabel(link: ISharedLink): string {
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-xs font-semibold text-gray-1000 truncate">{{ link.label || 'Shared Link' }}</span>
-                      <span :class="['text-[9px] px-1.5 py-0.5 rounded border font-medium', statusLabel(link).cls]">
+                      <span :class="['text-xs px-1.5 py-0.5 rounded border font-medium', statusLabel(link).cls]">
                         {{ statusLabel(link).text }}
                       </span>
-                      <span class="text-[9px] px-1.5 py-0.5 rounded border font-medium text-gray-700 border-gray-500 bg-gray-400">
+                      <span class="text-xs px-1.5 py-0.5 rounded border font-medium text-gray-700 border-gray-500 bg-gray-400">
                         {{ link.visibility === 'private' ? 'Private' : 'Public' }}
                       </span>
                     </div>
-                    <p class="text-[10px] text-gray-700 mt-0.5">{{ expiryLabel(link) }} · Created {{ fmtDate(link.created_at) }}</p>
+                    <p class="text-xs text-gray-700 mt-0.5">{{ expiryLabel(link) }}, Created {{ fmtDate(link.created_at) }}</p>
                   </div>
                 </div>
 
                 <!-- URL row -->
                 <div class="flex items-center gap-2">
                   <div class="flex-1 min-w-0 bg-gray-200 border border-gray-400 rounded-lg px-2.5 py-1.5">
-                    <p class="text-[10px] font-mono text-gray-700 truncate">{{ linkUrl(link.token) }}</p>
+                    <p class="text-xs font-mono text-gray-700 truncate">{{ linkUrl(link.token) }}</p>
                   </div>
                   <button
                     @click="copyToClipboard(link)"
@@ -310,7 +310,7 @@ function expiryLabel(link: ISharedLink): string {
                 </div>
 
                 <!-- Stats -->
-                <div class="flex items-center gap-4 text-[10px] text-gray-700 border-t border-gray-400/60 pt-2.5 mt-0.5">
+                <div class="flex items-center gap-4 text-xs text-gray-700 border-t border-gray-400/60 pt-2.5 mt-0.5">
                   <span class="flex items-center gap-1"><Icon icon="lucide:eye" class="w-3 h-3" /> {{ link.views }} views</span>
                   <span class="flex items-center gap-1"><Icon icon="lucide:users" class="w-3 h-3" /> {{ link.unique_views }} unique</span>
                   <span class="flex items-center gap-1 ml-auto"><Icon icon="lucide:clock" class="w-3 h-3" /> {{ fmtDateTime(link.last_viewed_at) }}</span>
@@ -321,11 +321,11 @@ function expiryLabel(link: ISharedLink): string {
                   <button
                     v-if="link.is_active && !isExpired(link)"
                     @click="revokeLink(link.id)"
-                    class="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-orange-400 hover:text-orange-300 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 rounded-md transition-colors"
+                    class="flex items-center gap-1 px-2 py-1 text-xs font-medium text-orange-400 hover:text-orange-300 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/20 rounded-full transition-colors"
                   ><Icon icon="lucide:ban" class="w-3 h-3" /> Revoke</button>
                   <button
                     @click="deleteLink(link.id)"
-                    class="flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-md transition-colors"
+                    class="flex items-center gap-1 px-2 py-1 text-xs font-medium text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 rounded-full transition-colors"
                   ><Icon icon="lucide:trash-2" class="w-3 h-3" /> Delete</button>
                 </div>
 

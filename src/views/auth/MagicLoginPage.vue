@@ -8,7 +8,6 @@ import { useAuthStore } from '@/stores/auth'
 import { AuthService } from '@/services/auth.service'
 import InputField from '@/components/form/InputField.vue'
 import BasicAlert from '@/components/alerts/BasicAlert.vue'
-import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue'
 import type { ILoginData } from '@/types/auth.types'
 
 const route = useRoute()
@@ -80,8 +79,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div class="auth-card w-full max-w-md p-8 relative">
+  <div class="desk min-h-[calc(100dvh-80px)] flex flex-col items-center justify-center px-4 pt-6 pb-16">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative">
 
       <!-- Auto-verify in progress -->
       <div v-if="verifyMode && isAutoVerifying" class="text-center py-8">
@@ -98,28 +97,25 @@ onMounted(() => {
             <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Link expired</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Link expired</h2>
         <p class="text-gray-900 text-sm mb-6">{{ verifyError }}</p>
-        <router-link :to="{ name: 'auth.magic-login' }" class="btn-primary text-sm px-6 py-2.5 inline-block">
+        <router-link :to="{ name: 'auth.magic-login' }" class="btn-primary">
           Request a new link
         </router-link>
       </div>
 
       <!-- Request form -->
       <div v-else-if="!sent">
-        <router-link :to="{ name: 'signin' }" class="flex items-center gap-2 text-gray-700 text-sm mb-7 hover:text-gray-1000">
+        <router-link :to="{ name: 'signin' }" class="flex items-center gap-2 text-gray-700 text-base mb-7 hover:text-gray-1000">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
           Back to sign in
         </router-link>
 
-        <div class="mb-2">
-          <FlowtaliLogo variant="full" :size="22" />
-        </div>
-
-        <h1 class="font-sans text-3xl font-semibold text-gray-1000 mt-5 mb-1">Sign in without password</h1>
-        <p class="text-gray-700 text-sm mb-7">We'll send a one-click sign-in link to your email.</p>
+        
+        <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mt-5 mb-1">Sign in without password</h1>
+        <p class="text-gray-700 text-base mb-7">We'll send a one-click sign-in link to your email.</p>
 
         <BasicAlert type="danger" class="mb-4" v-if="getError('general').value">
           <span>{{ getError('general').value }}</span>
@@ -131,14 +127,13 @@ onMounted(() => {
             label-text="Email address"
             type="email"
             :error="getError('email').value || ''"
-            input-classes="px-2 py-2 text-sm transition-colors"
+            input-classes=""
             autocomplete="email"
             placeholder="you@example.com"
-            @keyup.enter="handleRequest"
           />
 
           <button
-            class="btn-primary w-full py-3.5 text-sm"
+            class="btn-primary w-full "
             :disabled="getLoader('isSending')"
             @click="handleRequest"
           >
@@ -161,11 +156,11 @@ onMounted(() => {
             <polyline points="22,6 12,13 2,6" />
           </svg>
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Check your email</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Check your email</h2>
         <p class="text-gray-900 text-sm mb-6">
           If an account exists for <span class="text-green-700">{{ email }}</span>, a magic link has been sent. It expires in 15 minutes.
         </p>
-        <router-link :to="{ name: 'signin' }" class="btn-ghost text-sm px-6 py-2.5">
+        <router-link :to="{ name: 'signin' }" class="btn-ghost">
           Back to sign in
         </router-link>
       </div>

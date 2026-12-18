@@ -17,5 +17,13 @@
   },
   "actions": {
     "viewAll": "Tout voir"
+  },
+  "notFound": {
+    "slip": "Rien ici",
+    "total": "Total",
+    "title": "Cette page est introuvable",
+    "text": "Le lien est peut-être ancien ou mal saisi. Vos documents sont en sécurité.",
+    "home": "Aller à l’accueil",
+    "back": "Retour"
   }
 }

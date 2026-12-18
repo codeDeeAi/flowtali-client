@@ -125,13 +125,6 @@ function fmtDateTime(iso: string) {
   })
 }
 
-const colorPalette = ['#60a5fa', '#a78bfa', '#f87171', '#4ade80', '#00c853', '#38bdf8']
-
-function userColor(user: IAuditLogUser | null | undefined) {
-  const id = user?.id ?? ''
-  if (!id) return '#4ade80'
-  return colorPalette[id.charCodeAt(0) % colorPalette.length]
-}
 
 function userInitials(user: IAuditLogUser | null | undefined) {
   if (!user || user.name === 'Unknown User') return '?'
@@ -155,7 +148,7 @@ function userInitials(user: IAuditLogUser | null | undefined) {
         <button
           @click="exportCsv"
           :disabled="isExporting"
-          class="flex items-center gap-2 bg-gray-200 border border-gray-400 hover:border-gray-500 text-gray-900 hover:text-gray-1000 text-xs px-3 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          class="flex items-center gap-2 bg-gray-200 border border-gray-400 hover:border-gray-500 text-gray-900 hover:text-gray-1000 text-xs px-3 py-2 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Icon :icon="isExporting ? 'lucide:loader-2' : 'lucide:download'" class="w-3.5 h-3.5" :class="{ 'animate-spin': isExporting }" />
           {{ isExporting ? t('auditLogs.exporting') : t('auditLogs.exportCsv') }}
@@ -212,7 +205,7 @@ function userInitials(user: IAuditLogUser | null | undefined) {
                   </div>
                   <div>
                     <div class="text-sm font-medium text-gray-1000 leading-tight">{{ log.action }}</div>
-                    <div class="text-[10px] text-gray-700/60 font-mono">{{ log.event }}</div>
+                    <div class="text-xs text-gray-700 font-mono">{{ log.event }}</div>
                   </div>
                 </div>
               </td>
@@ -228,8 +221,7 @@ function userInitials(user: IAuditLogUser | null | undefined) {
                     />
                     <div
                       v-else
-                      class="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-bg-100 shrink-0"
-                      :style="{ backgroundColor: userColor(log.user) }"
+                      class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0"
                     >{{ userInitials(log.user) }}</div>
                     <!-- Dim dot for former member -->
                     <div
@@ -242,16 +234,16 @@ function userInitials(user: IAuditLogUser | null | undefined) {
                     <div class="text-xs text-gray-1000 leading-tight truncate max-w-[120px]" :class="{ 'opacity-60': log.user && !log.user.is_active }">
                       {{ log.user?.name ?? t('auditLogs.system') }}
                     </div>
-                    <div v-if="log.user?.email" class="text-[10px] text-gray-700/60 truncate max-w-[120px]">{{ log.user.email }}</div>
+                    <div v-if="log.user?.email" class="text-xs text-gray-700 truncate max-w-[120px]">{{ log.user.email }}</div>
                   </div>
                 </div>
               </td>
               <td>
                 <div v-if="log.resource_label || log.resource_type" class="text-xs">
                   <span class="font-mono text-gray-700">{{ log.resource_label || '—' }}</span>
-                  <span v-if="log.resource_type" class="text-gray-700/50 ml-1">({{ log.resource_type }})</span>
+                  <span v-if="log.resource_type" class="text-gray-700 ml-1">({{ log.resource_type }})</span>
                 </div>
-                <span v-else class="text-gray-700/40 text-xs">—</span>
+                <span v-else class="text-gray-700 text-xs">—</span>
               </td>
               <td class="font-mono text-xs text-gray-700">{{ log.ip_address || '—' }}</td>
               <td class="text-xs text-gray-700 whitespace-nowrap">{{ fmtDateTime(log.created_at) }}</td>
@@ -282,7 +274,7 @@ function userInitials(user: IAuditLogUser | null | undefined) {
               {{ log.status === 'success' ? t('auditLogs.ok') : t('auditLogs.fail') }}
             </span>
           </div>
-          <div class="text-xs text-gray-700 ml-8">{{ log.resource_label || '—' }} · {{ fmtDateTime(log.created_at) }}</div>
+          <div class="text-xs text-gray-700 ml-8">{{ log.resource_label || '—' }}, {{ fmtDateTime(log.created_at) }}</div>
           <div class="flex items-center gap-1.5 ml-8 mt-1">
             <img
               v-if="log.user?.profile_photo"
@@ -291,10 +283,9 @@ function userInitials(user: IAuditLogUser | null | undefined) {
             />
             <div
               v-else
-              class="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold text-bg-100 shrink-0"
-              :style="{ backgroundColor: userColor(log.user) }"
+              class="w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0"
             >{{ userInitials(log.user) }}</div>
-            <span class="text-[10px] text-gray-700/70 truncate" :class="{ 'opacity-60': log.user && !log.user.is_active }">
+            <span class="text-xs text-gray-700 truncate" :class="{ 'opacity-60': log.user && !log.user.is_active }">
               {{ log.user?.name ?? t('auditLogs.system') }}
             </span>
           </div>

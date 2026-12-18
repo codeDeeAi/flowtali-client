@@ -136,7 +136,7 @@ function scrollTo(id: string) {
   <div class="min-h-screen bg-gray-100 text-gray-1000">
 
     <!-- Header -->
-    <header class="border-b border-gray-400/40 bg-gray-100/95 backdrop-blur sticky top-0 z-30">
+    <header class="border-b border-gray-400/40 bg-gray-100/95 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
         <div class="flex items-center gap-6">
           <router-link to="/" class="flex items-center hover:opacity-80 transition-opacity">
@@ -156,7 +156,7 @@ function scrollTo(id: string) {
 
       <!-- Sidebar -->
       <aside class="hidden lg:block w-52 flex-shrink-0 sticky top-24 h-fit">
-        <p class="text-gray-700 text-xs font-semibold uppercase tracking-widest mb-4">{{ t('docs.onThisPage') }}</p>
+        <p class="text-gray-700 text-xs font-semibold mb-4">{{ t('docs.onThisPage') }}</p>
         <nav class="flex flex-col gap-1">
           <button v-for="s in sections" :key="s.id" @click="scrollTo(s.id)"
             class="text-left text-sm px-3 py-1.5 rounded-lg transition-colors"
@@ -449,11 +449,11 @@ onUnmounted(() => ft?.destroy())
           <div class="bg-gray-200/50 border border-gray-400/40 rounded-xl p-5 mb-6">
             <div class="grid sm:grid-cols-2 gap-6">
               <div>
-                <div class="text-xs font-semibold text-green-700 uppercase tracking-wider mb-2">{{ t('docs.auth.pubKeyLabel') }} <code class="ci">pk_live_</code></div>
+                <div class="text-xs font-semibold text-green-700 mb-2">{{ t('docs.auth.pubKeyLabel') }} <code class="ci">pk_live_</code></div>
                 <p class="text-gray-900 text-sm leading-relaxed" v-html="t('docs.auth.pubKeyDesc')"></p>
               </div>
               <div>
-                <div class="text-xs font-semibold text-red-400/80 uppercase tracking-wider mb-2">{{ t('docs.auth.secretKeyLabel') }} <code class="ci">sk_live_</code></div>
+                <div class="text-xs font-semibold text-red-400/80 mb-2">{{ t('docs.auth.secretKeyLabel') }} <code class="ci">sk_live_</code></div>
                 <p class="text-gray-900 text-sm leading-relaxed">{{ t('docs.auth.secretKeyDescPre') }} <code class="ci">POST /orgs/{org}/embed/token</code> {{ t('docs.auth.secretKeyDescPost') }}</p>
               </div>
             </div>
@@ -474,8 +474,8 @@ onUnmounted(() => ft?.destroy())
             <table class="w-full text-sm">
               <thead>
                 <tr class="border-b border-gray-400/40">
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider w-56">{{ t('docs.permissions.thPermission') }}</th>
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider">{{ t('docs.permissions.thAllows') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs w-56">{{ t('docs.permissions.thPermission') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs">{{ t('docs.permissions.thAllows') }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-400/20">
@@ -507,9 +507,9 @@ ft.mount('#container', { view: 'projects/PROJ_ID/edit', token })</code></pre>
             <table class="w-full text-sm">
               <thead>
                 <tr class="border-b border-gray-400/40">
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider">{{ t('docs.views.thView') }}</th>
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider hidden sm:table-cell">{{ t('docs.views.thPermission') }}</th>
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider hidden md:table-cell">{{ t('docs.views.thDescription') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs">{{ t('docs.views.thView') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs hidden sm:table-cell">{{ t('docs.views.thPermission') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs hidden md:table-cell">{{ t('docs.views.thDescription') }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-400/20">
@@ -532,11 +532,11 @@ ft.mount('#container', { view: 'projects/PROJ_ID/edit', token })</code></pre>
             <div class="code-lang-row"><span>{{ t('docs.appearance.globalLabel') }}</span><button @click="copyCode('cb-appear-global')" class="copy-btn" title="Copy"><svg v-if="copiedBlock !== 'cb-appear-global'" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg v-else width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button></div>
             <pre v-pre class="code-pre"><code>const ft = Flowtali.init('pk_live_...', {
   appearance: {
-    primaryColor:    '#6366f1',       // buttons, links, focus rings (default: #00c853)
-    backgroundColor: '#ffffff',       // iframe background          (default: #000000)
-    textColor:       '#111827',       // primary body text           (default: #ededed)
-    fontFamily:      'Inter, sans-serif', //                        (default: Geist Sans)
-    borderRadius:    '8px',           // inputs and cards            (default: 7px)
+    primaryColor:    '#6366f1',       // buttons, links, focus rings (default: #0b3b2a)
+    backgroundColor: '#ffffff',       // iframe background          (default: #ffffff)
+    textColor:       '#111827',       // primary body text           (default: #08251b)
+    fontFamily:      'Inter, sans-serif', //                        (default: Overpass)
+    borderRadius:    '8px',           // inputs and cards            (default: 14px, 24px)
   },
 })</code></pre>
           </div>
@@ -562,9 +562,9 @@ ft.mount('#container', { view: 'projects/PROJ_ID/edit', token })</code></pre>
             <table class="w-full text-sm">
               <thead>
                 <tr class="border-b border-gray-400/40">
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider w-48">{{ t('docs.events.thEvent') }}</th>
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider hidden sm:table-cell">{{ t('docs.events.thFiredWhen') }}</th>
-                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs uppercase tracking-wider hidden lg:table-cell">{{ t('docs.events.thPayload') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs w-48">{{ t('docs.events.thEvent') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs hidden sm:table-cell">{{ t('docs.events.thFiredWhen') }}</th>
+                  <th class="text-left px-4 py-2.5 text-gray-700 text-xs hidden lg:table-cell">{{ t('docs.events.thPayload') }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-400/20">
@@ -740,7 +740,7 @@ onUnmounted(() => ft?.destroy())
             <div class="border border-gray-400/40 rounded-xl p-5">
               <h3 class="font-mono text-sm text-gray-1000 font-semibold mb-1">Flowtali.init(publishableKey, options?)</h3>
               <p class="text-gray-900 text-xs mb-3" v-html="t('docs.reference.initDesc')"></p>
-              <table class="w-full text-xs"><thead><tr class="border-b border-gray-400/30"><th class="text-left py-1.5 pr-3 text-gray-700 uppercase tracking-wider">{{ t('docs.reference.thOption') }}</th><th class="text-left py-1.5 pr-3 text-gray-700 uppercase tracking-wider">{{ t('docs.reference.thType') }}</th><th class="text-left py-1.5 text-gray-700 uppercase tracking-wider">{{ t('docs.reference.thDescription') }}</th></tr></thead>
+              <table class="w-full text-xs"><thead><tr class="border-b border-gray-400/30"><th class="text-left py-1.5 pr-3 text-gray-700">{{ t('docs.reference.thOption') }}</th><th class="text-left py-1.5 pr-3 text-gray-700">{{ t('docs.reference.thType') }}</th><th class="text-left py-1.5 text-gray-700">{{ t('docs.reference.thDescription') }}</th></tr></thead>
               <tbody class="divide-y divide-gray-400/20">
                 <tr><td class="py-1.5 pr-3"><code class="ci">appearance</code></td><td class="py-1.5 pr-3 text-gray-900">object</td><td class="py-1.5 text-gray-900">{{ t('docs.reference.initAppearanceDesc') }}</td></tr>
               </tbody></table>
@@ -749,7 +749,7 @@ onUnmounted(() => ft?.destroy())
             <div class="border border-gray-400/40 rounded-xl p-5">
               <h3 class="font-mono text-sm text-gray-1000 font-semibold mb-1">ft.mount(selector, options)</h3>
               <p class="text-gray-900 text-xs mb-3" v-html="t('docs.reference.mountDesc')"></p>
-              <table class="w-full text-xs"><thead><tr class="border-b border-gray-400/30"><th class="text-left py-1.5 pr-3 text-gray-700 uppercase tracking-wider">{{ t('docs.reference.thOption') }}</th><th class="text-left py-1.5 pr-3 text-gray-700 uppercase tracking-wider">{{ t('docs.reference.thType') }}</th><th class="text-left py-1.5 text-gray-700 uppercase tracking-wider">{{ t('docs.reference.thDescription') }}</th></tr></thead>
+              <table class="w-full text-xs"><thead><tr class="border-b border-gray-400/30"><th class="text-left py-1.5 pr-3 text-gray-700">{{ t('docs.reference.thOption') }}</th><th class="text-left py-1.5 pr-3 text-gray-700">{{ t('docs.reference.thType') }}</th><th class="text-left py-1.5 text-gray-700">{{ t('docs.reference.thDescription') }}</th></tr></thead>
               <tbody class="divide-y divide-gray-400/20">
                 <tr><td class="py-1.5 pr-3"><code class="ci">view</code></td><td class="py-1.5 pr-3 text-gray-900">string</td><td class="py-1.5 text-gray-900">{{ t('docs.reference.mountViewDesc') }}</td></tr>
                 <tr><td class="py-1.5 pr-3"><code class="ci">token</code></td><td class="py-1.5 pr-3 text-gray-900">string</td><td class="py-1.5 text-gray-900">{{ t('docs.reference.mountTokenDesc') }}</td></tr>
@@ -876,9 +876,8 @@ onUnmounted(() => ft?.destroy())
   color: #d4cfc8;
 }
 .ci {
-  background: rgba(0,200,83,0.1);
-  border: 1px solid rgba(0,200,83,0.15);
-  color: #00c853;
+  background: var(--color-gray-200);
+  color: var(--color-gray-1000);
   font-family: var(--font-mono);
   font-size: 0.8em;
   padding: 1px 5px;

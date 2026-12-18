@@ -98,5 +98,7 @@
     "filled": "Form filled — check it before saving.",
     "nothing": "Couldn't find a client or items in that. Try adding amounts.",
     "failed": "The AI couldn't read that. Please try again."
-  }
+  },
+  "preview": "What your client sees",
+  "design": "Pick a design"
 }

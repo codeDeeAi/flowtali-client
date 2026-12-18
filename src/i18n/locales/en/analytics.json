@@ -1,50 +1,44 @@
 {
   "title": "Analytics",
-  "subtitle": "Revenue insights and performance metrics",
-  "periods": {
-    "30d": "Last 30 days",
-    "3m": "Last 3 months",
-    "12m": "Last 12 months",
-    "all": "All time"
-  },
   "upgrade": {
     "title": "Analytics requires Business",
     "desc": "Revenue charts, client breakdowns, invoice analytics, and performance metrics are available on the Business plan.",
     "cta": "Upgrade to Business"
   },
-  "kpi": {
-    "totalRevenue": "Total Revenue",
-    "avgInvoiceValue": "Avg Invoice Value",
-    "collectionRate": "Collection Rate",
-    "avgDaysToPay": "Avg Days to Pay",
-    "vsLastPeriod": "vs last period",
-    "daysValue": "{n}d"
+  "periods": {
+    "6m": "6 months",
+    "12m": "12 months"
   },
-  "revenueTrend": {
-    "title": "Revenue Trend",
-    "subtitle": "Monthly billed vs collected",
-    "billed": "Billed",
-    "collected": "Collected"
+  "headline": {
+    "6": "You collected {amount} in six months",
+    "12": "You collected {amount} in a year"
   },
-  "topClients": {
-    "title": "Top Clients",
-    "subtitle": "By revenue this period",
-    "empty": "No paid invoices this period"
+  "summary": "{from} to {to}, invoices in {currency}. You billed {billed}.",
+  "pace": "Clients take {n} day to pay on average, and {rate}% of invoices are paid. | Clients take {n} days to pay on average, and {rate}% of invoices are paid.",
+  "billed": "Billed",
+  "collected": "Collected",
+  "billedAndCollected": "Billed and collected",
+  "showFigures": "Show the figures",
+  "hideFigures": "Hide the figures",
+  "month": "Month",
+  "topClients": "Who paid you most",
+  "noClients": "No payments in this period.",
+  "everyoneElse": "Everyone else",
+  "paidYou": "Paid you",
+  "share": "Share",
+  "invoicesSent": "Invoices you sent",
+  "receiptsIssued": "Receipts you made",
+  "days": {
+    "best": "{day} is when most of your money arrives",
+    "title": "The days money arrived",
+    "hint": "Each square is a day. The stronger the colour, the more you received.",
+    "received": "{amount} received",
+    "nothing": "Nothing received"
   },
-  "invoiceVolume": {
-    "title": "Monthly Invoice Volume",
-    "subtitle": "Number of invoices issued per month"
-  },
-  "receipts": {
-    "title": "Receipts",
-    "subtitle": "Receipts issued in this period",
-    "total": "Total Receipts",
-    "finalized": "Finalized",
-    "drafts": "Drafts",
-    "void": "Void",
-    "volumeTitle": "Monthly Receipt Volume",
-    "volumeSubtitle": "Number of receipts issued per month",
-    "volumeEmpty": "No receipts issued this period"
-  },
-  "noData": "No analytics data available."
+  "currency": "Currency",
+  "period": "Period",
+  "loading": "Loading your figures",
+  "failed": "Your figures could not be loaded.",
+  "retry": "Try again",
+  "empty": "Nothing was billed or paid in this period. Send an invoice and the first figures will show here."
 }

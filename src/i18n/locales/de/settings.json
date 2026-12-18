@@ -5,12 +5,13 @@
     "general": "Allgemein",
     "notifications": "Benachrichtigungen",
     "security": "Sicherheit",
-    "api": "API & Integrationen"
+    "api": "API & Integrationen",
+    "ai": "AI"
   },
   "general": {
     "orgDetails": "Organisationsdetails",
     "logo": "Organisationslogo",
-    "logoHint": "PNG, JPG oder WebP · max. 2 MB",
+    "logoHint": "PNG, JPG oder WebP, max. 2 MB",
     "uploadLogo": "Logo hochladen",
     "uploading": "Wird hochgeladen…",
     "removing": "Wird entfernt…",

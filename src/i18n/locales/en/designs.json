@@ -1,0 +1,35 @@
+{
+  "title": "Pick a design",
+  "intro": "Each one is shown filled in with a sample. Your own logo and details replace it.",
+  "larger": "See them larger",
+  "back": "Back to the document",
+  "colour": "Colour",
+  "use": "Use {name}",
+  "ownFont": "The design’s own font",
+  "names": {
+    "classic": "Classic",
+    "modern": "Modern",
+    "minimal": "Minimal",
+    "bold": "Bold",
+    "executive": "Executive",
+    "trade": "Trade",
+    "till": "Till slip",
+    "book": "Receipt book",
+    "legal": "Legal",
+    "proposal": "Proposal",
+    "school": "School"
+  },
+  "for": {
+    "classic": "Any business",
+    "modern": "Studios and agencies",
+    "minimal": "Photographers, consultants",
+    "bold": "Events and catering",
+    "executive": "Law and advisory",
+    "trade": "Repairs and site work",
+    "till": "Shops and food",
+    "book": "Cash and transfers",
+    "legal": "Firms and formal letters",
+    "proposal": "Quotes and pitches",
+    "school": "Notices, with a crest"
+  }
+}

@@ -8,6 +8,8 @@ import { useLocaleStore } from '@/stores/locale'
 import { LOCALIZED_ROUTE_NAMES } from '@/router'
 import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE, type Locale } from '@/i18n'
 
+defineProps<{ onDesk?: boolean }>()
+
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
@@ -37,7 +39,7 @@ function switchTo(loc: Locale) {
 <template>
   <Menu as="div" class="relative inline-block text-left">
     <MenuButton
-      class="flex items-center gap-1.5 text-sm text-gray-900 hover:text-gray-1000 transition-colors cursor-pointer"
+      :class="['flex items-center gap-1.5 min-h-11 px-3 rounded-full text-base transition-colors', onDesk ? 'hover:bg-white/10' : 'text-gray-1000 hover:bg-gray-200']"
       :aria-label="t('app.header.language') + ': ' + LOCALE_LABELS[current]"
     >
       <Icon icon="heroicons:language" class="w-4 h-4" />
@@ -54,12 +56,12 @@ function switchTo(loc: Locale) {
       leave-to-class="transform scale-95 opacity-0"
     >
       <MenuItems
-        class="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-xl border border-gray-400/50 bg-gray-100 shadow-2xl focus:outline-none overflow-hidden"
+        class="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-lg border border-gray-400 bg-gray-100 shadow-popover focus-visible:outline-2 overflow-hidden"
       >
         <MenuItem v-for="loc in SUPPORTED_LOCALES" :key="loc" v-slot="{ active }">
           <button
             type="button"
-            class="flex w-full items-center justify-between px-4 py-2.5 text-sm transition-colors"
+            class="flex w-full items-center justify-between px-4 min-h-11 text-base transition-colors"
             :class="[
               active ? 'bg-gray-200 text-gray-1000' : 'text-gray-900',
               loc === current ? 'font-semibold text-green-700' : '',

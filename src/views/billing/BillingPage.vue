@@ -254,7 +254,7 @@ function statusBadge(status: string) {
     completed: 'bg-green-500/10 text-green-400 border-green-500/20',
     failed:    'bg-red-500/10 text-red-400 border-red-500/20',
   }
-  return 'text-[10px] font-semibold px-2 py-0.5 rounded-full border ' + (map[status] ?? map.expired)
+  return 'text-xs font-semibold px-2 py-0.5 rounded-full border ' + (map[status] ?? map.expired)
 }
 
 function txTypeLabel(type: string) {
@@ -411,7 +411,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
         <button
           v-if="subStore.subscription.status === 'active'"
           @click="showCancelModal = true"
-          class="text-xs text-red-400 hover:text-red-300 transition-colors whitespace-nowrap"
+          class="text-xs text-red-400 hover:text-red-400 transition-colors whitespace-nowrap"
         >
           {{ t('billing.period.cancelPlan') }}
         </button>
@@ -453,7 +453,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
             ]"
           >
             {{ iv.label }}
-            <span v-if="iv.key === 'annual'" class="ml-1 text-[10px] opacity-70">-17%</span>
+            <span v-if="iv.key === 'annual'" class="ml-1 text-xs opacity-70">-17%</span>
           </button>
         </div>
 
@@ -469,7 +469,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
             ]"
           >
             {{ cur }}
-            <span v-if="cur === recommendedCurrency" class="ml-1 text-[10px] text-green-700">{{ t('billing.detected') }}</span>
+            <span v-if="cur === recommendedCurrency" class="ml-1 text-xs text-green-700">{{ t('billing.detected') }}</span>
           </button>
         </div>
       </div>
@@ -489,15 +489,11 @@ function featureLabel(key: string, val: boolean | number | null): string {
             currentPlanSlug === plan.slug ? 'ring-1 ring-green-700/40' : '',
           ]"
         >
-          <!-- Popular badge -->
-          <div v-if="plan.slug === 'pro'" class="absolute -top-2.5 left-1/2 -translate-x-1/2">
-            <span class="text-[10px] font-bold px-3 py-1 rounded-full bg-green-700 text-bg-100 whitespace-nowrap">{{ t('billing.plan.mostPopular') }}</span>
-          </div>
 
           <!-- Current plan badge -->
           <div v-if="currentPlanSlug === plan.slug" class="flex items-center gap-1.5 mb-3">
             <Icon icon="lucide:check-circle" class="w-3.5 h-3.5 text-green-400" />
-            <span class="text-[11px] text-green-400 font-medium">{{ t('billing.plan.currentPlan') }}</span>
+            <span class="text-xs text-green-400 font-medium">{{ t('billing.plan.currentPlan') }}</span>
           </div>
 
           <div class="mb-4">
@@ -546,7 +542,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
                   :class="val === false || val === 0 ? 'text-gray-500' : 'text-green-400'"
                   class="w-3.5 h-3.5 shrink-0"
                 />
-                <span :class="val === false || val === 0 ? 'text-gray-700/50' : 'text-gray-900'">
+                <span :class="val === false || val === 0 ? 'text-gray-700' : 'text-gray-900'">
                   {{ featureLabel(String(key), val) }}
                 </span>
               </div>
@@ -567,19 +563,19 @@ function featureLabel(key: string, val: boolean | number | null): string {
           <Icon icon="lucide:receipt" class="w-6 h-6 text-gray-700" />
         </div>
         <p class="text-gray-700 text-sm">{{ t('billing.history.empty') }}</p>
-        <p class="text-gray-700/60 text-xs mt-1">{{ t('billing.history.emptyHint') }}</p>
+        <p class="text-gray-700 text-xs mt-1">{{ t('billing.history.emptyHint') }}</p>
       </div>
 
       <div v-else class="bg-gray-200 border border-gray-400 rounded-xl overflow-hidden">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-gray-400">
-              <th class="text-left text-[11px] text-gray-700 font-medium px-5 py-3">{{ t('billing.history.date') }}</th>
-              <th class="text-left text-[11px] text-gray-700 font-medium px-5 py-3">{{ t('billing.history.type') }}</th>
-              <th class="text-left text-[11px] text-gray-700 font-medium px-5 py-3">{{ t('billing.history.reference') }}</th>
-              <th class="text-right text-[11px] text-gray-700 font-medium px-5 py-3">{{ t('billing.history.amount') }}</th>
-              <th class="text-right text-[11px] text-gray-700 font-medium px-5 py-3">{{ t('billing.history.status') }}</th>
-              <th class="text-right text-[11px] text-gray-700 font-medium px-5 py-3">{{ t('billing.history.invoice') }}</th>
+              <th class="text-left text-xs text-gray-700 font-medium px-5 py-3">{{ t('billing.history.date') }}</th>
+              <th class="text-left text-xs text-gray-700 font-medium px-5 py-3">{{ t('billing.history.type') }}</th>
+              <th class="text-left text-xs text-gray-700 font-medium px-5 py-3">{{ t('billing.history.reference') }}</th>
+              <th class="text-right text-xs text-gray-700 font-medium px-5 py-3">{{ t('billing.history.amount') }}</th>
+              <th class="text-right text-xs text-gray-700 font-medium px-5 py-3">{{ t('billing.history.status') }}</th>
+              <th class="text-right text-xs text-gray-700 font-medium px-5 py-3">{{ t('billing.history.invoice') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-400">
@@ -587,7 +583,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
               <td class="px-5 py-3.5 text-xs text-gray-700">{{ formatDate(tx.created_at) }}</td>
               <td class="px-5 py-3.5 text-xs text-gray-1000">{{ txTypeLabel(tx.type) }}</td>
               <td class="px-5 py-3.5">
-                <span class="text-[11px] text-gray-700 font-mono">{{ tx.tx_ref }}</span>
+                <span class="text-xs text-gray-700 font-mono">{{ tx.tx_ref }}</span>
               </td>
               <td class="px-5 py-3.5 text-right text-sm font-semibold text-gray-1000">{{ tx.formatted_amount }}</td>
               <td class="px-5 py-3.5 text-right">
@@ -598,7 +594,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
                   <button
                     @click="openInvoice(tx, 'inline')"
                     :disabled="invoiceBusyId === tx.id"
-                    class="inline-flex items-center gap-1 text-[11px] font-medium text-green-400 hover:text-green-300 disabled:opacity-40 transition-colors"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-green-400 hover:text-green-300 disabled:opacity-40 transition-colors"
                     :title="t('billing.history.viewInvoice')"
                   >
                     <Icon :icon="invoiceBusyId === tx.id ? 'lucide:loader-2' : 'lucide:eye'" :class="['w-3.5 h-3.5', invoiceBusyId === tx.id && 'animate-spin']" />
@@ -607,14 +603,14 @@ function featureLabel(key: string, val: boolean | number | null): string {
                   <button
                     @click="openInvoice(tx, 'attachment')"
                     :disabled="invoiceBusyId === tx.id"
-                    class="inline-flex items-center gap-1 text-[11px] font-medium text-gray-700 hover:text-gray-1000 disabled:opacity-40 transition-colors ml-3"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-gray-700 hover:text-gray-1000 disabled:opacity-40 transition-colors ml-3"
                     :title="t('billing.history.downloadInvoice')"
                   >
                     <Icon icon="lucide:download" class="w-3.5 h-3.5" />
                     {{ t('billing.history.downloadInvoice') }}
                   </button>
                 </template>
-                <span v-else class="text-[11px] text-gray-700/40">—</span>
+                <span v-else class="text-xs text-gray-700">—</span>
               </td>
             </tr>
           </tbody>
@@ -667,7 +663,7 @@ function featureLabel(key: string, val: boolean | number | null): string {
                 <div class="flex items-center gap-2">
                   <Icon :icon="opt.icon" class="w-3.5 h-3.5 text-gray-900" />
                   <span class="text-sm font-medium text-gray-1000">{{ opt.title }}</span>
-                  <span v-if="opt.badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-700 text-bg-100">{{ opt.badge }}</span>
+                  <span v-if="opt.badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-700 text-bg-100">{{ opt.badge }}</span>
                 </div>
                 <p class="text-xs text-gray-700 mt-1 leading-relaxed">{{ opt.desc }}</p>
               </div>

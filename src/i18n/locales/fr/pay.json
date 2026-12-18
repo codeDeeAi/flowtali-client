@@ -25,10 +25,17 @@
   "cancelled": "Le paiement a été annulé. Vous pouvez réessayer quand vous voulez.",
   "email": "E-mail pour votre reçu",
   "name": "Votre nom",
-  "emailInvalid": "Saisissez une adresse e-mail valide.",
+  "emailInvalid": "Saisissez une adresse e-mail complète, par ex. nom{'@'}boutique.fr.",
   "startFailed": "Impossible de lancer le paiement. Veuillez réessayer.",
   "payButton": "Payer {amount}",
   "processedBy": "Traitement sécurisé par {provider}. Les coordonnées bancaires du destinataire ne sont jamais partagées.",
-  "footer": "Propulsé par Flowtali · flowtali.com",
-  "shareBanner": "Vous pouvez payer cette facture en ligne"
+  "footer": "Envoyé avec Flowtali",
+  "shareBanner": "Vous pouvez payer cette facture en ligne",
+  "sentYou": "vous a envoyé une facture",
+  "paidOn": "Payé le {date}",
+  "wasDue": "Échéance dépassée : {date}",
+  "moreItems": "{n} de plus sur la facture",
+  "starting": "Ouverture du paiement…",
+  "slip": "{amount} reçus de {name}",
+  "openFailed": "Impossible de vérifier ce paiement. Vérifier à nouveau ne vous débitera pas une deuxième fois."
 }

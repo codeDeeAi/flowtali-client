@@ -1,54 +1,43 @@
 {
-  "greeting": {
-    "morning": "Bonjour",
-    "afternoon": "Bon après-midi",
-    "evening": "Bonsoir"
-  },
-  "defaultName": "bienvenue",
-  "defaultOrg": "votre organisation",
-  "subtitle": "Voici ce qui se passe avec {org} aujourd'hui",
   "newInvoice": "Nouvelle facture",
-  "stats": {
-    "totalRevenue": "Revenu total",
-    "outstanding": "En attente",
-    "invoicesSent": "Factures envoyées",
-    "collectionRate": "Taux de recouvrement",
-    "receiptsIssued": "Reçus émis"
+  "headline": {
+    "owed": "{amount} sont encore en route vers vous",
+    "clear": "Toutes vos factures envoyées sont payées",
+    "first": "Envoyez votre première facture",
+    "plain": "{org}"
   },
-  "quickActions": {
-    "title": "Actions rapides",
-    "createInvoice": "Créer une facture",
-    "createReceipt": "Créer un reçu",
-    "createLetterhead": "Créer un en-tête",
-    "addClient": "Ajouter un client",
-    "inviteMember": "Inviter un membre"
+  "today": "Au {date}, factures en {currency}.",
+  "currency": "Devise",
+  "loading": "Chargement de vos totaux",
+  "failed": "Impossible de charger vos totaux.",
+  "retry": "Réessayer",
+  "money": {
+    "title": "Argent du mois et restant dû",
+    "paid": "Payé en {month}",
+    "waiting": "En attente",
+    "overdue": "En retard",
+    "invoices": "{n} facture | {n} factures"
   },
-  "planUsage": {
-    "title": "Utilisation du forfait",
-    "invoicesPerMo": "Factures/mois",
-    "receiptsPerMo": "Reçus/mois",
-    "letterheadsPerMo": "En-têtes/mois",
-    "projects": "Projets",
-    "teamMembers": "Membres de l'équipe",
-    "upgrade": "Améliorer le forfait",
-    "manage": "Gérer le forfait"
+  "chart": {
+    "best": "{month} a été votre meilleur mois sur six",
+    "bestNow": "{month} est votre meilleur mois sur six",
+    "none": "L’argent reçu s’affichera ici",
+    "received": "{amount} reçus"
   },
-  "revenue": {
-    "title": "Aperçu des revenus",
-    "subtitle": "Paiements de factures reçus",
-    "noData": "Aucune donnée de revenu"
+  "chase": {
+    "title": "Une facture mérite un rappel | {n} factures méritent un rappel",
+    "late": "{number} a {n} jour de retard | {number} a {n} jours de retard",
+    "overdue": "{number} est en retard",
+    "last": "Dernier rappel le {date}",
+    "send": "Envoyer un rappel",
+    "sent": "Rappel envoyé",
+    "failed": "Impossible d’ouvrir cette facture. Réessayez."
   },
-  "statusChart": {
-    "title": "Statut des factures",
-    "thisMonth": "Ce mois-ci",
-    "total": "total"
-  },
-  "recentInvoices": {
-    "title": "Factures récentes",
-    "empty": "Aucune facture"
-  },
-  "recentReceipts": {
-    "title": "Reçus récents",
-    "empty": "Aucun reçu"
+  "latest": {
+    "title": "Derniers documents",
+    "all": "Toutes les factures",
+    "document": "Document",
+    "empty": "Vos factures et reçus s’afficheront ici.",
+    "failed": "Impossible de charger vos documents. Rechargez la page."
   }
 }

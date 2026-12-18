@@ -98,5 +98,7 @@
     "filled": "Formulář vyplněn — před uložením ho zkontrolujte.",
     "nothing": "Nenašli jsme klienta ani položky. Zkuste doplnit částky.",
     "failed": "AI text nepřečetla. Zkuste to znovu."
-  }
+  },
+  "preview": "Co uvidí váš klient",
+  "design": "Vybrat vzhled"
 }

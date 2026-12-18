@@ -1,50 +1,44 @@
 {
   "title": "Analysen",
-  "subtitle": "Umsatzeinblicke und Leistungskennzahlen",
-  "periods": {
-    "30d": "Letzte 30 Tage",
-    "3m": "Letzte 3 Monate",
-    "12m": "Letzte 12 Monate",
-    "all": "Gesamter Zeitraum"
-  },
   "upgrade": {
     "title": "Analysen erfordern Business",
     "desc": "Umsatzdiagramme, Kundenaufschlüsselungen, Rechnungsanalysen und Leistungskennzahlen sind im Business-Plan verfügbar.",
     "cta": "Auf Business upgraden"
   },
-  "kpi": {
-    "totalRevenue": "Gesamtumsatz",
-    "avgInvoiceValue": "Ø Rechnungswert",
-    "collectionRate": "Zahlungsquote",
-    "avgDaysToPay": "Ø Tage bis Zahlung",
-    "vsLastPeriod": "vs. letzter Zeitraum",
-    "daysValue": "{n} T."
+  "periods": {
+    "6m": "6 Monate",
+    "12m": "12 Monate"
   },
-  "revenueTrend": {
-    "title": "Umsatzentwicklung",
-    "subtitle": "Monatlich fakturiert vs. eingezogen",
-    "billed": "Fakturiert",
-    "collected": "Eingezogen"
+  "headline": {
+    "6": "Sie haben in sechs Monaten {amount} eingenommen",
+    "12": "Sie haben in einem Jahr {amount} eingenommen"
   },
-  "topClients": {
-    "title": "Top-Kunden",
-    "subtitle": "Nach Umsatz in diesem Zeitraum",
-    "empty": "Keine bezahlten Rechnungen in diesem Zeitraum"
+  "summary": "{from} bis {to}, Rechnungen in {currency}. Sie haben {billed} berechnet.",
+  "pace": "Kunden zahlen im Schnitt nach {n} Tag, {rate} % der Rechnungen sind bezahlt. | Kunden zahlen im Schnitt nach {n} Tagen, {rate} % der Rechnungen sind bezahlt.",
+  "billed": "Berechnet",
+  "collected": "Eingenommen",
+  "billedAndCollected": "Berechnet und eingenommen",
+  "showFigures": "Zahlen anzeigen",
+  "hideFigures": "Zahlen ausblenden",
+  "month": "Monat",
+  "topClients": "Wer am meisten gezahlt hat",
+  "noClients": "Keine Zahlungen in diesem Zeitraum.",
+  "everyoneElse": "Alle anderen",
+  "paidYou": "Gezahlt",
+  "share": "Anteil",
+  "invoicesSent": "Gesendete Rechnungen",
+  "receiptsIssued": "Ausgestellte Quittungen",
+  "days": {
+    "best": "Das meiste Geld kommt am {day}",
+    "title": "Tage mit Geldeingang",
+    "hint": "Jedes Quadrat ist ein Tag. Je kräftiger die Farbe, desto mehr kam an.",
+    "received": "{amount} erhalten",
+    "nothing": "Nichts erhalten"
   },
-  "invoiceVolume": {
-    "title": "Monatliches Rechnungsvolumen",
-    "subtitle": "Anzahl der ausgestellten Rechnungen pro Monat"
-  },
-  "receipts": {
-    "title": "Belege",
-    "subtitle": "In diesem Zeitraum ausgestellte Belege",
-    "total": "Belege gesamt",
-    "finalized": "Abgeschlossen",
-    "drafts": "Entwürfe",
-    "void": "Storniert",
-    "volumeTitle": "Monatliches Belegvolumen",
-    "volumeSubtitle": "Anzahl der ausgestellten Belege pro Monat",
-    "volumeEmpty": "In diesem Zeitraum keine Belege ausgestellt"
-  },
-  "noData": "Keine Analysedaten verfügbar."
+  "currency": "Währung",
+  "period": "Zeitraum",
+  "loading": "Zahlen werden geladen",
+  "failed": "Ihre Zahlen konnten nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "empty": "In diesem Zeitraum wurde nichts berechnet oder bezahlt. Senden Sie eine Rechnung, dann erscheinen hier die ersten Zahlen."
 }

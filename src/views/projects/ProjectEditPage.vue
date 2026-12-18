@@ -197,13 +197,13 @@ async function handleSubmit() {
 
       <!-- Actions -->
       <div class="flex items-center justify-end gap-3 pt-2">
-        <button type="button" @click="router.push({ name: 'projects.view', params: { id: projectId } })" class="px-4 py-2 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-sm transition-colors">
+        <button type="button" @click="router.push({ name: 'projects.view', params: { id: projectId } })" class="px-4 py-2 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-sm transition-colors">
           {{ t('projects.cancel') }}
         </button>
         <button
           type="submit"
           :disabled="isSaving"
-          class="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          class="flex items-center gap-2 px-4 py-2 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Icon v-if="isSaving" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
           {{ isSaving ? t('projects.saving') : t('projects.saveChanges') }}

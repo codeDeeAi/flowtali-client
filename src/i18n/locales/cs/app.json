@@ -1,6 +1,6 @@
 {
   "nav": {
-    "dashboard": "Přehled",
+    "dashboard": "Domů",
     "projects": "Projekty",
     "invoices": "Faktury",
     "receipts": "Účtenky",
@@ -14,7 +14,8 @@
     "analytics": "Analytika",
     "billing": "Fakturace",
     "settings": "Nastavení",
-    "profile": "Můj profil"
+    "profile": "Můj profil",
+    "ai": "Flowtali AI"
   },
   "sections": {
     "documents": "Dokumenty",
@@ -64,11 +65,12 @@
     "selectOrg": "Vyberte organizaci",
     "yourOrgs": "Vaše organizace",
     "createOrg": "Vytvořit organizaci",
-    "collapse": "Sbalit postranní panel",
-    "expand": "Rozbalit postranní panel",
+    "collapse": "Skrýt popisky",
+    "expand": "Zobrazit popisky",
     "close": "Zavřít postranní panel",
     "feedback": "Zpětná vazba",
-    "shareFeedback": "Sdílet zpětnou vazbu"
+    "shareFeedback": "Sdílet zpětnou vazbu",
+    "menu": "Nabídka aplikace"
   },
   "createOrg": {
     "title": "Vytvořit organizaci",
@@ -95,5 +97,17 @@
     "clients": "Klienti",
     "more": "Více",
     "newInvoice": "Nová faktura"
+  },
+  "theme": {
+    "label": "Barvy",
+    "light": "Světlé",
+    "dark": "Tmavé",
+    "system": "Auto"
+  },
+  "welcome": {
+    "title": "Vítejte ve Flowtali",
+    "text": "Krátká prohlídka ukáže, kde najdete faktury, klienty a platby. Trvá asi minutu.",
+    "start": "Spustit prohlídku",
+    "skip": "Teď ne"
   }
 }

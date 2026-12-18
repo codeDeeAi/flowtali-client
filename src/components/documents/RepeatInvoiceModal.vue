@@ -78,7 +78,7 @@ async function save(stop = false) {
     <Transition name="modal">
       <div
         v-if="open"
-        class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
         @click.self="open = false"
       >
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-5">
@@ -89,7 +89,7 @@ async function save(stop = false) {
               </div>
               <div>
                 <h3 class="text-sm font-semibold text-gray-1000">{{ t('recurring.title') }}</h3>
-                <p class="text-[11px] text-gray-700">{{ t('recurring.subtitle', { number: invoice.number }) }}</p>
+                <p class="text-xs text-gray-700">{{ t('recurring.subtitle', { number: invoice.number }) }}</p>
               </div>
             </div>
             <button @click="open = false" class="p-1 rounded hover:bg-gray-400 text-gray-700 transition-colors" :aria-label="t('delivery.cancel')">
@@ -108,11 +108,11 @@ async function save(stop = false) {
 
             <div class="grid grid-cols-2 gap-3">
               <label class="space-y-1">
-                <span class="block text-[10px] uppercase tracking-wider text-gray-700">{{ t('recurring.next') }}</span>
+                <span class="block text-xs text-gray-700">{{ t('recurring.next') }}</span>
                 <input v-model="nextDate" type="date" :min="todayIso()" class="app-inp w-full text-sm" />
               </label>
               <label class="space-y-1">
-                <span class="block text-[10px] uppercase tracking-wider text-gray-700">{{ t('recurring.endsAt') }}</span>
+                <span class="block text-xs text-gray-700">{{ t('recurring.endsAt') }}</span>
                 <input v-model="endsAt" type="date" :min="nextDate" class="app-inp w-full text-sm" />
               </label>
             </div>
@@ -121,7 +121,7 @@ async function save(stop = false) {
               <input v-model="autoSend" type="checkbox" class="accent-green-700 mt-0.5" :disabled="!invoice.to_email" />
               <span>
                 <span class="block text-sm text-gray-1000">{{ t('recurring.autoSend') }}</span>
-                <span class="block text-[11px] text-gray-700">
+                <span class="block text-xs text-gray-700">
                   {{ invoice.to_email ? t('recurring.autoSendHint', { email: invoice.to_email }) : t('recurring.autoSendNoEmail') }}
                 </span>
               </span>
@@ -131,12 +131,12 @@ async function save(stop = false) {
           <div class="flex items-center justify-between gap-2">
             <button
               v-if="invoice.recurrence" type="button" @click="save(true)" :disabled="!!saving"
-              class="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+              class="text-xs text-red-400 hover:text-red-400 disabled:opacity-50"
             >{{ t('recurring.stop') }}</button>
             <span v-else />
             <button
               @click="save()" :disabled="!!saving || !nextDate"
-              class="px-4 py-2 text-xs font-semibold bg-green-700 hover:bg-green-800 text-bg-100 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5"
+              class="px-4 py-2 text-xs font-semibold bg-green-700 hover:bg-green-800 text-bg-100 rounded-full transition-colors disabled:opacity-50 flex items-center gap-1.5"
             >
               <Icon :icon="saving === 'save' ? 'lucide:loader-2' : 'lucide:repeat'" :class="['w-3 h-3', saving === 'save' && 'animate-spin']" />
               {{ invoice.recurrence ? t('recurring.update') : t('recurring.start') }}

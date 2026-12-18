@@ -1,186 +1,216 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
-import { useI18n } from 'vue-i18n';
-import { Icon } from '@iconify/vue';
-import { useAuthStore } from '@/stores/auth';
-import { usePermissions } from '@/composables/usePermissions';
-import { AnalyticsService, type IAnalyticsData } from '@/services/analytics.service';
-import StatCard from './components/StatCard.vue';
-import RevenueChart from './components/RevenueChart.vue';
-import RecentInvoices from './components/RecentInvoices.vue';
-import RecentReceipts from './components/RecentReceipts.vue';
-import InvoiceStatusChart from './components/InvoiceStatusChart.vue';
-import QuickActions from './components/QuickActions.vue';
-import PlanUsage from './components/PlanUsage.vue';
+/** Home answers three questions: how much is owed, who to chase, what just happened. */
+import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { Icon } from '@iconify/vue'
+import { useAuthStore } from '@/stores/auth'
+import { usePermissions } from '@/composables/usePermissions'
+import { usePaperMotion } from '@/composables/usePaperMotion'
+import { AnalyticsService, type IAnalyticsData, type IChaseInvoice } from '@/services/analytics.service'
+import { InvoiceService, type IInvoice } from '@/services/invoice.service'
+import { currencyName, formatDay, formatMoney } from '@/utils/money'
+import { esc, tipHead, useChartInk } from '@/components/charts/ink'
+import SegmentedChoice from '@/components/ui/SegmentedChoice.vue'
+import SendDocumentModal from '@/components/documents/SendDocumentModal.vue'
+import LatestDocuments from './components/LatestDocuments.vue'
 
-const router    = useRouter()
-const { t }     = useI18n()
+const PaperChart = defineAsyncComponent(() => import('@/components/charts/PaperChart.vue'))
+
+const { t, locale } = useI18n()
 const authStore = useAuthStore()
-const { can }   = usePermissions()
+const { can } = usePermissions()
+const { barFills } = usePaperMotion()
+const ink = useChartInk()
 
-const hour = new Date().getHours();
-const greeting = computed(() =>
-  hour < 12 ? t('dashboard.greeting.morning') : hour < 17 ? t('dashboard.greeting.afternoon') : t('dashboard.greeting.evening')
-);
+const orgId = computed(() => authStore.getCurrentOrganization?.id ?? '')
+const seesMoney = computed(() => can('dashboard.revenue.read'))
+const data = ref<IAnalyticsData | null>(null)
+const loading = ref(true)
+const failed = ref(false)
+const currency = ref('')
+const bar = ref<HTMLElement | null>(null)
 
-const userName  = computed(() => authStore.getUser?.first_name ?? t('dashboard.defaultName'))
-const orgName   = computed(() => authStore.getCurrentOrganization?.name ?? t('dashboard.defaultOrg'))
-
-const analytics  = ref<IAnalyticsData | null>(null)
-const isLoading  = ref(true)
-
-function fmt(val: number) {
-  if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(1)}M`
-  if (val >= 1_000)     return `$${(val / 1_000).toFixed(1)}K`
-  return `$${val.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
-}
-
-const stats = computed(() => {
-  const k = analytics.value?.kpis
-
-  const all = [
-    {
-      title: t('dashboard.stats.totalRevenue'),
-      value: k ? fmt(k.total_revenue.value) : '—',
-      change: k?.total_revenue.change_pct ?? 0,
-      icon: 'lucide:dollar-sign',
-      color: 'amber' as const,
-      progress: k ? Math.min(Math.round((k.total_revenue.value / Math.max(k.total_revenue.value + k.outstanding.value, 1)) * 100), 100) : 0,
-      permission: 'dashboard.revenue.read',
-    },
-    {
-      title: t('dashboard.stats.outstanding'),
-      value: k ? fmt(k.outstanding.value) : '—',
-      change: k?.outstanding.change_pct ?? 0,
-      icon: 'lucide:clock',
-      color: 'red' as const,
-      progress: k ? Math.min(Math.round((k.outstanding.value / Math.max(k.total_revenue.value + k.outstanding.value, 1)) * 100), 100) : 0,
-      permission: 'dashboard.revenue.read',
-    },
-    {
-      title: t('dashboard.stats.invoicesSent'),
-      value: k ? String(k.total_invoices.value) : '—',
-      change: k?.total_invoices.change_pct ?? 0,
-      icon: 'lucide:send',
-      color: 'blue' as const,
-      progress: k ? Math.min(k.total_invoices.value, 100) : 0,
-      permission: 'dashboard.invoices.read',
-    },
-    {
-      title: t('dashboard.stats.collectionRate'),
-      value: k ? `${k.collection_rate.value}%` : '—',
-      change: k?.collection_rate.change_pct ?? 0,
-      icon: 'lucide:trending-up',
-      color: 'green' as const,
-      progress: k ? Math.min(Math.round(k.collection_rate.value), 100) : 0,
-      permission: 'dashboard.revenue.read',
-    },
-    {
-      title: t('dashboard.stats.receiptsIssued'),
-      value: analytics.value ? String(analytics.value.receipt_stats?.total ?? 0) : '—',
-      change: 0,
-      icon: 'lucide:receipt',
-      color: 'blue' as const,
-      progress: analytics.value ? Math.min(analytics.value.receipt_stats?.total ?? 0, 100) : 0,
-      permission: 'dashboard.invoices.read',
-    },
-  ]
-
-  return all.filter(s => can(s.permission))
-})
-
-// Count visible stats before data loads so the skeleton shows the right number of cards.
-const visibleStatCount = computed(() => {
-  let n = 0
-  if (can('dashboard.revenue.read'))  n += 3  // Total Revenue, Outstanding, Collection Rate
-  if (can('dashboard.invoices.read')) n += 2  // Invoices Sent, Receipts Issued
-  return n
-})
-
-onMounted(async () => {
-  const orgId = authStore.getCurrentOrganization?.id
-  if (!orgId) { isLoading.value = false; return }
+async function load() {
+  if (!orgId.value || !seesMoney.value) { loading.value = false; return }
+  failed.value = false
   try {
-    const res = await AnalyticsService.get(orgId, '30d')
-    analytics.value = res.data.data
+    const res = await AnalyticsService.get(orgId.value, '6m', currency.value || undefined)
+    data.value = res.data.data
+    currency.value = res.data.data.currency
   } catch {
-    // analytics fails gracefully — cards show '—'
+    failed.value = true
   } finally {
-    isLoading.value = false
+    loading.value = false
   }
+}
+onMounted(async () => {
+  await load()
+  await nextTick()
+  barFills(bar.value?.children ?? null)
 })
+watch(currency, (next, before) => { if (before && next !== data.value?.currency) load() })
+
+const money = (v: number, cents = false) => formatMoney(v, data.value?.currency ?? 'USD', locale.value, { cents })
+const currencies = computed(() => (data.value?.currencies ?? []).map(c => ({ value: c.code, label: c.code, title: currencyName(c.code, locale.value) })))
+
+// The last six calendar months, oldest first; the last one is the month we are in.
+const months = computed(() => {
+  const now = new Date()
+  return (data.value?.revenue_trend ?? []).slice(-6).map((m, i, all) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - (all.length - 1 - i), 1)
+    return {
+      long: d.toLocaleDateString(locale.value, { month: 'long' }),
+      short: d.toLocaleDateString(locale.value, { month: 'short' }),
+      value: m.collected,
+    }
+  })
+})
+const thisMonth = computed(() => months.value[months.value.length - 1])
+const paidNow = computed(() => thisMonth.value?.value ?? 0)
+const paidCount = computed(() => {
+  const now = new Date()
+  const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  return (data.value?.daily_collected ?? []).filter(d => d.date.startsWith(key)).reduce((n, d) => n + d.count, 0)
+})
+const owed = computed(() => (data.value?.open.sent.amount ?? 0) + (data.value?.open.overdue.amount ?? 0))
+
+const parts = computed(() => {
+  const d = data.value
+  if (!d) return []
+  return [
+    { key: 'paid', label: t('dashboard.money.paid', { month: thisMonth.value?.long ?? '' }), amount: paidNow.value, count: paidCount.value, colour: 'var(--color-money)' },
+    { key: 'waiting', label: t('dashboard.money.waiting'), amount: d.open.sent.amount, count: d.open.sent.count, colour: 'var(--color-waiting)' },
+    { key: 'overdue', label: t('dashboard.money.overdue'), amount: d.open.overdue.amount, count: d.open.overdue.count, colour: 'var(--color-overdue)' },
+  ]
+})
+const headline = computed(() => {
+  if (!data.value?.currencies.length) return t('dashboard.headline.first')
+  return owed.value > 0 ? t('dashboard.headline.owed', { amount: money(owed.value) }) : t('dashboard.headline.clear')
+})
+
+const best = computed(() => months.value.reduce((a, m, i) => (m.value > (months.value[a]?.value ?? 0) ? i : a), 0))
+const chartTitle = computed(() => {
+  const m = months.value[best.value]
+  if (!m?.value) return t('dashboard.chart.none')
+  return best.value === months.value.length - 1 ? t('dashboard.chart.bestNow', { month: m.long }) : t('dashboard.chart.best', { month: m.long })
+})
+const chart = computed(() => ({
+  grid: { left: 0, right: 0, top: 28, bottom: 0, containLabel: true },
+  xAxis: { type: 'category', data: months.value.map(m => m.short), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: ink.value.ink, fontSize: 15, interval: 0 } },
+  yAxis: { type: 'value', show: false },
+  tooltip: {
+    trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: ink.value.muted, opacity: 0.1 } },
+    formatter: (a: { dataIndex: number }[]) => {
+      const m = months.value[a[0]!.dataIndex]!
+      return `${tipHead(m.long)}<br>${esc(t('dashboard.chart.received', { amount: money(m.value) }))}`
+    },
+  },
+  series: [{
+    type: 'bar', barMaxWidth: 24, itemStyle: { borderRadius: [12, 12, 0, 0] },
+    label: { position: 'top', color: ink.value.ink, fontSize: 15, fontWeight: 700, formatter: (a: { value: number }) => formatMoney(a.value, data.value?.currency ?? 'USD', locale.value, { compact: true }) },
+    data: months.value.map((m, i) => ({ value: m.value, label: { show: i === best.value && m.value > 0 }, itemStyle: { color: i === best.value ? ink.value.collected : ink.value.context } })),
+  }],
+}))
+const chartLabel = computed(() => `${chartTitle.value}. ${months.value.map(m => `${m.long}: ${money(m.value)}`).join(', ')}`)
+
+// ── Reminders: the sender always sees the message before it goes. ──
+const chasing = ref<IInvoice | null>(null)
+const opening = ref('')
+const reminded = ref(new Set<string>())
+const sendOpen = ref(false)
+const chaseFailed = ref('')
+
+async function remind(c: IChaseInvoice) {
+  opening.value = c.id
+  chaseFailed.value = ''
+  try {
+    chasing.value = (await InvoiceService.get(orgId.value, c.id)).data.data
+    sendOpen.value = true
+  } catch {
+    chaseFailed.value = c.id
+  } finally {
+    opening.value = ''
+  }
+}
+function onSent() {
+  if (chasing.value) reminded.value = new Set(reminded.value).add(chasing.value.id)
+}
 </script>
 
 <template>
-  <div class="p-4 md:p-6 space-y-6 min-h-full">
+  <div class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 max-w-[1240px] flex flex-col gap-9 text-gray-1000">
+    <header class="flex flex-wrap items-start justify-between gap-5">
+      <div class="min-w-0 flex-1 basis-[400px]">
+        <div v-if="loading" class="h-12 w-4/5 rounded-sm bg-gray-200 animate-pulse" role="status"><span class="sr-only">{{ t('dashboard.loading') }}</span></div>
+        <template v-else>
+          <h1 class="page-title">{{ seesMoney && data ? headline : t('dashboard.headline.plain', { org: authStore.getCurrentOrganization?.name ?? '' }) }}</h1>
+          <p v-if="data?.currencies.length" class="mt-2 text-base text-gray-700">{{ t('dashboard.today', { date: new Date().toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }), currency: currencyName(data.currency, locale) }) }}</p>
+        </template>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <SegmentedChoice v-if="currencies.length > 1" v-model="currency" :options="currencies" :label="t('dashboard.currency')" />
+        <RouterLink v-if="can('invoices.create')" :to="{ name: 'invoices.create' }" class="btn-primary"><Icon icon="lucide:plus" class="w-5 h-5" aria-hidden="true" />{{ t('dashboard.newInvoice') }}</RouterLink>
+      </div>
+    </header>
 
-    <!-- Page header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div>
-        <h1 class="text-xl md:text-2xl font-bold text-gray-1000">
-          {{ greeting }}, {{ userName }} 👋
-        </h1>
-        <p class="text-sm text-gray-900 mt-1">
-          {{ t('dashboard.subtitle', { org: orgName }) }}
-        </p>
-      </div>
-      <div v-if="can('invoices.read')" class="flex items-center gap-2 shrink-0">
-        <button
-          class="flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-4 py-2 rounded-lg transition-colors"
-          @click="router.push({ name: 'invoices.create' })"
-        >
-          <Icon icon="lucide:plus" class="w-4 h-4" />
-          <span>{{ t('dashboard.newInvoice') }}</span>
-        </button>
-      </div>
+    <div v-if="failed" role="alert" class="flex flex-wrap items-center gap-4">
+      <p class="text-base">{{ t('dashboard.failed') }}</p>
+      <button type="button" class="btn-ghost" @click="load">{{ t('dashboard.retry') }}</button>
     </div>
 
-    <!-- Stats grid -->
-    <div v-if="visibleStatCount > 0" class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-      <template v-if="isLoading">
-        <StatCard
-          v-for="n in visibleStatCount"
-          :key="n"
-          title="" value="" :change="0" icon="lucide:loader" color="amber" :progress="0"
-          :loading="true"
-        />
-      </template>
-      <template v-else>
-        <StatCard
-          v-for="stat in stats"
-          :key="stat.title"
-          v-bind="stat"
-          :loading="false"
-        />
-      </template>
-    </div>
+    <template v-if="seesMoney && data?.currencies.length">
+      <section :aria-label="t('dashboard.money.title')">
+        <div v-if="parts.some(p => p.amount > 0)" ref="bar" class="money flex gap-1 h-[76px]" aria-hidden="true">
+          <div v-for="p in parts.filter(p => p.amount > 0)" :key="p.key" class="min-w-2 origin-left" :style="{ flex: `${p.amount} 1 0`, background: p.colour }" />
+        </div>
+        <dl class="mt-4 flex flex-wrap gap-x-12 gap-y-4">
+          <div v-for="p in parts" :key="p.key" class="flex gap-2.5">
+            <span class="mt-1 w-4 h-4 rounded-full shrink-0" :style="{ background: p.colour }" aria-hidden="true" />
+            <div>
+              <dt class="text-base">{{ p.label }}</dt>
+              <dd class="text-2xl font-extrabold tracking-tight tabular-nums">{{ money(p.amount) }}</dd>
+              <dd class="text-sm text-gray-700">{{ t('dashboard.money.invoices', p.count, { named: { n: p.count } }) }}</dd>
+            </div>
+          </div>
+        </dl>
+      </section>
 
-    <!-- Main content grid -->
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div class="grid gap-5" :class="data.chase.length ? 'lg:grid-cols-[1.15fr_1fr]' : ''">
+        <section v-if="data.chase.length" class="rounded-xl p-6 bg-[var(--color-nudge)]">
+          <h2 class="text-2xl font-extrabold tracking-tight">{{ t('dashboard.chase.title', data.chase.length) }}</h2>
+          <ul class="mt-2">
+            <li v-for="c in data.chase" :key="c.id" class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+              <div class="min-w-0 flex-1 basis-[180px]">
+                <RouterLink :to="{ name: 'invoices.view', params: { id: c.id } }" class="font-bold underline-offset-4 hover:underline">{{ c.client || c.number }}, {{ formatMoney(c.total, c.currency, locale) }}</RouterLink>
+                <p class="text-sm">{{ c.days_late > 0 ? t('dashboard.chase.late', { number: c.number, n: c.days_late }, c.days_late) : t('dashboard.chase.overdue', { number: c.number }) }}</p>
+                <p v-if="c.last_reminder_at && !reminded.has(c.id)" class="text-sm">{{ t('dashboard.chase.last', { date: formatDay(c.last_reminder_at, locale) }) }}</p>
+                <p v-if="chaseFailed === c.id" role="alert" class="text-sm font-semibold text-[var(--color-late)]">{{ t('dashboard.chase.failed') }}</p>
+              </div>
+              <span v-if="reminded.has(c.id)" role="status" class="inline-flex items-center gap-2 min-h-11 font-bold"><Icon icon="lucide:check" class="w-5 h-5" aria-hidden="true" />{{ t('dashboard.chase.sent') }}</span>
+              <button v-else-if="can('invoices.update')" type="button" class="btn-primary" :disabled="opening === c.id" @click="remind(c)">{{ t('dashboard.chase.send') }}</button>
+            </li>
+          </ul>
+        </section>
 
-      <!-- Left column (2/3) -->
-      <div class="xl:col-span-2 flex flex-col gap-4">
-        <RevenueChart
-          v-if="can('dashboard.revenue.read')"
-          :trend-data="analytics?.revenue_trend"
-          :loading="isLoading"
-        />
-        <RecentInvoices v-if="can('dashboard.invoices.read')" />
-        <RecentReceipts v-if="can('dashboard.invoices.read')" />
+        <section class="rounded-xl p-6 bg-gray-200">
+          <h2 class="mb-4 text-2xl font-extrabold tracking-tight text-balance">{{ chartTitle }}</h2>
+          <PaperChart :option="chart" :label="chartLabel" :height="180" />
+        </section>
       </div>
+    </template>
 
-      <!-- Right column (1/3) -->
-      <div class="flex flex-col gap-4">
-        <InvoiceStatusChart
-          v-if="can('dashboard.invoices.read')"
-          :breakdown="analytics?.status_breakdown"
-          :loading="isLoading"
-        />
-        <QuickActions />
-        <PlanUsage />
-      </div>
+    <LatestDocuments v-if="can('dashboard.invoices.read')" />
 
-    </div>
+    <SendDocumentModal
+      v-if="chasing" v-model="sendOpen" kind="reminder" :doc="chasing"
+      :amount="formatMoney(chasing.totals.total, chasing.currency, locale)" @sent="onSent"
+    />
   </div>
 </template>
+
+<style scoped>
+.money > * { border-radius: 8px; }
+.money > :first-child { border-radius: 28px 8px 8px 28px; }
+.money > :last-child { border-radius: 8px 28px 28px 8px; }
+.money > :only-child { border-radius: 28px; }
+</style>

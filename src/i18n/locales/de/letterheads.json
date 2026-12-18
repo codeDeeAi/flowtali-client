@@ -33,7 +33,7 @@
   "card": {
     "view": "Ansehen",
     "startFromTemplate": "Mit einer Vorlage beginnen",
-    "usesAndLastUsed": "{uses} Verwendungen · Zuletzt genutzt {lastUsed}"
+    "usesAndLastUsed": "{uses} Verwendungen, Zuletzt genutzt {lastUsed}"
   },
   "table": {
     "name": "Name",

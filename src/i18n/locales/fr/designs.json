@@ -1,0 +1,35 @@
+{
+  "title": "Choisissez un modèle",
+  "intro": "Chaque modèle est rempli avec un exemple. Votre logo et vos informations le remplacent.",
+  "larger": "Voir en grand",
+  "back": "Retour au document",
+  "colour": "Couleur",
+  "use": "Utiliser {name}",
+  "ownFont": "Police du modèle",
+  "names": {
+    "classic": "Classique",
+    "modern": "Moderne",
+    "minimal": "Minimal",
+    "bold": "Audacieux",
+    "executive": "Exécutif",
+    "trade": "Artisan",
+    "till": "Ticket de caisse",
+    "book": "Carnet de reçus",
+    "legal": "Juridique",
+    "proposal": "Proposition",
+    "school": "École"
+  },
+  "for": {
+    "classic": "Toute entreprise",
+    "modern": "Studios et agences",
+    "minimal": "Photographes, consultants",
+    "bold": "Événements et traiteurs",
+    "executive": "Droit et conseil",
+    "trade": "Réparations et chantiers",
+    "till": "Commerces et restauration",
+    "book": "Espèces et virements",
+    "legal": "Cabinets et lettres formelles",
+    "proposal": "Devis et présentations",
+    "school": "Avis, avec blason"
+  }
+}

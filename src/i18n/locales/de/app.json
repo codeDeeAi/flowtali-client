@@ -1,6 +1,6 @@
 {
   "nav": {
-    "dashboard": "Dashboard",
+    "dashboard": "Start",
     "projects": "Projekte",
     "invoices": "Rechnungen",
     "receipts": "Belege",
@@ -14,7 +14,8 @@
     "analytics": "Analysen",
     "billing": "Abrechnung",
     "settings": "Einstellungen",
-    "profile": "Mein Profil"
+    "profile": "Mein Profil",
+    "ai": "Flowtali AI"
   },
   "sections": {
     "documents": "Dokumente",
@@ -64,11 +65,12 @@
     "selectOrg": "Organisation auswählen",
     "yourOrgs": "Ihre Organisationen",
     "createOrg": "Organisation erstellen",
-    "collapse": "Seitenleiste einklappen",
-    "expand": "Seitenleiste ausklappen",
+    "collapse": "Beschriftung ausblenden",
+    "expand": "Beschriftung anzeigen",
     "close": "Seitenleiste schließen",
     "feedback": "Feedback",
-    "shareFeedback": "Feedback geben"
+    "shareFeedback": "Feedback geben",
+    "menu": "App-Menü"
   },
   "createOrg": {
     "title": "Organisation erstellen",
@@ -95,5 +97,17 @@
     "clients": "Kunden",
     "more": "Mehr",
     "newInvoice": "Neue Rechnung"
+  },
+  "theme": {
+    "label": "Farben",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "Auto"
+  },
+  "welcome": {
+    "title": "Willkommen bei Flowtali",
+    "text": "Eine kurze Tour zeigt, wo Sie Rechnungen, Kunden und Zahlungen finden. Sie dauert etwa eine Minute.",
+    "start": "Tour starten",
+    "skip": "Jetzt nicht"
   }
 }

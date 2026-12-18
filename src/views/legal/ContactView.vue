@@ -88,7 +88,7 @@ function copyEmail() {
               </a>
               <button
                 @click="copyEmail"
-                class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 text-xs bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-lg transition-colors"
+                class="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 text-xs bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-full transition-colors"
               >
                 <svg v-if="!copied" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                 <svg v-else class="w-3.5 h-3.5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -148,7 +148,7 @@ function copyEmail() {
         <router-link :to="{ name: 'privacy' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.privacy') }}</router-link>
         <router-link :to="{ name: 'terms' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.terms') }}</router-link>
       </div>
-      <p class="text-xs text-gray-700/50 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
+      <p class="text-xs text-gray-700 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
     </footer>
   </div>
 </template>

@@ -8,6 +8,7 @@ import DefaultLayout from '@/layout/DefaultLayout.vue';
 import PublicLayout from '@/layout/PublicLayout.vue';
 import EmbedLayout from '@/layout/EmbedLayout.vue';
 import { useGlobalLoaderStore } from '@/stores/global-loaders';
+import { useThemeStore } from '@/stores/theme';
 import BasicPageLoader from '@/components/loaders/BasicPageLoader.vue';
 import OfflineBanner from '@/components/layout/OfflineBanner.vue';
 import AppUpdateBanner from '@/components/layout/AppUpdateBanner.vue';
@@ -15,6 +16,7 @@ import PwaInstallBanner from '@/components/layout/PwaInstallBanner.vue';
 
 const route = useRoute();
 const loaders = useGlobalLoaderStore();
+const theme = useThemeStore();
 
 const currentLayout = shallowRef<Component>(DefaultLayout);
 
@@ -22,6 +24,9 @@ watch(
   () => route.meta.layout,
   (layoutMeta) => {
     const layoutKey = (layoutMeta || layouts.Default) as TLayout;
+    // Embeds keep their documented dark default; every other page outside the
+    // app is always light.
+    theme.forced = layoutKey === layouts.App ? null : layoutKey === layouts.Embed ? 'dark' : 'light';
     switch (layoutKey) {
       case layouts.App:
         currentLayout.value = AppLayout;

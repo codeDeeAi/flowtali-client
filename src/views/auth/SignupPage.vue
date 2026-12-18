@@ -6,7 +6,6 @@ import { useLoaders } from '@/composables/loaders.ts'
 import { signupSchema } from './validation/schema.ts'
 import { useFormErrors } from '@/composables/formErrors'
 import { useSeo } from '@/composables/useSeo'
-import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue'
 
 const { t } = useI18n()
 
@@ -104,28 +103,22 @@ const handleGoogleSignup = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-      style="background:radial-gradient(circle,rgba(0,200,83,0.07) 0%,transparent 70%)" />
-    <div class="auth-card w-full max-w-md p-8 relative">
+  <div class="desk min-h-[calc(100dvh-80px)] flex flex-col items-center justify-center px-4 pt-6 pb-16">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative">
       <router-link :to="{ name: 'home' }"
-        class="flex items-center gap-2 text-gray-700 text-sm mb-7 hover:text-gray-1000 transition-colors">
+        class="flex items-center gap-2 text-gray-700 text-base mb-7 hover:text-gray-1000 transition-colors">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
         {{ t('auth.backToFlowtali') }}
       </router-link>
 
-      <div class="mb-2">
-        <FlowtaliLogo variant="full" :size="22" />
-      </div>
-
-      <h1 class="font-sans text-3xl font-semibold text-gray-1000 mt-5 mb-1">{{ t('auth.signup.createAccount') }}</h1>
-      <p class="text-gray-700 text-sm mb-7">{{ t('auth.signup.subtitle') }}</p>
+      
+      <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mt-5 mb-1">{{ t('auth.signup.createAccount') }}</h1>
+      <p class="text-gray-700 text-base mb-7">{{ t('auth.signup.subtitle') }}</p>
 
       <button
-        class="w-full flex items-center justify-center gap-3 bg-gray-400/60 border border-gray-500/80 hover:border-gray-500 rounded-lg py-3 text-gray-1000 text-sm font-medium transition-all mb-4 disabled:opacity-60"
+        type="button" class="btn-ghost w-full mb-5"
         :disabled="getLoader('isGoogleLoading')" @click="handleGoogleSignup">
         <svg v-if="!getLoader('isGoogleLoading')" width="18" height="18" viewBox="0 0 24 24">
           <path
@@ -160,33 +153,24 @@ const handleGoogleSignup = async () => {
       <div class="flex flex-col gap-4">
         <div class="grid grid-cols-2 gap-3">
           <InputField v-model="signupForm.first_name" :label-text="t('auth.signup.firstName')" type="text" :is-required="true"
-            :error="getError('first_name').value || ''" input-classes="px-2 py-2 text-sm transition-colors"
+            :error="getError('first_name').value || ''" input-classes=""
             autocapitalize="none" autocomplete="given-name" placeholder="" />
           <InputField v-model="signupForm.last_name" :label-text="t('auth.signup.lastName')" type="text" :is-required="true"
-            :error="getError('last_name').value || ''" input-classes="px-2 py-2 text-sm transition-colors"
+            :error="getError('last_name').value || ''" input-classes=""
             autocapitalize="none" autocomplete="family-name" placeholder="" />
         </div>
 
         <InputField v-model="signupForm.email" :label-text="t('auth.emailAddress')" type="email" :is-required="true"
-          :error="getError('email').value || ''" input-classes="px-2 py-2 text-sm transition-colors"
+          :error="getError('email').value || ''" input-classes=""
           autocapitalize="none" autocomplete="email" placeholder="" />
 
         <PasswordField v-model="signupForm.password" :label-text="t('auth.password')" :is-required="true"
-          :error="getError('password').value || ''" input-classes="px-2 py-2 text-sm transition-colors"
+          :error="getError('password').value || ''" input-classes=""
           :placeholder="t('auth.signup.passwordPlaceholder')" :use-strength-indicator="true" />
 
         <label class="flex items-start gap-3 cursor-pointer">
-          <div class="relative mt-0.5">
-            <input type="checkbox" v-model="signupForm.agreed" class="sr-only" />
-            <div class="w-4 h-4 rounded border transition-colors"
-              :class="signupForm.agreed ? 'bg-green-700 border-green-700' : 'border-gray-500 bg-gray-400'">
-              <svg v-if="signupForm.agreed" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000000"
-                stroke-width="3" class="absolute top-0.5 left-0.5">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-          </div>
-          <span class="text-gray-700 text-sm">
+          <input v-model="signupForm.agreed" type="checkbox" class="mt-1 w-5 h-5 shrink-0 accent-green-700" />
+          <span class="text-gray-700 text-base">
             {{ t('auth.signup.agreePre') }}
             <router-link :to="{ name: 'terms' }" target="_blank" class="text-green-700 hover:underline">{{ t('auth.signup.agreeTerms') }}</router-link>
             {{ t('auth.signup.agreeAnd') }}
@@ -196,7 +180,7 @@ const handleGoogleSignup = async () => {
         </label>
         <p v-if="getError('agreed').value" class="text-red-400 text-xs -mt-2">{{ getError('agreed').value }}</p>
 
-        <button class="btn-primary w-full py-3.5 text-sm mt-1"
+        <button class="btn-primary w-full  mt-1"
           :class="!canSubmit ? 'opacity-50 cursor-not-allowed' : ''"
           :disabled="!canSubmit || getLoader('isRegistering')" @click="handleSignup">
           <span v-if="!getLoader('isRegistering')">{{ t('auth.signup.submit') }}</span>
@@ -210,9 +194,9 @@ const handleGoogleSignup = async () => {
       </div>
     </div>
 
-    <p class="text-center text-gray-700 text-sm mt-6">
+    <p class="text-center mt-6">
       {{ t('auth.signup.haveAccount') }}
-      <router-link :to="{ name: 'signin' }" class="text-green-700 hover:underline">{{ t('auth.signup.signin') }}</router-link>
+      <router-link :to="{ name: 'signin' }" class="font-bold underline underline-offset-4">{{ t('auth.signup.signin') }}</router-link>
     </p>
   </div>
 </template>

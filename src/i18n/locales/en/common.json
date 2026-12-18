@@ -17,5 +17,13 @@
   },
   "actions": {
     "viewAll": "View all"
+  },
+  "notFound": {
+    "slip": "Nothing here",
+    "total": "Total",
+    "title": "We can’t find that page",
+    "text": "The link may be old or mistyped. Your documents are safe.",
+    "home": "Go to Home",
+    "back": "Go back"
   }
 }

@@ -205,7 +205,7 @@ const handleDelete = async () => {
         <h1 class="page-title">{{ t('roles.title') }}</h1>
         <p class="page-subtitle">{{ canAccess ? t('roles.subtitle', total) : t('roles.businessRequired') }}</p>
       </div>
-      <button v-if="canAccess" @click="openCreate" class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-lg transition-colors self-start sm:self-auto">
+      <button v-if="canAccess" @click="openCreate" class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-full transition-colors self-start sm:self-auto">
         <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('roles.createRole') }}
       </button>
     </div>
@@ -218,7 +218,7 @@ const handleDelete = async () => {
       <h2 class="text-xl font-semibold text-gray-1000 mb-2">{{ t('roles.upgrade.title') }}</h2>
       <p class="text-gray-900 text-sm max-w-sm mb-6">{{ t('roles.upgrade.desc') }}</p>
       <button @click="router.push({ name: 'billing' })"
-        class="px-6 py-2.5 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 text-sm font-semibold transition-colors">
+        class="px-6 py-2.5 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 text-sm font-semibold transition-colors">
         {{ t('roles.upgrade.cta') }}
       </button>
     </div>
@@ -244,10 +244,10 @@ const handleDelete = async () => {
             <div class="flex items-center justify-between mb-1">
               <span class="text-sm font-medium text-gray-1000">{{ role.name }}</span>
               <div class="flex items-center gap-1.5">
-                <span :class="['status-badge text-[9px]', role.immutable ? 'role-system' : 'role-custom']">
+                <span :class="['status-badge text-xs', role.immutable ? 'role-system' : 'role-custom']">
                   {{ role.immutable ? t('roles.system') : t('roles.custom') }}
                 </span>
-                <span v-if="role.is_disabled" class="status-badge text-[9px] status-inactive">{{ t('roles.disabled') }}</span>
+                <span v-if="role.is_disabled" class="status-badge text-xs status-inactive">{{ t('roles.disabled') }}</span>
                 <div v-if="!role.immutable" class="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity" @click.stop>
                   <button @click="openEdit(role)" class="p-1 rounded hover:bg-gray-500 text-gray-700 hover:text-gray-1000 transition-colors">
                     <Icon icon="lucide:pencil" class="w-3 h-3" />
@@ -259,7 +259,7 @@ const handleDelete = async () => {
               </div>
             </div>
             <div class="text-xs text-gray-700">{{ t('roles.memberCount', role.member_roles_count) }}</div>
-            <div v-if="role.description" class="text-xs text-gray-700/70 mt-0.5 truncate">{{ role.description }}</div>
+            <div v-if="role.description" class="text-xs text-gray-700 mt-0.5 truncate">{{ role.description }}</div>
           </div>
         </div>
 
@@ -277,7 +277,7 @@ const handleDelete = async () => {
               <div class="text-sm font-semibold text-gray-1000">{{ t('roles.rolePermissions', { name: selectedRole.name }) }}</div>
               <div v-if="selectedRole.description" class="text-xs text-gray-700 mt-0.5">{{ selectedRole.description }}</div>
             </div>
-            <button v-if="!selectedRole.immutable" @click="openEdit(selectedRole)" class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-3 py-1.5 rounded-md transition-colors">
+            <button v-if="!selectedRole.immutable" @click="openEdit(selectedRole)" class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-3 py-1.5 rounded-full transition-colors">
               <Icon icon="lucide:pencil" class="w-3 h-3" /> {{ t('roles.editRole') }}
             </button>
           </div>
@@ -331,7 +331,7 @@ const handleDelete = async () => {
   <!-- ── Create Role Modal ──────────────────────────────────────────────────── -->
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="showCreateModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showCreateModal = false">
+      <div v-if="showCreateModal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showCreateModal = false">
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-xl shadow-2xl max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-5">
             <h2 class="font-sans text-lg font-semibold text-gray-1000">{{ t('roles.createModal.title') }}</h2>
@@ -389,7 +389,7 @@ const handleDelete = async () => {
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-sm font-medium text-gray-1000">{{ perm.name }}</span>
-                        <span class="text-[10px] font-mono font-semibold text-gray-700 border border-gray-500 bg-gray-400 px-1.5 py-0.5 rounded leading-none">
+                        <span class="text-xs font-mono font-semibold text-gray-700 border border-gray-500 bg-gray-400 px-1.5 py-0.5 rounded leading-none">
                           {{ perm.tag.toUpperCase() }}
                         </span>
                       </div>
@@ -397,7 +397,7 @@ const handleDelete = async () => {
                     </div>
                     <!-- Toggle switch -->
                     <button
-                      :class="['relative w-10 h-5 rounded-full overflow-hidden transition-colors duration-200 shrink-0 mt-0.5 focus:outline-none', createForm.permissions.has(perm.identifier) ? 'bg-green-700' : 'bg-gray-500 border border-gray-500']"
+                      :class="['relative w-10 h-5 rounded-full overflow-hidden transition-colors duration-200 shrink-0 mt-0.5 focus-visible:outline-2', createForm.permissions.has(perm.identifier) ? 'bg-green-700' : 'bg-gray-500 border border-gray-500']"
                       @click="togglePerm(createForm.permissions, perm.identifier)"
                     >
                       <span :class="['absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform duration-200', createForm.permissions.has(perm.identifier) ? 'translate-x-5' : 'translate-x-0']" />
@@ -427,7 +427,7 @@ const handleDelete = async () => {
   <!-- ── Edit Role Modal ────────────────────────────────────────────────────── -->
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="showEditModal && targetRole" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showEditModal = false">
+      <div v-if="showEditModal && targetRole" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showEditModal = false">
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-xl shadow-2xl max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-5">
             <h2 class="font-sans text-lg font-semibold text-gray-1000">{{ t('roles.editModal.title') }}</h2>
@@ -485,7 +485,7 @@ const handleDelete = async () => {
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-sm font-medium text-gray-1000">{{ perm.name }}</span>
-                        <span class="text-[10px] font-mono font-semibold text-gray-700 border border-gray-500 bg-gray-400 px-1.5 py-0.5 rounded leading-none">
+                        <span class="text-xs font-mono font-semibold text-gray-700 border border-gray-500 bg-gray-400 px-1.5 py-0.5 rounded leading-none">
                           {{ perm.tag.toUpperCase() }}
                         </span>
                       </div>
@@ -493,7 +493,7 @@ const handleDelete = async () => {
                     </div>
                     <!-- Toggle switch -->
                     <button
-                      :class="['relative w-10 h-5 rounded-full overflow-hidden transition-colors duration-200 shrink-0 mt-0.5 focus:outline-none', editForm.permissions.has(perm.identifier) ? 'bg-green-700' : 'bg-gray-500 border border-gray-500']"
+                      :class="['relative w-10 h-5 rounded-full overflow-hidden transition-colors duration-200 shrink-0 mt-0.5 focus-visible:outline-2', editForm.permissions.has(perm.identifier) ? 'bg-green-700' : 'bg-gray-500 border border-gray-500']"
                       @click="togglePerm(editForm.permissions, perm.identifier)"
                     >
                       <span :class="['absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform duration-200', editForm.permissions.has(perm.identifier) ? 'translate-x-5' : 'translate-x-0']" />
@@ -523,7 +523,7 @@ const handleDelete = async () => {
   <!-- ── Delete Confirm ─────────────────────────────────────────────────────── -->
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="showDeleteConfirm && targetRole" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
+      <div v-if="showDeleteConfirm && targetRole" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
@@ -535,8 +535,8 @@ const handleDelete = async () => {
             </div>
           </div>
           <div class="flex justify-end gap-2">
-            <button @click="showDeleteConfirm = false" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors">{{ t('roles.deleteModal.cancel') }}</button>
-            <button @click="handleDelete" :disabled="isSaving" class="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors disabled:opacity-60">
+            <button @click="showDeleteConfirm = false" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors">{{ t('roles.deleteModal.cancel') }}</button>
+            <button @click="handleDelete" :disabled="isSaving" class="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-full transition-colors disabled:opacity-60">
               <Icon v-if="isSaving" icon="lucide:loader-2" class="w-3 h-3 animate-spin" />
               {{ t('roles.deleteModal.delete') }}
             </button>

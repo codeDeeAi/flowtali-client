@@ -54,7 +54,7 @@ async function doUpdate() {
       <span class="text-gray-900">A new version is available.</span>
       <button
         :disabled="isUpdating"
-        class="flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-1.5 rounded-lg transition-colors disabled:opacity-60"
+        class="flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-1.5 rounded-full transition-colors disabled:opacity-60"
         @click="doUpdate"
       >
         <Icon v-if="isUpdating" icon="lucide:loader-2" class="w-3 h-3 animate-spin" />

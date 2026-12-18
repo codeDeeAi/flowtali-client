@@ -333,7 +333,7 @@ function fmtRelative(iso: string | null): string {
               <input ref="avatarInput" type="file" accept="image/*" class="hidden" @change="handleAvatarChange" />
               <button
                 @click="triggerAvatarUpload"
-                class="mt-2 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1 rounded-md transition-colors"
+                class="mt-2 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-2.5 py-1 rounded-full transition-colors"
               >
                 {{ t('profile.changePhoto') }}
               </button>
@@ -367,7 +367,7 @@ function fmtRelative(iso: string | null): string {
           <button
             @click="saveProfile"
             :disabled="isSavingProfile"
-            class="flex items-center gap-2 bg-green-700 hover:bg-green-800 disabled:opacity-60 text-bg-100 font-semibold text-sm px-4 py-2 rounded-lg transition-colors"
+            class="flex items-center gap-2 bg-green-700 hover:bg-green-800 disabled:opacity-60 text-bg-100 font-semibold text-sm px-4 py-2 rounded-full transition-colors"
           >
             <Icon v-if="isSavingProfile" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
             {{ t('profile.saveChanges') }}
@@ -421,7 +421,7 @@ function fmtRelative(iso: string | null): string {
             <button
               @click="changePassword"
               :disabled="isSavingPw || !pwForm.current_password || !pwForm.password"
-              class="flex items-center gap-2 text-sm text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 disabled:opacity-50 px-4 py-2 rounded-lg transition-colors"
+              class="flex items-center gap-2 text-sm text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 disabled:opacity-50 px-4 py-2 rounded-full transition-colors"
             >
               <Icon v-if="isSavingPw" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
               {{ t('profile.password.update') }}
@@ -434,7 +434,7 @@ function fmtRelative(iso: string | null): string {
               <h3 class="text-sm font-semibold text-gray-1000">{{ t('profile.mfa.title') }}</h3>
               <span
                 :class="[
-                  'text-[10px] font-semibold px-2 py-0.5 rounded-full',
+                  'text-xs font-semibold px-2 py-0.5 rounded-full',
                   profile?.mfa_enabled
                     ? 'bg-green-500/10 text-green-400 border border-green-500/20'
                     : 'bg-gray-500 text-gray-900 border border-gray-500',
@@ -462,14 +462,14 @@ function fmtRelative(iso: string | null): string {
                 <button
                   @click="confirmEnableMfa"
                   :disabled="mfaOtp.length !== 6 || isMfaSubmitting"
-                  class="flex items-center gap-2 bg-green-700 hover:bg-green-800 disabled:opacity-60 text-bg-100 font-semibold text-xs px-4 py-2 rounded-lg transition-colors"
+                  class="flex items-center gap-2 bg-green-700 hover:bg-green-800 disabled:opacity-60 text-bg-100 font-semibold text-xs px-4 py-2 rounded-full transition-colors"
                 >
                   <Icon v-if="isMfaSubmitting" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
                   {{ t('profile.mfa.verifyEnable') }}
                 </button>
                 <button
                   @click="mfaStep = 'idle'"
-                  class="text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-4 py-2 rounded-lg transition-colors"
+                  class="text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-4 py-2 rounded-full transition-colors"
                 >
                   {{ t('profile.mfa.cancel') }}
                 </button>
@@ -481,7 +481,7 @@ function fmtRelative(iso: string | null): string {
               v-else-if="!profile?.mfa_enabled"
               @click="initiateMfa"
               :disabled="isMfaInitiating"
-              class="flex items-center gap-2 text-sm text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 disabled:opacity-50 px-4 py-2 rounded-lg transition-colors"
+              class="flex items-center gap-2 text-sm text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 disabled:opacity-50 px-4 py-2 rounded-full transition-colors"
             >
               <Icon v-if="isMfaInitiating" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
               <Icon v-else icon="lucide:shield-check" class="w-4 h-4" />
@@ -493,13 +493,13 @@ function fmtRelative(iso: string | null): string {
               <button
                 @click="disableMfa"
                 :disabled="isMfaDisabling || orgRequiresMfa"
-                class="flex items-center gap-2 text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 rounded-lg transition-colors"
+                class="flex items-center gap-2 text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 rounded-full transition-colors"
               >
                 <Icon v-if="isMfaDisabling" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
                 <Icon v-else icon="lucide:shield-off" class="w-3.5 h-3.5" />
                 {{ t('profile.mfa.disable') }}
               </button>
-              <p v-if="orgRequiresMfa" class="text-[11px] text-green-700/70 flex items-center gap-1.5">
+              <p v-if="orgRequiresMfa" class="text-xs text-green-700/70 flex items-center gap-1.5">
                 <Icon icon="lucide:info" class="w-3 h-3 shrink-0" />
                 {{ t('profile.mfa.requiredByOrg') }}
               </p>
@@ -531,13 +531,13 @@ function fmtRelative(iso: string | null): string {
                     <div class="text-xs font-medium text-gray-1000 flex items-center gap-1.5">
                       {{ session.name }}
                       <span v-if="session.is_current"
-                        class="text-[10px] font-semibold text-green-400 bg-green-500/10 border border-green-500/20 px-1.5 py-0.5 rounded-full">
+                        class="text-xs font-semibold text-green-400 bg-green-500/10 border border-green-500/20 px-1.5 py-0.5 rounded-full">
                         {{ t('profile.sessions.current') }}
                       </span>
                     </div>
-                    <div class="text-[11px] text-gray-700 mt-0.5">
+                    <div class="text-xs text-gray-700 mt-0.5">
                       {{ t('profile.sessions.lastActive', { when: fmtRelative(session.last_used_at) }) }}
-                      <span v-if="session.expires_at"> · {{ t('profile.sessions.expires', { date: fmtDate(session.expires_at) }) }}</span>
+                      <span v-if="session.expires_at">, {{ t('profile.sessions.expires', { date: fmtDate(session.expires_at) }) }}</span>
                     </div>
                   </div>
                 </div>
@@ -545,7 +545,7 @@ function fmtRelative(iso: string | null): string {
                   v-if="!session.is_current"
                   @click="revokeSession(session.id)"
                   :disabled="revokingId === session.id"
-                  class="text-xs text-red-400 hover:text-red-300 disabled:opacity-50 transition-colors"
+                  class="text-xs text-red-400 hover:text-red-400 disabled:opacity-50 transition-colors"
                 >
                   <Icon v-if="revokingId === session.id" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
                   <span v-else>{{ t('profile.sessions.revoke') }}</span>
@@ -556,7 +556,7 @@ function fmtRelative(iso: string | null): string {
             <button
               @click="revokeAll"
               :disabled="isRevokingAll || activeSessions.filter(s => !s.is_current).length === 0"
-              class="w-full flex items-center justify-center gap-1.5 text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 disabled:opacity-50 px-4 py-2 rounded-lg transition-colors"
+              class="w-full flex items-center justify-center gap-1.5 text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 disabled:opacity-50 px-4 py-2 rounded-full transition-colors"
             >
               <Icon v-if="isRevokingAll" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
               <Icon v-else icon="lucide:log-out" class="w-3.5 h-3.5" />
@@ -572,7 +572,7 @@ function fmtRelative(iso: string | null): string {
             </p>
             <button
               @click="openDeleteModal"
-              class="text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+              class="text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 px-4 py-2 rounded-full transition-colors flex items-center gap-2"
             >
               <Icon icon="lucide:trash-2" class="w-3.5 h-3.5" />
               {{ t('profile.danger.deleteAccount') }}
@@ -586,7 +586,7 @@ function fmtRelative(iso: string | null): string {
     <Teleport to="body">
       <Transition name="fade">
         <div v-if="deleteStep !== 'idle'"
-          class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           @click.self="closeDeleteModal"
         >
           <div class="bg-gray-200 border border-gray-400 rounded-xl w-full max-w-md p-6 shadow-xl">
@@ -621,14 +621,14 @@ function fmtRelative(iso: string | null): string {
               <div class="flex gap-2 justify-end">
                 <button
                   @click="closeDeleteModal"
-                  class="text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-4 py-2 rounded-lg transition-colors"
+                  class="text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-4 py-2 rounded-full transition-colors"
                 >
                   {{ t('profile.mfa.cancel') }}
                 </button>
                 <button
                   @click="sendDeletionOtp"
                   :disabled="isDeleteInitiating"
-                  class="flex items-center gap-2 text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 disabled:opacity-50 px-4 py-2 rounded-lg transition-colors"
+                  class="flex items-center gap-2 text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 border border-red-500/20 disabled:opacity-50 px-4 py-2 rounded-full transition-colors"
                 >
                   <Icon v-if="isDeleteInitiating" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
                   <Icon v-else icon="lucide:mail" class="w-3.5 h-3.5" />
@@ -674,14 +674,14 @@ function fmtRelative(iso: string | null): string {
               <div class="flex gap-2 justify-end">
                 <button
                   @click="closeDeleteModal"
-                  class="text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-4 py-2 rounded-lg transition-colors"
+                  class="text-xs text-gray-900 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 px-4 py-2 rounded-full transition-colors"
                 >
                   {{ t('profile.mfa.cancel') }}
                 </button>
                 <button
                   @click="confirmDeletion"
                   :disabled="deleteOtp.length !== 6 || isDeleteConfirming"
-                  class="flex items-center gap-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 px-4 py-2 rounded-lg transition-colors"
+                  class="flex items-center gap-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 px-4 py-2 rounded-full transition-colors"
                 >
                   <Icon v-if="isDeleteConfirming" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
                   <Icon v-else icon="lucide:trash-2" class="w-3.5 h-3.5" />

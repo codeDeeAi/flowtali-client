@@ -1,11 +1,13 @@
 {
-  "products": "Produkty",
-  "features": "Funkce",
   "pricing": "Ceník",
-  "reviews": "Recenze",
   "faq": "Časté dotazy",
   "developers": "Vývojáři",
   "dashboard": "Přehled",
   "login": "Přihlásit se",
-  "getStartedFree": "Začít zdarma"
+  "getStartedFree": "Začít zdarma",
+  "documents": "Dokumenty",
+  "designs": "Vzhledy",
+  "menu": "Nabídka",
+  "close": "Zavřít nabídku",
+  "main": "Hlavní"
 }

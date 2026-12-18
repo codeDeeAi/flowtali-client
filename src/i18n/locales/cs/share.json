@@ -1,0 +1,13 @@
+{
+  "print": "Tisk nebo PDF",
+  "loading": "Otevírání dokumentu",
+  "missingTitle": "Tento odkaz už nefunguje",
+  "missingBody": "Možná vypršel nebo byl vypnut. Požádejte odesílatele o nový.",
+  "lockedTitle": "Zadejte přístupový kód",
+  "lockedBody": "Odesílatel tento dokument zamkl. Kód by měl být v jeho zprávě.",
+  "code": "Přístupový kód",
+  "wrongCode": "Kód není správný. Zkontrolujte ho a zkuste to znovu.",
+  "open": "Otevřít dokument",
+  "checking": "Ověřování…",
+  "footer": "Odesláno přes Flowtali"
+}

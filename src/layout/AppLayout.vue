@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { RouterView, useRouter, useRoute } from 'vue-router'
-import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
 import { useSubscriptionStore } from '@/stores/subscription'
 import { useTourStore } from '@/stores/tour'
@@ -81,30 +80,19 @@ function handleSkipTour() {
 </script>
 
 <template>
-  <div class="flex flex-col h-screen overflow-hidden">
-    <AppHeader @toggle-sidebar="mobileOpen = !mobileOpen" />
+  <div class="flex h-dvh overflow-hidden relative bg-gray-100">
+    <Transition name="fade">
+      <div v-if="mobileOpen" class="md:hidden fixed inset-0 bg-black/60 z-20" @click="mobileOpen = false" />
+    </Transition>
 
-    <main class="flex flex-row h-full overflow-hidden relative">
-      <!-- Mobile overlay backdrop -->
-      <Transition name="fade">
-        <div v-if="mobileOpen" class="md:hidden fixed inset-0 bg-black/60 z-20" @click="mobileOpen = false" />
-      </Transition>
+    <AppSidebar :mobile-open="mobileOpen" :collapsed="collapsed && !mobileOpen" @close="mobileOpen = false" @toggle-collapse="collapsed = !collapsed" />
 
-      <AppSidebar :mobile-open="mobileOpen" :collapsed="collapsed" @close="mobileOpen = false"
-        @toggle-collapse="collapsed = !collapsed" />
-
-      <!-- Floating collapse toggle (desktop only) -->
-      <button
-        class="hidden md:flex absolute top-5 z-40 w-5 h-5 rounded-full bg-gray-200 border border-gray-500 items-center justify-center text-gray-700 hover:text-gray-1000 hover:border-gray-500 transition-all duration-300 shadow-lg"
-        :style="{ left: collapsed ? 'calc(60px - 10px)' : 'calc(256px - 10px)' }"
-        :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'" @click="collapsed = !collapsed">
-        <Icon :icon="collapsed ? 'lucide:chevron-right' : 'lucide:chevron-left'" class="w-3 h-3" />
-      </button>
-
-      <div class="bg-gray-100 overflow-auto pb-16 md:pb-0" :class="{ hidden: mobileOpen, 'flex-1': !mobileOpen }">
+    <div class="flex-1 min-w-0 flex flex-col">
+      <AppHeader @toggle-sidebar="mobileOpen = !mobileOpen" />
+      <main class="flex-1 min-h-0 overflow-auto pb-20 md:pb-0">
         <RouterView />
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
 
   <AppBottomNav />

@@ -2,6 +2,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import DesignPicker from '@/components/documents/paper/DesignPicker.vue'
+import { ACCENT_SWATCHES, DEFAULT_ACCENT, DESIGN_FONT_VALUE, FONT_CHOICES } from '@/components/documents/paper/designs'
 import { Icon } from '@iconify/vue'
 import { useLoaders } from '@/composables/loaders.ts'
 import { useNotification } from '@/composables/notification.ts'
@@ -101,8 +103,8 @@ const form = ref({
   discountType: 'percent' as 'percent' | 'flat',
   discount:     0,
 
-  theme:           'classic' as 'classic' | 'modern' | 'minimal' | 'bold' | 'executive',
-  accentColor:     '#00c853',
+  theme:           'classic' as string,
+  accentColor:     DEFAULT_ACCENT,
   fontFamily:      "var(--font-sans)",
   signatureUrl:    '',
   stampUrl:        '',
@@ -314,24 +316,9 @@ const addTax    = () => form.value.taxes.push({ id: nextTaxId++, label: 'VAT', r
 const removeTax = (id: number) => { if (form.value.taxes.length > 1) form.value.taxes = form.value.taxes.filter(t => t.id !== id) }
 
 // ── Design options ─────────────────────────────────────────────────────────────
-const themes = computed(() => [
-  { id: 'classic',   label: t('invoiceEditor.themes.classic') },
-  { id: 'modern',    label: t('invoiceEditor.themes.modern') },
-  { id: 'minimal',   label: t('invoiceEditor.themes.minimal') },
-  { id: 'bold',      label: t('invoiceEditor.themes.bold') },
-  { id: 'executive', label: t('invoiceEditor.themes.executive') },
-] as const)
+const accentSwatches = ACCENT_SWATCHES
 
-const accentSwatches = ['#00c853', '#4f86c6', '#5ab88a', '#e05a5a', '#9b71c8', '#e8854a', '#3bbfc7', '#d4548a', '#1a1a1a', '#637074']
-
-const fontOptions = [
-  { value: "var(--font-sans)",               label: 'Geist Sans (Modern)' },
-  { value: "var(--font-sans)",            label: 'Geist Sans (Elegant)' },
-  { value: "var(--font-sans)",          label: 'Geist Sans (Literary)' },
-  { value: "'Lato', sans-serif",                   label: 'Lato (Clean)' },
-  { value: "'Montserrat', sans-serif",             label: 'Montserrat (Contemporary)' },
-  { value: "var(--font-mono)",                 label: 'Geist Mono (Technical)' },
-]
+const fontOptions = computed(() => [{ value: DESIGN_FONT_VALUE, label: t('designs.ownFont') }, ...FONT_CHOICES])
 
 const toggleFields = computed(() => [
   { key: 'showTopBar',      label: t('invoiceEditor.toggles.showTopBar') },
@@ -449,7 +436,7 @@ const handleFinalize     = () => handleSave('finalized')
   <div class="flex flex-col h-screen overflow-hidden bg-gray-100">
 
     <!-- Top bar -->
-    <div class="flex items-center justify-between px-4 md:px-5 h-13 border-b border-gray-400 bg-gray-100/90 backdrop-blur-md shrink-0 z-20">
+    <div class="flex items-center justify-between px-4 md:px-5 h-13 border-b border-gray-400 bg-gray-100/90 shrink-0 z-20">
       <div class="flex items-center gap-3">
         <button @click="router.push({ name: 'receipts' })" class="flex items-center gap-2 text-gray-900 hover:text-gray-1000 text-sm transition-colors">
           <Icon icon="lucide:arrow-left" class="w-4 h-4" />
@@ -467,24 +454,24 @@ const handleFinalize     = () => handleSave('finalized')
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button @click="handlePrint" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-lg transition-colors" :title="t('invoiceEditor.toolbar.print')">
+        <button @click="handlePrint" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-full transition-colors" :title="t('invoiceEditor.toolbar.print')">
           <Icon icon="lucide:printer" class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ t('invoiceEditor.toolbar.print') }}</span>
         </button>
         <button
           v-if="mode === 'edit' || savedReceiptId"
           @click="showShareModal = true"
-          class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-lg transition-colors"
+          class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-full transition-colors"
           :title="t('invoiceEditor.toolbar.share')"
         >
           <Icon icon="lucide:share-2" class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ t('invoiceEditor.toolbar.share') }}</span>
         </button>
-        <button @click="handleSaveDraft" :disabled="getLoader('isSaving')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-lg transition-colors disabled:opacity-50" :title="t('invoiceEditor.toolbar.saveDraft')">
+        <button @click="handleSaveDraft" :disabled="getLoader('isSaving')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 rounded-full transition-colors disabled:opacity-50" :title="t('invoiceEditor.toolbar.saveDraft')">
           <Icon icon="lucide:save" class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ t('invoiceEditor.toolbar.saveDraft') }}</span>
         </button>
-        <button @click="handleFinalize" :disabled="getLoader('isSaving')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-semibold rounded-lg transition-colors bg-green-700 hover:bg-green-700/90 text-bg-100 disabled:opacity-60 disabled:cursor-not-allowed">
+        <button @click="handleFinalize" :disabled="getLoader('isSaving')" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 text-xs font-semibold rounded-full transition-colors bg-green-700 hover:bg-green-700/90 text-bg-100 disabled:opacity-60 disabled:cursor-not-allowed">
           <Icon v-if="getLoader('isSaving')" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
           <Icon v-else icon="lucide:check-circle" class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ getLoader('isSaving') ? t('invoiceEditor.toolbar.saving') : (mode === 'create' ? t('receiptEditor.toolbar.create') : t('invoiceEditor.toolbar.saveChanges')) }}</span>
@@ -523,7 +510,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Quick-fill profiles -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.from.quickFillProfiles') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.from.quickFillProfiles') }}</p>
               <div v-if="isDraftLoading" class="flex items-center gap-2 text-xs text-gray-700 py-2">
                 <Icon icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" /> {{ t('invoiceEditor.common.loading') }}
               </div>
@@ -531,45 +518,45 @@ const handleFinalize     = () => handleSave('finalized')
                 <button v-for="p in orgProfiles" :key="p.id" type="button" @click="fillFrom(p)"
                   class="w-full text-left p-2.5 rounded-lg border border-gray-500 bg-gray-400/40 hover:border-green-700/50 hover:bg-gray-400 transition-colors group">
                   <p class="text-xs font-medium text-gray-1000 group-hover:text-green-700 transition-colors">{{ p.name }}</p>
-                  <p v-if="p.tagline" class="text-[10px] text-gray-700 mt-0.5 truncate">{{ p.tagline }}</p>
-                  <p v-else-if="p.email" class="text-[10px] text-gray-700 mt-0.5 truncate">{{ p.email }}</p>
+                  <p v-if="p.tagline" class="text-xs text-gray-700 mt-0.5 truncate">{{ p.tagline }}</p>
+                  <p v-else-if="p.email" class="text-xs text-gray-700 mt-0.5 truncate">{{ p.email }}</p>
                 </button>
               </div>
               <div v-else-if="draftData?.organization" class="space-y-1.5">
                 <button type="button" @click="fillFrom({ name: draftData!.organization!.name })"
                   class="w-full text-left p-2.5 rounded-lg border border-gray-500 bg-gray-400/40 hover:border-green-700/50 hover:bg-gray-400 transition-colors group">
                   <p class="text-xs font-medium text-gray-1000 group-hover:text-green-700 transition-colors">{{ draftData.organization.name }}</p>
-                  <p class="text-[10px] text-gray-700 mt-0.5">{{ t('invoiceEditor.from.orgNameLabel') }}</p>
+                  <p class="text-xs text-gray-700 mt-0.5">{{ t('invoiceEditor.from.orgNameLabel') }}</p>
                 </button>
               </div>
-              <p v-else-if="!isDraftLoading" class="text-[10px] text-gray-700/60">{{ t('invoiceEditor.from.noProfiles') }}</p>
+              <p v-else-if="!isDraftLoading" class="text-xs text-gray-700">{{ t('invoiceEditor.from.noProfiles') }}</p>
             </div>
 
             <div class="h-px bg-gray-400"></div>
 
             <div class="space-y-3">
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('receiptEditor.from.companyIssuedBy') }}</label>
+                <label class="text-xs text-gray-700">{{ t('receiptEditor.from.companyIssuedBy') }}</label>
                 <input v-model="form.fromName" class="app-inp text-sm" :placeholder="t('invoiceEditor.from.companyNamePlaceholder')" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.tagline') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.tagline') }}</label>
                 <input v-model="form.fromTagline" class="app-inp text-sm" :placeholder="t('invoiceEditor.from.taglinePlaceholder')" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.email') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.email') }}</label>
                 <input v-model="form.fromEmail" type="email" class="app-inp text-sm" placeholder="hello@studio.com" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.phone') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.phone') }}</label>
                 <input v-model="form.fromPhone" class="app-inp text-sm" placeholder="+1 555 000 0000" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.website') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.website') }}</label>
                 <input v-model="form.fromWebsite" class="app-inp text-sm" placeholder="www.yourstudio.com" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.address') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.address') }}</label>
                 <textarea v-model="form.fromAddress" class="app-inp text-sm resize-none" rows="3" placeholder="123 Street&#10;City, Country" />
               </div>
             </div>
@@ -578,7 +565,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Logo upload -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.from.logo') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.from.logo') }}</p>
               <div v-if="form.logoUrl" class="mb-2 flex items-center gap-3">
                 <img :src="form.logoUrl" alt="Logo" class="h-12 w-auto rounded border border-gray-500 bg-gray-400 object-contain p-1" />
                 <button @click="form.logoUrl = ''" class="text-xs text-gray-700 hover:text-red-400 transition-colors flex items-center gap-1">
@@ -597,32 +584,32 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Bank details (received to) -->
             <div class="space-y-3">
-              <p class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('receiptEditor.from.bankReceivedTo') }}</p>
+              <p class="text-xs text-gray-700">{{ t('receiptEditor.from.bankReceivedTo') }}</p>
               <div v-if="orgBankAccounts.length" class="space-y-1">
-                <p class="text-[10px] text-gray-700/70 mb-1">{{ t('invoiceEditor.from.quickFillBank') }}</p>
+                <p class="text-xs text-gray-700 mb-1">{{ t('invoiceEditor.from.quickFillBank') }}</p>
                 <div class="flex flex-wrap gap-1.5">
                   <button v-for="b in orgBankAccounts" :key="b.id" type="button" @click="fillBank(b)"
                     class="text-xs px-2.5 py-1 rounded border border-gray-500 text-gray-700 hover:border-green-700/50 hover:text-gray-1000 transition-colors">{{ b.label }}</button>
                 </div>
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] text-gray-700">{{ t('invoiceEditor.from.bankName') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.bankName') }}</label>
                 <input v-model="form.fromBankName" class="app-inp text-sm" :placeholder="t('invoiceEditor.from.bankNamePlaceholder')" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] text-gray-700">{{ t('invoiceEditor.from.accountName') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.accountName') }}</label>
                 <input v-model="form.fromBankAccountName" class="app-inp text-sm" :placeholder="t('invoiceEditor.from.accountNamePlaceholder')" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] text-gray-700">{{ t('invoiceEditor.from.accountNumber') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.accountNumber') }}</label>
                 <input v-model="form.fromBankAccountNumber" class="app-inp text-sm font-mono" placeholder="0000000000" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] text-gray-700">{{ t('invoiceEditor.from.sortCode') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.sortCode') }}</label>
                 <input v-model="form.fromBankSortCode" class="app-inp text-sm font-mono" placeholder="12-34-56" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] text-gray-700">{{ t('invoiceEditor.from.iban') }} <span class="text-gray-700/50">{{ t('invoiceEditor.common.optional') }}</span></label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.iban') }} <span class="text-gray-700">{{ t('invoiceEditor.common.optional') }}</span></label>
                 <input v-model="form.fromBankIban" class="app-inp text-sm font-mono" placeholder="GB29 NWBK 6016 1331 9268 19" />
               </div>
             </div>
@@ -631,7 +618,7 @@ const handleFinalize     = () => handleSave('finalized')
           <!-- ═══ TO TAB ═══ -->
           <template v-if="tab === 'To'">
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('receiptEditor.to.selectClient') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('receiptEditor.to.selectClient') }}</p>
               <div v-if="isDraftLoading" class="flex items-center gap-2 text-xs text-gray-700 py-2">
                 <Icon icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" /> {{ t('invoiceEditor.common.loadingClients') }}
               </div>
@@ -644,34 +631,34 @@ const handleFinalize     = () => handleSave('finalized')
                   </div>
                   <div class="min-w-0">
                     <p class="text-xs font-medium text-gray-1000 truncate">{{ c.name }}</p>
-                    <p class="text-[10px] text-gray-700 truncate">{{ c.company ?? c.email }}</p>
+                    <p class="text-xs text-gray-700 truncate">{{ c.company ?? c.email }}</p>
                   </div>
                 </button>
               </div>
-              <p v-else-if="!isDraftLoading" class="text-[10px] text-gray-700/60">{{ t('invoiceEditor.to.noClients') }}</p>
+              <p v-else-if="!isDraftLoading" class="text-xs text-gray-700">{{ t('invoiceEditor.to.noClients') }}</p>
             </div>
 
             <div class="h-px bg-gray-400"></div>
 
             <div class="space-y-3">
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('receiptEditor.to.receivedFromName') }}</label>
+                <label class="text-xs text-gray-700">{{ t('receiptEditor.to.receivedFromName') }}</label>
                 <input v-model="form.toName" class="app-inp text-sm" :placeholder="t('invoiceEditor.to.billToNamePlaceholder')" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.to.company') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.to.company') }}</label>
                 <input v-model="form.toCompany" class="app-inp text-sm" :placeholder="t('invoiceEditor.to.companyPlaceholder')" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.email') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.email') }}</label>
                 <input v-model="form.toEmail" type="email" class="app-inp text-sm" placeholder="client@example.com" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.phone') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.phone') }}</label>
                 <input v-model="form.toPhone" class="app-inp text-sm" placeholder="+1 555 000 0000" />
               </div>
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.from.address') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.from.address') }}</label>
                 <textarea v-model="form.toAddress" class="app-inp text-sm resize-none" rows="3" placeholder="123 Client St&#10;City, Country" />
               </div>
             </div>
@@ -683,7 +670,7 @@ const handleFinalize     = () => handleSave('finalized')
               <div v-for="(item, i) in form.items" :key="item.id"
                 class="bg-gray-400/40 border border-gray-500 rounded-lg p-3 space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] uppercase tracking-wider text-gray-700">Item {{ i + 1 }}</span>
+                  <span class="text-xs text-gray-700">Item {{ i + 1 }}</span>
                   <button v-if="form.items.length > 1" @click="removeItem(item.id)" class="text-gray-700 hover:text-red-400 transition-colors">
                     <Icon icon="lucide:x" class="w-3.5 h-3.5" />
                   </button>
@@ -693,7 +680,7 @@ const handleFinalize     = () => handleSave('finalized')
                   <button
                     v-if="item.description.trim()"
                     type="button"
-                    class="shrink-0 w-8 h-8 flex items-center justify-center rounded-md border border-gray-500 text-gray-700 hover:text-green-700 hover:border-green-700/40 transition disabled:opacity-50"
+                    class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full border border-gray-500 text-gray-700 hover:text-green-700 hover:border-green-700/40 transition disabled:opacity-50"
                     :disabled="!!aiDescBusyId"
                     :title="t('receiptEditor.ai.cleanUp')"
                     @click="cleanUpDescription(item)"
@@ -703,17 +690,17 @@ const handleFinalize     = () => handleSave('finalized')
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                   <div class="space-y-0.5">
-                    <label class="text-[10px] text-gray-700">{{ t('document.table.qty') }}</label>
+                    <label class="text-xs text-gray-700">{{ t('document.table.qty') }}</label>
                     <input v-model.number="item.qty" type="number" min="0" class="app-inp text-sm" />
                   </div>
                   <div class="space-y-0.5">
-                    <label class="text-[10px] text-gray-700">{{ t('document.table.unit') }}</label>
+                    <label class="text-xs text-gray-700">{{ t('document.table.unit') }}</label>
                     <select v-model="item.unit" class="app-select text-sm">
                       <option v-for="u in unitOptions" :key="u">{{ u }}</option>
                     </select>
                   </div>
                   <div class="space-y-0.5">
-                    <label class="text-[10px] text-gray-700">Rate ({{ sym }})</label>
+                    <label class="text-xs text-gray-700">Rate ({{ sym }})</label>
                     <input v-model.number="item.rate" type="number" min="0" class="app-inp text-sm" />
                   </div>
                 </div>
@@ -729,7 +716,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Discount -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('document.discount') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('document.discount') }}</p>
               <div class="flex gap-2 mb-2">
                 <button @click="form.discountType = 'percent'" :class="['flex-1 py-1.5 rounded text-xs border transition-colors', form.discountType === 'percent' ? 'bg-green-700/10 border-green-700 text-green-700' : 'border-gray-500 text-gray-700 hover:border-gray-500']">%</button>
                 <button @click="form.discountType = 'flat'" :class="['flex-1 py-1.5 rounded text-xs border transition-colors', form.discountType === 'flat' ? 'bg-green-700/10 border-green-700 text-green-700' : 'border-gray-500 text-gray-700 hover:border-gray-500']">{{ sym }} Flat</button>
@@ -739,14 +726,14 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Tax lines -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.items.taxLines') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.items.taxLines') }}</p>
               <div class="space-y-2">
                 <div v-for="(tax) in form.taxes" :key="tax.id" class="space-y-1.5">
                   <div class="flex gap-1.5 items-center">
                     <input v-model="tax.label" class="app-inp text-sm min-w-0 flex-1" :placeholder="t('invoiceEditor.items.taxLabelPlaceholder')" />
                     <div class="flex rounded border border-gray-500 overflow-hidden shrink-0 text-xs">
                       <button type="button" @click="tax.type = 'percent'" :class="['px-2 py-1 transition-colors', tax.type === 'percent' ? 'bg-green-700 text-bg-100 font-semibold' : 'text-gray-700 hover:bg-gray-400']">%</button>
-                      <button type="button" @click="tax.type = 'flat'"    :class="['px-2 py-1 transition-colors', tax.type === 'flat'    ? 'bg-green-700 text-bg-100 font-semibold' : 'text-gray-700 hover:bg-gray-400']">$</button>
+                      <button type="button" @click="tax.type = 'flat'"    :class="['px-2 py-1 transition-colors', tax.type === 'flat' ? 'bg-green-700 text-bg-100 font-semibold' : 'text-gray-700 hover:bg-gray-400']">$</button>
                     </div>
                     <button type="button" v-if="form.taxes.length > 1" @click="removeTax(tax.id)" class="text-gray-700 hover:text-red-400 transition-colors shrink-0">
                       <Icon icon="lucide:x" class="w-3.5 h-3.5" />
@@ -799,78 +786,21 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Theme -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.design.theme') }}</p>
-              <div class="grid grid-cols-2 gap-2">
-                <button v-for="th in themes" :key="th.id" @click="form.theme = th.id"
-                  :class="['p-3 rounded-lg border text-xs font-medium text-left transition-colors', form.theme === th.id ? 'border-green-700 bg-green-700/10 text-green-700' : 'border-gray-500 text-gray-700 hover:border-gray-500 hover:text-gray-1000']">
-                  <div class="mb-2 rounded overflow-hidden" style="height: 36px">
-                    <template v-if="th.id === 'classic'">
-                      <div class="h-1" :style="{ backgroundColor: form.accentColor }"></div>
-                      <div class="flex justify-between p-1 bg-white">
-                        <div class="w-8 h-2 rounded" :style="{ backgroundColor: form.accentColor + '88' }"></div>
-                        <div class="w-10 h-2 rounded bg-gray-300"></div>
-                      </div>
-                      <div class="bg-white px-1 space-y-0.5">
-                        <div class="h-1 bg-gray-200 rounded w-full"></div>
-                        <div class="h-1 bg-gray-100 rounded w-3/4"></div>
-                      </div>
-                    </template>
-                    <template v-if="th.id === 'modern'">
-                      <div class="flex h-full">
-                        <div class="w-8 h-full" :style="{ backgroundColor: form.accentColor }"></div>
-                        <div class="flex-1 bg-white p-1 space-y-0.5">
-                          <div class="h-1.5 bg-gray-200 rounded w-3/4"></div>
-                          <div class="h-1 bg-gray-100 rounded"></div>
-                          <div class="h-1 bg-gray-100 rounded w-2/3"></div>
-                        </div>
-                      </div>
-                    </template>
-                    <template v-if="th.id === 'minimal'">
-                      <div class="bg-white h-full p-1 space-y-0.5">
-                        <div class="flex justify-between">
-                          <div class="h-1.5 w-8 bg-gray-800 rounded"></div>
-                          <div class="h-1.5 w-6 bg-gray-300 rounded"></div>
-                        </div>
-                        <div class="h-px bg-gray-200 my-0.5"></div>
-                        <div class="h-1 bg-gray-100 rounded w-full"></div>
-                        <div class="h-1 bg-gray-100 rounded w-3/4"></div>
-                      </div>
-                    </template>
-                    <template v-if="th.id === 'bold'">
-                      <div class="h-full" :style="{ backgroundColor: form.accentColor }">
-                        <div class="flex justify-between p-1">
-                          <div class="h-2 w-6 bg-white/40 rounded"></div>
-                          <div class="h-2 w-12 bg-white/60 rounded"></div>
-                        </div>
-                      </div>
-                    </template>
-                    <template v-if="th.id === 'executive'">
-                      <div class="bg-white h-full p-1">
-                        <div class="flex gap-1 mb-1">
-                          <div class="flex-1 border rounded" :style="{ borderColor: form.accentColor + '66' }" style="height:14px"></div>
-                          <div class="flex-1 border rounded" :style="{ borderColor: form.accentColor + '66' }" style="height:14px"></div>
-                        </div>
-                        <div class="h-1 bg-gray-100 rounded w-full"></div>
-                        <div class="h-1 bg-gray-100 rounded w-3/4 mt-0.5"></div>
-                      </div>
-                    </template>
-                  </div>
-                  {{ th.label }}
-                </button>
-              </div>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.design.theme') }}</p>
+              <DesignPicker v-model:design="form.theme" v-model:accent="form.accentColor" kind="receipt" :brand-colours="orgBrandColors" />
             </div>
 
             <div class="h-px bg-gray-400"></div>
 
             <!-- Accent Color -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.design.accentColor') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.design.accentColor') }}</p>
               <div class="flex items-center gap-2 mb-2">
                 <input type="color" v-model="form.accentColor" class="w-9 h-9 rounded cursor-pointer border border-gray-500 bg-gray-200 p-0.5 shrink-0" />
-                <input v-model="form.accentColor" class="app-inp text-sm flex-1 font-mono" placeholder="#00c853" />
+                <input v-model="form.accentColor" class="app-inp text-sm flex-1 font-mono" placeholder="#0b3b2a" />
               </div>
               <div v-if="orgBrandColors.length" class="mb-2">
-                <p class="text-[10px] text-gray-700/60 mb-1.5">{{ t('invoiceEditor.design.brand') }}</p>
+                <p class="text-xs text-gray-700 mb-1.5">{{ t('invoiceEditor.design.brand') }}</p>
                 <div class="flex flex-wrap gap-1.5">
                   <button v-for="c in orgBrandColors" :key="c" @click="form.accentColor = c"
                     class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-110"
@@ -890,7 +820,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Font -->
             <div class="space-y-1">
-              <p class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.design.fontFamily') }}</p>
+              <p class="text-xs text-gray-700">{{ t('invoiceEditor.design.fontFamily') }}</p>
               <select v-model="form.fontFamily" class="app-select text-sm">
                 <option v-for="f in fontOptions" :key="f.value" :value="f.value">{{ f.label }}</option>
               </select>
@@ -900,7 +830,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Logo -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.from.logo') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.from.logo') }}</p>
               <div v-if="form.logoUrl" class="mb-2 flex items-center gap-3">
                 <img :src="form.logoUrl" alt="Logo" class="h-10 w-auto rounded border border-gray-500 bg-gray-400 object-contain p-1" />
                 <button @click="form.logoUrl = ''" class="text-xs text-gray-700 hover:text-red-400 transition-colors flex items-center gap-1">
@@ -924,7 +854,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Signature -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.design.signature') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.design.signature') }}</p>
               <div v-if="form.signatureUrl" class="mb-2 flex items-center gap-3">
                 <img :src="form.signatureUrl" alt="Signature" class="h-10 w-auto rounded border border-gray-500 bg-gray-400 object-contain p-1" />
                 <button @click="form.signatureUrl = ''" class="text-xs text-gray-700 hover:text-red-400 transition-colors flex items-center gap-1">
@@ -950,7 +880,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Stamp -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('receiptEditor.design.paymentStamp') }}</p>
+              <p class="text-xs text-gray-700 mb-2">{{ t('receiptEditor.design.paymentStamp') }}</p>
               <div class="grid grid-cols-2 gap-1.5">
                 <button type="button" @click="form.stamp = ''"
                   :class="['py-2 rounded border text-xs font-semibold transition-colors', form.stamp === '' ? 'border-green-700 bg-green-700/10 text-green-700' : 'border-gray-500 text-gray-700 hover:border-gray-500']">
@@ -967,21 +897,21 @@ const handleFinalize     = () => handleSave('finalized')
             <!-- Balance due (partially paid / unpaid) -->
             <Transition name="fade">
               <div v-if="showsBalanceDue" class="space-y-1 p-3 rounded-lg border border-orange-500/20 bg-orange-500/5">
-                <label class="text-[10px] uppercase tracking-wider text-orange-300">{{ t('receiptEditor.design.balanceDueLabel') }}</label>
+                <label class="text-xs text-orange-300">{{ t('receiptEditor.design.balanceDueLabel') }}</label>
                 <div class="flex items-center gap-2">
                   <span class="text-gray-700 text-sm">{{ sym }}</span>
                   <input v-model.number="form.balanceDue" type="number" min="0" class="app-inp text-sm flex-1" placeholder="0.00" />
                 </div>
-                <p class="text-[10px] text-orange-300/70">{{ t('receiptEditor.design.balanceDueHint') }}</p>
+                <p class="text-xs text-orange-300/70">{{ t('receiptEditor.design.balanceDueHint') }}</p>
               </div>
             </Transition>
 
             <!-- Watermark -->
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <p class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.design.watermarkText') }}</p>
+                <p class="text-xs text-gray-700">{{ t('invoiceEditor.design.watermarkText') }}</p>
                 <label class="flex items-center gap-1.5 cursor-pointer">
-                  <span class="text-[10px] text-gray-700">{{ form.showWatermark ? t('invoiceEditor.design.visible') : t('invoiceEditor.design.hidden') }}</span>
+                  <span class="text-xs text-gray-700">{{ form.showWatermark ? t('invoiceEditor.design.visible') : t('invoiceEditor.design.hidden') }}</span>
                   <div class="relative">
                     <input type="checkbox" v-model="form.showWatermark" class="sr-only" />
                     <div :class="['w-8 h-4 rounded-full transition-colors', form.showWatermark ? 'bg-green-700' : 'bg-gray-500']"></div>
@@ -996,7 +926,7 @@ const handleFinalize     = () => handleSave('finalized')
 
             <!-- Show / hide toggles -->
             <div>
-              <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-3">{{ t('invoiceEditor.design.showHide') }}</p>
+              <p class="text-xs text-gray-700 mb-3">{{ t('invoiceEditor.design.showHide') }}</p>
               <div class="space-y-2.5">
                 <div v-for="field in toggleFields" :key="field.key" class="flex items-center justify-between">
                   <span class="text-xs text-gray-900">{{ field.label }}</span>
@@ -1016,22 +946,22 @@ const handleFinalize     = () => handleSave('finalized')
           <template v-if="tab === 'Settings'">
             <div class="space-y-3">
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('receiptEditor.settings.receiptNumber') }}</label>
+                <label class="text-xs text-gray-700">{{ t('receiptEditor.settings.receiptNumber') }}</label>
                 <input v-model="form.number" class="app-inp text-sm font-mono" placeholder="REC-0001" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('document.issueDate') }}</label>
+                <label class="text-xs text-gray-700">{{ t('document.issueDate') }}</label>
                 <input v-model="form.issueDate" type="date" class="app-inp text-sm" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('document.paymentDate') }}</label>
+                <label class="text-xs text-gray-700">{{ t('document.paymentDate') }}</label>
                 <input v-model="form.paidAt" type="date" class="app-inp text-sm" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('document.paymentMethod') }}</label>
+                <label class="text-xs text-gray-700">{{ t('document.paymentMethod') }}</label>
                 <div class="grid grid-cols-2 gap-1.5">
                   <button v-for="m in paymentMethods" :key="m" @click="form.paymentMethod = m"
                     :class="['py-1.5 px-2 rounded border text-xs transition-colors text-left', form.paymentMethod === m ? 'border-green-700 bg-green-700/10 text-green-700' : 'border-gray-500 text-gray-700 hover:border-gray-500 hover:text-gray-1000']">{{ m }}</button>
@@ -1040,12 +970,12 @@ const handleFinalize     = () => handleSave('finalized')
               </div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('receiptEditor.settings.referenceNumber') }} <span class="text-gray-700/50 normal-case">{{ t('invoiceEditor.common.optional') }}</span></label>
+                <label class="text-xs text-gray-700">{{ t('receiptEditor.settings.referenceNumber') }} <span class="text-gray-700 normal-case">{{ t('invoiceEditor.common.optional') }}</span></label>
                 <input v-model="form.referenceNumber" class="app-inp text-sm font-mono" placeholder="TXN-123456" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('document.currency') }}</label>
+                <label class="text-xs text-gray-700">{{ t('document.currency') }}</label>
                 <select v-model="form.currency" class="app-select text-sm">
                   <option v-for="c in currencies" :key="c.code" :value="c.code">{{ c.label }}</option>
                 </select>
@@ -1054,12 +984,12 @@ const handleFinalize     = () => handleSave('finalized')
               <div class="h-px bg-gray-400"></div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('receiptEditor.settings.notes') }}</label>
+                <label class="text-xs text-gray-700">{{ t('receiptEditor.settings.notes') }}</label>
                 <textarea v-model="form.notes" class="app-inp text-sm resize-none" rows="4" :placeholder="t('receiptEditor.settings.notesPlaceholder')" />
               </div>
 
               <div class="space-y-1">
-                <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.settings.footerText') }}</label>
+                <label class="text-xs text-gray-700">{{ t('invoiceEditor.settings.footerText') }}</label>
                 <input v-model="form.footerText" class="app-inp text-sm" :placeholder="t('invoiceEditor.settings.footerPlaceholder')" />
               </div>
             </div>
@@ -1072,7 +1002,7 @@ const handleFinalize     = () => handleSave('finalized')
       <main :class="['flex-col flex-1 bg-gray-100/50 overflow-y-auto items-center', tab === 'Preview' ? 'flex' : 'hidden md:flex']">
 
         <!-- Zoom controls -->
-        <div class="sticky top-0 z-10 w-full flex items-center justify-end gap-2 px-6 py-2 bg-gray-100/80 backdrop-blur-sm border-b border-gray-300">
+        <div class="sticky top-0 z-10 w-full flex items-center justify-end gap-2 px-6 py-2 bg-gray-100/80 border-b border-gray-300">
           <span class="text-xs text-gray-700 mr-2">{{ Math.round(zoom * 100) }}%</span>
           <button @click="zoomOut" class="p-1.5 rounded bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 transition-colors"><Icon icon="lucide:minus" class="w-3.5 h-3.5" /></button>
           <button @click="zoomIn"  class="p-1.5 rounded bg-gray-400 hover:bg-gray-500 border border-gray-500 text-gray-900 hover:text-gray-1000 transition-colors"><Icon icon="lucide:plus" class="w-3.5 h-3.5" /></button>

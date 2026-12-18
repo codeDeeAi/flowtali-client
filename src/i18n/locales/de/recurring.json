@@ -2,7 +2,7 @@
   "title": "Rechnung wiederholen",
   "subtitle": "An jedem Termin wird eine neue Kopie von {number} ausgestellt.",
   "action": "Wiederholen",
-  "badge": "Wiederholt sich {freq} · nächste {date}",
+  "badge": "Wiederholt sich {freq}, nächste {date}",
   "issuedFrom": "Aus einer wiederkehrenden Rechnung",
   "freq": {
     "weekly": "Wöchentlich",

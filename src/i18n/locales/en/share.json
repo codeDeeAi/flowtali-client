@@ -1,0 +1,13 @@
+{
+  "print": "Print or save PDF",
+  "loading": "Opening the document",
+  "missingTitle": "This link no longer works",
+  "missingBody": "It may have expired or been switched off. Ask the person who sent it for a new one.",
+  "lockedTitle": "Enter the access code",
+  "lockedBody": "The sender protected this document. The code should be in their message.",
+  "code": "Access code",
+  "wrongCode": "That code is not right. Check it and try again.",
+  "open": "Open the document",
+  "checking": "Checking…",
+  "footer": "Sent with Flowtali"
+}

@@ -9,6 +9,10 @@ import { usePermissions } from '@/composables/usePermissions'
 import { InvoiceService, type IInvoice } from '@/services/invoice.service'
 import { ReceiptService, type IReceiptDraftData } from '@/services/receipt.service'
 import { ClientService } from '@/services/client.service'
+import ReceiptDocument from '@/components/receipt/ReceiptDocument.vue'
+import type { ReceiptDocModel } from '@/components/receipt/receiptDocument'
+import QuickPreview from './QuickPreview.vue'
+import { DEFAULT_ACCENT } from './paper/designs'
 import QuickClientPicker from './QuickClientPicker.vue'
 import QuickLineItems from './QuickLineItems.vue'
 import DescribeItBar from './DescribeItBar.vue'
@@ -99,6 +103,8 @@ const client     = ref<QuickClient>(blankClient())
 const saveClient = ref(true)
 const items      = ref<QuickLineItem[]>([{ id: 1, description: '', qty: 1, rate: 0 }])
 const currency   = ref('USD')
+const design     = ref('classic')
+const accent     = ref(DEFAULT_ACCENT)
 const applyTax   = ref(false)
 
 // Client handed in from a client or project page: prefill the standalone form
@@ -125,6 +131,9 @@ onMounted(async () => {
     draft.value = data.data
     currency.value = data.data.organization?.default_currency || 'USD'
     applyTax.value = !!defaultTax.value
+    const d = data.data.defaults
+    if (d?.theme) design.value = d.theme
+    if (d?.accent_color) accent.value = d.accent_color
   } catch {
     // Defaults are filled by the API on save anyway.
   }
@@ -134,6 +143,35 @@ onMounted(async () => {
 const money = (n: number, code: string) =>
   currencySymbol(code) + n.toLocaleString(locale.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const invoiceCurrency = computed(() => selected.value?.currency ?? 'USD')
+
+// ─── Live document ───────────────────────────────────────────────────────────
+const preview = computed<ReceiptDocModel>(() => {
+  const org = draft.value?.organization
+  const d = draft.value?.defaults
+  const from = org?.invoice_profiles.find(p => p.id === d?.profile_id)
+  const inv = source.value === 'invoice' ? selected.value : null
+  const c = client.value
+  const part = !!inv && balanceAfter.value > 0
+  return {
+    number: draft.value?.next_number ?? '', issueDate: todayIso(), paidAt: paidAt.value, paymentMethod: method.value, referenceNumber: reference.value,
+    currency: inv?.currency ?? currency.value,
+    fromName: inv?.from_name ?? from?.name ?? org?.name ?? '', fromTagline: inv ? inv.from_tagline ?? '' : from?.tagline ?? '',
+    fromEmail: inv ? inv.from_email ?? '' : from?.email ?? '', fromPhone: inv ? inv.from_phone ?? '' : from?.phone ?? '',
+    fromWebsite: inv ? inv.from_website ?? '' : from?.website ?? '', fromAddress: inv ? inv.from_address ?? '' : from?.address ?? '',
+    fromBankName: '', fromBankAccountName: '', fromBankAccountNumber: '', fromBankSortCode: '', fromBankIban: '',
+    logoUrl: (inv ? inv.logo_url : d?.logo_url ?? from?.logo_url) ?? '',
+    toName: inv ? inv.to_name ?? '' : c.name, toCompany: inv ? inv.to_company ?? '' : c.company ?? '', toEmail: inv ? inv.to_email ?? '' : c.email ?? '',
+    toPhone: inv ? inv.to_phone ?? '' : c.phone ?? '', toAddress: inv ? inv.to_address ?? '' : c.address ?? '',
+    items: (inv?.items ?? items.value.map(i => ({ ...i, unit: '' }))).map((i, id) => ({ id, description: i.description, qty: Number(i.qty) || 0, unit: i.unit ?? '', rate: Number(i.rate) || 0 })),
+    taxes: (inv?.taxes ?? (applyTax.value && defaultTax.value ? [defaultTax.value] : [])).map((x, id) => ({ id, label: x.label, rate: Number(x.rate), type: x.type === 'flat' ? 'flat' as const : 'percent' as const })),
+    discountType: inv?.discount_type === 'flat' ? 'flat' : 'percent', discount: Number(inv?.discount ?? 0),
+    theme: inv?.theme ?? design.value, accentColor: inv?.accent_color ?? accent.value, fontFamily: (inv ? inv.font_family : d?.font_family) ?? '',
+    signatureUrl: (inv ? inv.signature_url : d?.signature_url) ?? '', stamp: part ? 'PARTIALLY PAID' : 'PAID', balanceDue: balanceAfter.value,
+    amountPaid: inv ? amount.value ?? 0 : null,
+    showWatermark: false, watermarkText: '', showTopBar: false, showLogo: true, showFooterLine: false, showNotes: true, showBankDetails: false, showFlowtaliTag: false,
+    notes: d?.receipt_notes ?? '', footerText: d?.footer_text ?? '',
+  }
+})
 
 // ─── Save ─────────────────────────────────────────────────────────────────────
 async function recordForInvoice() {
@@ -205,6 +243,7 @@ async function recordStandalone() {
       items:            toApiItems(items.value),
       taxes:            applyTax.value && defaultTax.value ? [defaultTax.value] : [],
       stamp:            'PAID',
+      ...(draft.value ? { theme: design.value, accent_color: accent.value } : {}),
       ...(props.projectId ? { project_id: props.projectId } : {}),
     })
     notify(t('quickCreate.toasts.receiptSaved', { number: data.data.number }), 'success')
@@ -257,9 +296,10 @@ function openFull() {
 </script>
 
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-4 items-start">
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-10 gap-y-8 items-start">
+    <div class="space-y-8">
 
-    <div class="bg-gray-200 border border-gray-400 rounded-xl p-4 md:p-5 space-y-6">
+    <div class="space-y-7">
       <DescribeItBar kind="receipt" @parsed="applyParsed" />
 
       <!-- Source -->
@@ -273,7 +313,7 @@ function openFull() {
           <Icon :icon="opt === 'invoice' ? 'lucide:file-check' : 'lucide:receipt'" class="w-4 h-4 mt-0.5 text-gray-900 shrink-0" />
           <span>
             <span class="block text-sm text-gray-1000">{{ t(`quickCreate.receipt.${opt}`) }}</span>
-            <span class="block text-[11px] text-gray-700">{{ t(`quickCreate.receipt.${opt}Hint`) }}</span>
+            <span class="block text-xs text-gray-700">{{ t(`quickCreate.receipt.${opt}Hint`) }}</span>
           </span>
         </button>
       </div>
@@ -281,12 +321,12 @@ function openFull() {
       <!-- From an invoice -->
       <template v-if="source === 'invoice'">
         <section class="space-y-2">
-          <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.receipt.whichInvoice') }}</h3>
+          <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.receipt.whichInvoice') }}</h3>
 
           <div v-if="selected" class="flex items-center justify-between gap-3 p-3 border border-green-700/50 bg-green-700/5 rounded-lg">
             <div class="min-w-0">
               <p class="text-sm text-gray-1000 font-mono">{{ selected.number }}</p>
-              <p class="text-[11px] text-gray-700 truncate">{{ selected.to_company || selected.to_name || '—' }} · {{ money(invoiceTotal, selected.currency) }}</p>
+              <p class="text-xs text-gray-700 truncate">{{ selected.to_company || selected.to_name || '—' }}, {{ money(invoiceTotal, selected.currency) }}</p>
             </div>
             <button v-if="!preselectedInvoice" type="button" @click="selectedId = ''" class="text-xs text-gray-900 hover:text-gray-1000 shrink-0">
               {{ t('quickCreate.receipt.change') }}
@@ -309,7 +349,7 @@ function openFull() {
               >
                 <span class="min-w-0">
                   <span class="block text-sm text-gray-1000 font-mono">{{ inv.number }}</span>
-                  <span class="block text-[11px] text-gray-700 truncate">{{ inv.to_company || inv.to_name || '—' }}</span>
+                  <span class="block text-xs text-gray-700 truncate">{{ inv.to_company || inv.to_name || '—' }}</span>
                 </span>
                 <span class="text-sm font-mono text-gray-1000 shrink-0">{{ money(Number(inv.totals?.total ?? 0), inv.currency) }}</span>
               </button>
@@ -319,7 +359,7 @@ function openFull() {
         </section>
 
         <section v-if="selected" class="space-y-2">
-          <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.receipt.amountReceived') }}</h3>
+          <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.receipt.amountReceived') }}</h3>
           <div class="flex items-center gap-2">
             <span class="text-sm text-gray-900 font-mono">{{ currencySymbol(selected.currency) }}</span>
             <input v-model.number="amount" type="number" min="0" step="any" class="app-inp text-sm w-40 font-mono" />
@@ -328,8 +368,8 @@ function openFull() {
               class="text-xs text-gray-900 hover:text-gray-1000 underline"
             >{{ t('quickCreate.receipt.payInFull') }}</button>
           </div>
-          <p class="text-[11px] text-gray-700">
-            <template v-if="paidSoFar > 0">{{ t('quickCreate.receipt.paidSoFar', { amount: money(paidSoFar, selected.currency) }) }} · </template>
+          <p class="text-xs text-gray-700">
+            <template v-if="paidSoFar > 0">{{ t('quickCreate.receipt.paidSoFar', { amount: money(paidSoFar, selected.currency) }) }}, </template>
             <span v-if="balanceAfter > 0" class="text-amber-400">{{ t('quickCreate.receipt.partial', { balance: money(balanceAfter, selected.currency) }) }}</span>
             <span v-else class="text-green-700">{{ t('quickCreate.receipt.full') }}</span>
           </p>
@@ -339,7 +379,7 @@ function openFull() {
       <!-- Standalone -->
       <template v-else>
         <section class="space-y-2">
-          <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.receipt.receivedFrom') }}</h3>
+          <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.receipt.receivedFrom') }}</h3>
           <QuickClientPicker
             v-model="client"
             v-model:save-client="saveClient"
@@ -349,8 +389,8 @@ function openFull() {
         </section>
         <section class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.items.forWhat') }}</h3>
-            <select v-model="currency" class="app-select !w-auto shrink-0 text-xs py-1" :aria-label="t('quickCreate.currency')">
+            <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.items.forWhat') }}</h3>
+            <select v-model="currency" class="app-select !w-auto shrink-0 " :aria-label="t('quickCreate.currency')">
               <option v-for="cur in QUICK_CURRENCIES" :key="cur.code" :value="cur.code">{{ cur.code }} ({{ cur.sym }})</option>
             </select>
           </div>
@@ -360,21 +400,21 @@ function openFull() {
 
       <!-- Payment details -->
       <section class="space-y-3">
-        <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.receipt.paymentDetails') }}</h3>
+        <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.receipt.paymentDetails') }}</h3>
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="m in PAYMENT_METHODS" :key="m" type="button" @click="method = m"
-            :class="['text-xs px-3 py-1.5 rounded-md border transition-colors',
-              method === m ? 'border-green-700 bg-green-700/10 text-gray-1000' : 'border-gray-500 text-gray-900 hover:border-gray-600']"
+            :class="['text-base min-h-11 px-4 rounded-full border font-semibold transition-colors',
+              method === m ? 'border-green-700 bg-green-700 text-bg-100' : 'border-[var(--color-control)] text-gray-1000 hover:bg-gray-200']"
           >{{ m }}</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <label class="space-y-1">
-            <span class="text-[11px] text-gray-700">{{ t('quickCreate.receipt.paidOn') }}</span>
+            <span class="text-xs text-gray-700">{{ t('quickCreate.receipt.paidOn') }}</span>
             <input v-model="paidAt" type="date" class="app-inp w-full text-sm" />
           </label>
           <label class="space-y-1">
-            <span class="text-[11px] text-gray-700">{{ t('quickCreate.receipt.reference') }}</span>
+            <span class="text-xs text-gray-700">{{ t('quickCreate.receipt.reference') }}</span>
             <input v-model="reference" type="text" class="app-inp w-full text-sm" :placeholder="t('quickCreate.receipt.referencePh')" />
           </label>
         </div>
@@ -382,34 +422,34 @@ function openFull() {
     </div>
 
     <!-- Summary & actions -->
-    <aside class="bg-gray-200 border border-gray-400 rounded-xl p-4 md:p-5 space-y-4 lg:sticky lg:top-4">
-      <div v-if="source === 'invoice'" class="space-y-1.5 text-sm">
+    <div class="space-y-5 pt-5 border-t-2 border-gray-1000">
+      <div v-if="source === 'invoice'" class="space-y-2 text-base">
         <div class="flex justify-between text-gray-900">
           <span>{{ t('quickCreate.receipt.invoiceTotal') }}</span>
           <span class="font-mono">{{ selected ? money(invoiceTotal, selected.currency) : '—' }}</span>
         </div>
-        <div class="flex justify-between text-gray-1000 font-semibold text-base pt-2 border-t border-gray-400">
+        <div class="flex justify-between text-gray-1000 font-extrabold text-2xl pt-1">
           <span>{{ t('quickCreate.receipt.receiving') }}</span>
           <span class="font-mono">{{ selected ? money(amount ?? 0, selected.currency) : '—' }}</span>
         </div>
       </div>
-      <div v-else class="space-y-1.5 text-sm">
+      <div v-else class="space-y-2 text-base">
         <div class="flex justify-between text-gray-900">
-          <span>{{ t('quickCreate.subtotal') }}</span><span class="font-mono">{{ money(subtotal, currency) }}</span>
+          <span>{{ t('quickCreate.subtotal') }}</span><span class="tabular-nums font-bold">{{ money(subtotal, currency) }}</span>
         </div>
         <label v-if="defaultTax" class="flex justify-between items-center text-gray-900 cursor-pointer select-none">
           <span class="flex items-center gap-2">
             <input v-model="applyTax" type="checkbox" class="accent-green-700" />
             {{ defaultTax.label }} {{ defaultTax.type === 'percent' ? `${defaultTax.rate}%` : '' }}
           </span>
-          <span class="font-mono">{{ money(taxAmt, currency) }}</span>
+          <span class="tabular-nums font-bold">{{ money(taxAmt, currency) }}</span>
         </label>
-        <div class="flex justify-between text-gray-1000 font-semibold text-base pt-2 border-t border-gray-400">
-          <span>{{ t('quickCreate.receipt.received') }}</span><span class="font-mono">{{ money(total, currency) }}</span>
+        <div class="flex justify-between text-gray-1000 font-extrabold text-2xl pt-1">
+          <span>{{ t('quickCreate.receipt.received') }}</span><span class="tabular-nums font-bold">{{ money(total, currency) }}</span>
         </div>
       </div>
 
-      <p class="text-[11px] text-gray-700 flex items-center gap-1.5">
+      <p class="text-xs text-gray-700 flex items-center gap-1.5">
         <Icon icon="lucide:hash" class="w-3 h-3" />
         {{ draft?.next_number ? t('quickCreate.numberAuto', { number: draft.next_number }) : t('quickCreate.numberAutoShort') }}
       </p>
@@ -417,18 +457,23 @@ function openFull() {
       <div class="space-y-2">
         <button
           type="button" @click="submit" :disabled="saving || (source === 'invoice' && !selected)"
-          class="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-3 py-2.5 rounded-lg transition-colors disabled:opacity-50"
+          class="btn-primary w-full"
         >
           <Icon :icon="saving ? 'lucide:loader-2' : 'lucide:check'" :class="['w-4 h-4', saving && 'animate-spin']" />
           {{ source === 'invoice' ? t('quickCreate.receipt.recordPayment') : t('quickCreate.receipt.issueReceipt') }}
         </button>
         <button
           v-if="source === 'standalone'" type="button" @click="openFull"
-          class="w-full flex items-center justify-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 py-1.5"
+          class="w-full min-h-11 flex items-center justify-center gap-1.5 text-base font-semibold underline underline-offset-4"
         >
           {{ t('quickCreate.openFull') }} <Icon icon="lucide:arrow-right" class="w-3.5 h-3.5" />
         </button>
       </div>
-    </aside>
+    </div>
+    </div>
+
+    <QuickPreview v-model:design="design" v-model:accent="accent" kind="receipt" :brand-colours="draft?.organization?.brand_colors" :can-restyle="source === 'standalone'">
+      <ReceiptDocument :form="preview" fit thumbnail />
+    </QuickPreview>
   </div>
 </template>

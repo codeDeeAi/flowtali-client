@@ -1,6 +1,6 @@
 {
   "title": "Rôles et autorisations",
-  "subtitle": "aucun rôle · gérer le contrôle d'accès | un rôle · gérer le contrôle d'accès | {count} rôles · gérer le contrôle d'accès",
+  "subtitle": "aucun rôle, gérer le contrôle d'accès | un rôle, gérer le contrôle d'accès | {count} rôles, gérer le contrôle d'accès",
   "businessRequired": "Forfait Business requis",
   "createRole": "Créer un rôle",
   "upgrade": {

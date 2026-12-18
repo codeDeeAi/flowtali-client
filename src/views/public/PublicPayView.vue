@@ -6,11 +6,14 @@
  * hands off to the gateway's hosted checkout. On the way back (?reference=…)
  * it asks the API — never the redirect — whether the payment went through.
  */
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue'
+import PaperSeal from '@/components/documents/paper/PaperSeal.vue'
+import { formatMoney } from '@/utils/money'
+import { usePaperMotion } from '@/composables/usePaperMotion'
 import { PayLinkService, apiError } from '@/services/payout.service'
 import type { IPayLinkSummary } from '@/types/payout.types'
 
@@ -30,12 +33,34 @@ const starting = ref(false)
 const error    = ref('')
 const cancelled = ref(route.query.cancelled === '1')
 
-const accent = computed(() => summary.value?.invoice.accent_color || '#00a344')
 const inv = computed(() => summary.value?.invoice)
 const isPaid = computed(() => outcome.value === 'succeeded' || inv.value?.status === 'paid')
 
 const money = (amount: number, currency: string) =>
-  new Intl.NumberFormat(locale.value, { style: 'currency', currency }).format(amount)
+  formatMoney(amount, currency, locale.value)
+
+const { stampLands, receiptPrints } = usePaperMotion()
+const bill = ref<HTMLElement | null>(null)
+const seal = ref<HTMLElement | null>(null)
+const slip = ref<HTMLElement | null>(null)
+const checkFailed = ref(false)
+
+const initials = computed(() => (inv.value?.from_name ?? '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase())
+const payer = computed(() => inv.value?.to_company || inv.value?.to_name || '')
+const items = computed(() => inv.value?.items?.slice(0, 4) ?? [])
+const moreItems = computed(() => (inv.value?.items?.length ?? 0) - items.value.length)
+const isLate = computed(() => {
+  const due = inv.value?.due_date
+  return !!due && new Date(`${due.slice(0, 10)}T23:59:59`) < new Date()
+})
+
+/** Only right after a payment; someone reopening a paid link sees it settled. */
+async function celebrate() {
+  if (outcome.value !== 'succeeded') return
+  await nextTick()
+  stampLands(seal.value, bill.value)
+  receiptPrints(slip.value, -(slip.value?.offsetHeight ?? 120), 420)
+}
 
 const formatDate = (d: string | null | undefined) =>
   d ? new Date(d.slice(0, 10) + 'T00:00:00').toLocaleDateString(locale.value, { year: 'numeric', month: 'long', day: 'numeric' }) : ''
@@ -60,6 +85,7 @@ onMounted(async () => {
     loading.value = false
     checking.value = false
   }
+  celebrate()
 })
 
 async function pay() {
@@ -82,115 +108,124 @@ async function checkAgain() {
   const reference = route.query.reference as string | undefined
   if (!reference) return
   checking.value = true
+  checkFailed.value = false
   try {
     const { data } = await PayLinkService.verify(token, reference)
     outcome.value = data.data.status
     summary.value = data.data.summary
+  } catch {
+    checkFailed.value = true
   } finally {
     checking.value = false
   }
+  celebrate()
 }
 
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-100 flex flex-col">
-    <header class="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shrink-0">
-      <FlowtaliLogo variant="full" :size="16" theme="light" />
-      <span class="flex items-center gap-1.5 text-xs text-gray-500"><Icon icon="lucide:lock" class="w-3.5 h-3.5" /> {{ t('pay.secure') }}</span>
-    </header>
-
-    <main class="flex-1 flex items-start sm:items-center justify-center p-4 sm:p-6">
-      <div v-if="loading" class="py-24">
-        <Icon icon="lucide:loader-2" class="w-6 h-6 text-gray-400 animate-spin" />
-        <p v-if="checking" class="text-xs text-gray-500 mt-3">{{ t('pay.checking') }}</p>
+  <div class="desk min-h-screen flex flex-col">
+    <div v-if="loading" class="flex-1 grid place-items-center" role="status">
+      <div class="text-center">
+        <Icon icon="lucide:loader-2" class="w-7 h-7 animate-spin mx-auto" aria-hidden="true" />
+        <p class="mt-3 text-base">{{ checking ? t('pay.checking') : t('share.loading') }}</p>
       </div>
+    </div>
 
-      <div v-else-if="missing" class="text-center max-w-sm py-16">
-        <div class="w-14 h-14 rounded-2xl bg-gray-200 flex items-center justify-center mx-auto mb-4">
-          <Icon icon="lucide:link-2-off" class="w-7 h-7 text-gray-400" />
-        </div>
-        <h2 class="text-lg font-semibold text-gray-800 mb-2">{{ t('pay.missingTitle') }}</h2>
-        <p class="text-sm text-gray-500 leading-relaxed">{{ t('pay.missingBody') }}</p>
-      </div>
-
-      <div v-else-if="summary && inv" class="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
-        <div class="h-1.5" :style="{ background: accent }"></div>
-
-        <div class="p-6 sm:p-8 space-y-6">
-          <!-- Who is asking -->
-          <div class="flex items-center gap-3">
-            <img v-if="inv.logo_url" :src="inv.logo_url" alt="" class="h-10 w-10 rounded-lg object-contain border border-gray-100" />
-            <div class="min-w-0">
-              <p class="text-xs text-gray-500">{{ t('pay.from') }}</p>
-              <p class="text-sm font-semibold text-gray-800 truncate">{{ inv.from_name }}</p>
-            </div>
-            <span class="ml-auto text-xs font-mono text-gray-500 shrink-0">#{{ inv.number }}</span>
-          </div>
-
-          <!-- Amount -->
-          <div class="text-center py-2">
-            <p class="text-xs uppercase tracking-wider text-gray-500">{{ isPaid ? t('pay.paidAmount') : t('pay.amountDue') }}</p>
-            <p class="text-3xl font-bold text-gray-900 mt-1 font-mono">{{ money(inv.total, inv.currency) }}</p>
-            <p v-if="inv.due_date && !isPaid" class="text-xs text-gray-500 mt-1">{{ t('pay.due', { date: formatDate(inv.due_date) }) }}</p>
-            <p v-if="summary.charge?.converted && !isPaid" class="text-xs text-gray-600 mt-3 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">
-              {{ t('pay.converted', { amount: money(summary.charge.amount, summary.charge.currency), from: inv.currency, to: summary.charge.currency, rate: summary.charge.fx_rate }) }}
-            </p>
-          </div>
-
-          <!-- Outcomes -->
-          <div v-if="isPaid" class="text-center space-y-2">
-            <div class="w-12 h-12 rounded-full bg-green-50 border border-green-200 flex items-center justify-center mx-auto">
-              <Icon icon="lucide:check" class="w-6 h-6 text-green-600" />
-            </div>
-            <p class="text-sm font-semibold text-gray-800">{{ t('pay.successTitle') }}</p>
-            <p class="text-xs text-gray-500">{{ outcome === 'succeeded' ? t('pay.successBody') : t('pay.alreadyPaid') }}</p>
-          </div>
-
-          <div v-else-if="outcome === 'pending'" class="text-center space-y-3">
-            <Icon icon="lucide:clock" class="w-8 h-8 text-amber-500 mx-auto" />
-            <p class="text-sm font-semibold text-gray-800">{{ t('pay.pendingTitle') }}</p>
-            <p class="text-xs text-gray-500">{{ t('pay.pendingBody') }}</p>
-            <button class="text-xs font-medium text-gray-700 border border-gray-300 rounded-lg px-3 py-1.5 hover:bg-gray-50 inline-flex items-center gap-1.5" :disabled="checking" @click="checkAgain">
-              <Icon :icon="checking ? 'lucide:loader-2' : 'lucide:refresh-cw'" class="w-3.5 h-3.5" :class="checking ? 'animate-spin' : ''" /> {{ t('pay.checkAgain') }}
-            </button>
-          </div>
-
-          <div v-else-if="!summary.payable" class="text-center text-sm text-gray-600 bg-gray-50 border border-gray-200 rounded-lg p-4">
-            {{ t(`pay.reasons.${summary.reason ?? 'unavailable'}`) }}
-          </div>
-
-          <!-- Pay form -->
-          <form v-else class="space-y-3" @submit.prevent="pay">
-            <div v-if="outcome === 'failed' || cancelled" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-              {{ outcome === 'failed' ? t('pay.failed') : t('pay.cancelled') }}
-            </div>
-            <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-600">{{ t('pay.email') }} <span class="text-red-500">*</span></label>
-              <input v-model="email" type="email" required autocomplete="email" class="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-gray-500 text-gray-800" />
-            </div>
-            <div class="space-y-1">
-              <label class="text-xs font-medium text-gray-600">{{ t('pay.name') }}</label>
-              <input v-model="name" type="text" autocomplete="name" class="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-gray-500 text-gray-800" />
-            </div>
-            <p v-if="error" class="text-xs text-red-500">{{ error }}</p>
-            <button
-              type="submit"
-              :disabled="starting"
-              class="w-full py-3 text-sm font-semibold text-white rounded-lg transition-opacity disabled:opacity-60 flex items-center justify-center gap-2"
-              :style="{ background: accent }"
-            >
-              <Icon v-if="starting" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
-              {{ t('pay.payButton', { amount: money(summary.charge?.amount ?? inv.total, summary.charge?.currency ?? inv.currency) }) }}
-            </button>
-            <p class="text-[11px] text-gray-400 text-center">
-              {{ t('pay.processedBy', { provider: summary.provider === 'paystack' ? 'Paystack' : 'Bachs' }) }}
-            </p>
-          </form>
-        </div>
+    <main v-else-if="missing" class="flex-1 grid place-items-center p-6">
+      <div class="max-w-md">
+        <h1 class="text-4xl font-extrabold tracking-tight">{{ t('pay.missingTitle') }}</h1>
+        <p class="mt-3 text-lg">{{ t('pay.missingBody') }}</p>
       </div>
     </main>
 
-    <p class="text-xs text-gray-400 text-center pb-6">{{ t('pay.footer') }}</p>
+    <main v-else-if="summary && inv" class="flex-1 w-full max-w-[1040px] mx-auto px-5 py-6 sm:py-10 grid content-start lg:content-center gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div class="lg:col-span-2 flex items-center gap-3">
+        <img v-if="inv.logo_url" :src="inv.logo_url" alt="" width="48" height="48" class="mark object-contain p-1" />
+        <span v-else class="mark" aria-hidden="true">{{ initials }}</span>
+        <p class="leading-tight text-base"><b class="text-lg">{{ inv.from_name }}</b><br />{{ t('pay.sentYou') }}</p>
+      </div>
+
+      <div>
+        <div ref="bill" class="bill" :class="{ settled: isPaid }">
+          <div class="flex justify-between items-baseline gap-4 text-base">
+            <b class="text-lg">{{ t('document.invoiceWord') }}</b><span class="font-mono break-all">{{ inv.number }}</span>
+          </div>
+          <h1 class="amount">{{ money(inv.total, inv.currency) }}</h1>
+          <p class="text-base">
+            <template v-if="isPaid && inv.paid_at">{{ t('pay.paidOn', { date: formatDate(inv.paid_at) }) }}</template>
+            <template v-else-if="!isPaid && inv.due_date">{{ t(isLate ? 'pay.wasDue' : 'pay.due', { date: formatDate(inv.due_date) }) }}</template>
+          </p>
+          <dl v-if="items.length" class="lines">
+            <div v-for="(item, i) in items" :key="i"><dt>{{ item.description }}</dt><dd>{{ money(item.amount, inv.currency) }}</dd></div>
+            <div v-if="moreItems > 0"><dt>{{ t('pay.moreItems', { n: moreItems }) }}</dt></div>
+            <div v-if="inv.adjustment"><dt>{{ t(inv.adjustment > 0 ? 'document.tax' : 'document.discount') }}</dt><dd>{{ money(inv.adjustment, inv.currency) }}</dd></div>
+          </dl>
+          <div v-if="isPaid" ref="seal" class="seal"><PaperSeal :text="t('document.stamps.paid')" colour="#00803a" :who="inv.from_name ?? ''" :size="118" /></div>
+        </div>
+        <div v-if="isPaid" class="slot"><div ref="slip" class="slip torn-bottom">
+          <b class="text-xl">{{ t('document.receiptWord') }}</b>
+          <span>{{ t('pay.slip', { amount: money(inv.total, inv.currency), name: payer }) }}</span>
+        </div></div>
+      </div>
+
+      <section class="self-center">
+        <div v-if="isPaid" role="status">
+          <h2 class="text-3xl font-extrabold tracking-tight">{{ t('pay.successTitle') }}</h2>
+          <p class="mt-2 text-lg">{{ outcome === 'succeeded' ? t('pay.successBody') : t('pay.alreadyPaid') }}</p>
+        </div>
+
+        <div v-else-if="outcome === 'pending'" role="status">
+          <h2 class="text-3xl font-extrabold tracking-tight">{{ t('pay.pendingTitle') }}</h2>
+          <p class="mt-2 mb-5 text-lg">{{ t('pay.pendingBody') }}</p>
+          <button type="button" class="go" :disabled="checking" @click="checkAgain">{{ checking ? t('pay.checking') : t('pay.checkAgain') }}</button>
+          <p v-if="checkFailed" role="alert" class="problem mt-3">{{ t('pay.openFailed') }}</p>
+        </div>
+
+        <p v-else-if="!summary.payable" class="text-lg">{{ t(`pay.reasons.${summary.reason ?? 'unavailable'}`) }}</p>
+
+        <form v-else novalidate @submit.prevent="pay">
+          <p v-if="outcome === 'failed' || cancelled" class="note" role="status">{{ outcome === 'failed' ? t('pay.failed') : t('pay.cancelled') }}</p>
+          <label for="pay-email">{{ t('pay.email') }}</label>
+          <input id="pay-email" v-model="email" type="email" required autocomplete="email" :aria-invalid="!!error" aria-describedby="pay-error" />
+          <label for="pay-name" class="mt-4">{{ t('pay.name') }}</label>
+          <input id="pay-name" v-model="name" type="text" autocomplete="name" />
+          <p v-if="summary.charge?.converted" class="mt-4 text-base">
+            {{ t('pay.converted', { amount: money(summary.charge.amount, summary.charge.currency), from: inv.currency, to: summary.charge.currency, rate: summary.charge.fx_rate }) }}
+          </p>
+          <p id="pay-error" role="alert" class="problem">{{ error }}</p>
+          <button type="submit" class="go" :disabled="starting">
+            {{ starting ? t('pay.starting') : t('pay.payButton', { amount: money(summary.charge?.amount ?? inv.total, summary.charge?.currency ?? inv.currency) }) }}
+          </button>
+          <p class="mt-4 text-base">{{ t('pay.processedBy', { provider: summary.provider === 'paystack' ? 'Paystack' : 'Bachs' }) }}</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="mt-auto px-6 py-6 flex items-center justify-center gap-2 text-sm">
+      <FlowtaliLogo variant="icon" :size="20" /> {{ t('pay.footer') }}
+    </footer>
   </div>
 </template>
+
+<style scoped>
+.mark { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--radius-field); background: #fff; color: #08251b; font-size: 18px; font-weight: 800; }
+.bill { position: relative; z-index: 1; min-height: 300px; padding: 24px 24px 30px; background: #fff; color: #08251b; border-radius: 2px; }
+.amount { margin: 18px 0 4px; font-size: clamp(34px, 9.4vw, 54px); font-weight: 800; line-height: 1; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+.lines { margin-top: 18px; padding-top: 14px; border-top: 2px solid #08251b; display: grid; gap: 8px; font-size: 16px; line-height: 1.35; }
+.lines > div { display: flex; justify-content: space-between; gap: 18px; }
+.lines dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.settled { padding-bottom: 148px; }
+.seal { position: absolute; right: 18px; bottom: 14px; }
+.slot { overflow: hidden; margin: 0 14px; }
+.slip { display: grid; gap: 2px; padding: 22px 18px 30px; background: #c9f0d6; color: #08251b; font-size: 16px; }
+label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 700; }
+input { width: 100%; min-height: 50px; padding: 8px 14px; border: 1.5px solid #fff; border-radius: var(--radius-field); background: #fff; color: #08251b; font-size: 17px; }
+.problem { min-height: 26px; margin: 6px 0; font-size: 16px; font-weight: 600; color: #ffc2cb; }
+.note { margin-bottom: 18px; padding: 12px 14px; border-radius: var(--radius-field); background: #15573f; font-size: 16px; }
+.go { width: 100%; min-height: 56px; padding: 8px 16px; border-radius: var(--radius-full); background: #fff; color: #08251b; font-size: 18px; font-weight: 700; transition: background-color 0.15s; }
+.go:hover:not(:disabled) { background: #c9f0d6; }
+.go:disabled { opacity: 0.75; }
+.desk :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>

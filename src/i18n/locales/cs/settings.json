@@ -5,12 +5,13 @@
     "general": "Obecné",
     "notifications": "Oznámení",
     "security": "Zabezpečení",
-    "api": "API a integrace"
+    "api": "API a integrace",
+    "ai": "AI"
   },
   "general": {
     "orgDetails": "Údaje organizace",
     "logo": "Logo organizace",
-    "logoHint": "PNG, JPG nebo WebP · max. 2 MB",
+    "logoHint": "PNG, JPG nebo WebP, max. 2 MB",
     "uploadLogo": "Nahrát logo",
     "uploading": "Nahrávání…",
     "removing": "Odebírání…",

@@ -1,54 +1,43 @@
 {
-  "greeting": {
-    "morning": "Guten Morgen",
-    "afternoon": "Guten Tag",
-    "evening": "Guten Abend"
-  },
-  "defaultName": "willkommen",
-  "defaultOrg": "Ihre Organisation",
-  "subtitle": "Das passiert heute bei {org}",
   "newInvoice": "Neue Rechnung",
-  "stats": {
-    "totalRevenue": "Gesamtumsatz",
-    "outstanding": "Ausstehend",
-    "invoicesSent": "Gesendete Rechnungen",
-    "collectionRate": "Zahlungsquote",
-    "receiptsIssued": "Ausgestellte Belege"
+  "headline": {
+    "owed": "{amount} sind noch zu Ihnen unterwegs",
+    "clear": "Alle gesendeten Rechnungen sind bezahlt",
+    "first": "Senden Sie Ihre erste Rechnung",
+    "plain": "{org}"
   },
-  "quickActions": {
-    "title": "Schnellaktionen",
-    "createInvoice": "Rechnung erstellen",
-    "createReceipt": "Beleg erstellen",
-    "createLetterhead": "Briefkopf erstellen",
-    "addClient": "Kunde hinzufügen",
-    "inviteMember": "Mitglied einladen"
+  "today": "Stand {date}, Rechnungen in {currency}.",
+  "currency": "Währung",
+  "loading": "Summen werden geladen",
+  "failed": "Ihre Summen konnten nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "money": {
+    "title": "Geld in diesem Monat und offen",
+    "paid": "Bezahlt im {month}",
+    "waiting": "Offen",
+    "overdue": "Überfällig",
+    "invoices": "{n} Rechnung | {n} Rechnungen"
   },
-  "planUsage": {
-    "title": "Plannutzung",
-    "invoicesPerMo": "Rechnungen/Mon.",
-    "receiptsPerMo": "Belege/Mon.",
-    "letterheadsPerMo": "Briefköpfe/Mon.",
-    "projects": "Projekte",
-    "teamMembers": "Teammitglieder",
-    "upgrade": "Plan upgraden",
-    "manage": "Plan verwalten"
+  "chart": {
+    "best": "{month} war Ihr bester der letzten sechs Monate",
+    "bestNow": "{month} ist Ihr bester der letzten sechs Monate",
+    "none": "Hier erscheinen Ihre Geldeingänge",
+    "received": "{amount} erhalten"
   },
-  "revenue": {
-    "title": "Umsatzübersicht",
-    "subtitle": "Erhaltene Rechnungszahlungen",
-    "noData": "Noch keine Umsatzdaten"
+  "chase": {
+    "title": "Eine Rechnung braucht eine Erinnerung | {n} Rechnungen brauchen eine Erinnerung",
+    "late": "{number} ist {n} Tag überfällig | {number} ist {n} Tage überfällig",
+    "overdue": "{number} ist überfällig",
+    "last": "Letzte Erinnerung am {date}",
+    "send": "Erinnerung senden",
+    "sent": "Erinnerung gesendet",
+    "failed": "Die Rechnung konnte nicht geöffnet werden. Bitte erneut versuchen."
   },
-  "statusChart": {
-    "title": "Rechnungsstatus",
-    "thisMonth": "Diesen Monat",
-    "total": "gesamt"
-  },
-  "recentInvoices": {
-    "title": "Neueste Rechnungen",
-    "empty": "Noch keine Rechnungen"
-  },
-  "recentReceipts": {
-    "title": "Neueste Belege",
-    "empty": "Noch keine Belege"
+  "latest": {
+    "title": "Neueste Dokumente",
+    "all": "Alle Rechnungen",
+    "document": "Dokument",
+    "empty": "Hier erscheinen Ihre Rechnungen und Quittungen.",
+    "failed": "Ihre Dokumente konnten nicht geladen werden. Laden Sie die Seite neu."
   }
 }

@@ -19,12 +19,12 @@ const isLoggingOut = ref(false)
 const moreItems = computed(() => {
   const items: { name: string; icon: string; to: string }[] = []
   if (isBusinessOrg.value && can('projects.read'))  items.push({ name: t('app.nav.projects'),       icon: 'lucide:folder-kanban', to: '/app/projects' })
-  if (can('receipts.read'))                         items.push({ name: t('app.nav.receipts'),       icon: 'lucide:receipt',       to: '/app/receipts' })
+  if (can('receipts.read'))                         items.push({ name: t('app.nav.receipts'),       icon: 'lucide:receipt-text',       to: '/app/receipts' })
   if (can('letterheads.read'))                      items.push({ name: t('app.nav.letterheads'),    icon: 'lucide:file',          to: '/app/letterheads' })
   if (isBusinessOrg.value && can('members.read'))   items.push({ name: t('app.nav.members'),        icon: 'lucide:users-2',       to: '/app/members' })
   if (isBusinessOrg.value && can('roles.read'))     items.push({ name: t('app.nav.rolesShort'),     icon: 'lucide:shield',        to: '/app/roles' })
   items.push({ name: t('app.nav.orgPreferences'), icon: 'lucide:building-2',  to: '/app/org-preferences' })
-  if (can('analytics.read'))                        items.push({ name: t('app.nav.analytics'),      icon: 'lucide:bar-chart-2',   to: '/app/analytics' })
+  if (can('analytics.read'))                        items.push({ name: t('app.nav.analytics'),      icon: 'lucide:chart-line',   to: '/app/analytics' })
   items.push({ name: t('app.nav.billing'),        icon: 'lucide:credit-card', to: '/app/billing' })
   if (can('settings.read'))                         items.push({ name: t('app.nav.settings'),       icon: 'lucide:settings',      to: '/app/settings' })
   items.push({ name: t('app.nav.profile'),      icon: 'lucide:user',        to: '/app/profile' })
@@ -61,7 +61,7 @@ async function handleLogout() {
     <Transition name="slide-up">
       <div
         v-if="showMore"
-        class="fixed bottom-16 left-0 right-0 z-50 bg-gray-200 border-t border-gray-400 rounded-t-2xl shadow-2xl max-h-[72vh] flex flex-col"
+        class="fixed bottom-16 left-0 right-0 z-50 bg-gray-100 rounded-t-lg shadow-popover max-h-[72vh] flex flex-col"
       >
         <!-- Handle -->
         <div class="flex justify-center pt-3 pb-2 shrink-0">
@@ -88,12 +88,12 @@ async function handleLogout() {
             :key="item.to"
             :class="[
               'flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors',
-              isActive(item.to) ? 'bg-green-700/10 text-green-700' : 'text-gray-900 hover:bg-gray-400 hover:text-gray-1000',
+              isActive(item.to) ? 'bg-gray-300 font-bold text-gray-1000' : 'text-gray-900 hover:bg-gray-400 hover:text-gray-1000',
             ]"
             @click="navigate(item.to)"
           >
             <Icon :icon="item.icon" class="w-5 h-5 shrink-0" />
-            <span class="text-[10px] font-medium text-center leading-tight">{{ item.name }}</span>
+            <span class="text-xs font-medium text-center leading-tight">{{ item.name }}</span>
           </button>
         </div>
 
@@ -113,25 +113,25 @@ async function handleLogout() {
     </Transition>
 
     <!-- Bottom bar -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-bg-200 border-t border-gray-400 flex items-stretch h-16 bottom-nav-safe">
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-bg-200 flex items-stretch h-16 bottom-nav-safe">
 
       <!-- Dashboard -->
       <RouterLink
         :to="{ name: 'dashboard' }"
-        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', isActive('/app/dashboard') ? 'text-green-700' : 'text-gray-700']"
+        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', isActive('/app/dashboard') ? 'text-gray-1000 font-extrabold' : 'text-gray-700']"
       >
-        <Icon icon="lucide:layout-dashboard" class="w-5 h-5" />
-        <span class="text-[10px] font-medium">{{ t('app.bottomNav.home') }}</span>
+        <Icon icon="lucide:house" class="w-5 h-5" />
+        <span class="text-xs">{{ t('app.bottomNav.home') }}</span>
       </RouterLink>
 
       <!-- Invoices -->
       <RouterLink
         v-if="can('invoices.read')"
         :to="{ name: 'invoices' }"
-        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', isActive('/app/invoices') ? 'text-green-700' : 'text-gray-700']"
+        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', isActive('/app/invoices') ? 'text-gray-1000 font-extrabold' : 'text-gray-700']"
       >
         <Icon icon="lucide:file-text" class="w-5 h-5" />
-        <span class="text-[10px] font-medium">{{ t('app.bottomNav.invoices') }}</span>
+        <span class="text-xs">{{ t('app.bottomNav.invoices') }}</span>
       </RouterLink>
 
       <!-- FAB (raised centre button) -->
@@ -139,7 +139,7 @@ async function handleLogout() {
         <RouterLink
           v-if="can('invoices.create')"
           :to="{ name: 'invoices.create' }"
-          class="w-12 h-12 -mt-5 rounded-full bg-green-700 hover:bg-green-800 flex items-center justify-center shadow-lg shadow-green-700/30 transition-colors"
+          class="w-12 h-12 -mt-5 rounded-full bg-green-700 hover:bg-green-800 flex items-center justify-center transition-colors"
           :aria-label="t('app.bottomNav.newInvoice')"
         >
           <Icon icon="lucide:plus" class="w-5 h-5 text-bg-100" />
@@ -150,19 +150,19 @@ async function handleLogout() {
       <RouterLink
         v-if="can('clients.read')"
         :to="{ name: 'clients' }"
-        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', isActive('/app/clients') ? 'text-green-700' : 'text-gray-700']"
+        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', isActive('/app/clients') ? 'text-gray-1000 font-extrabold' : 'text-gray-700']"
       >
         <Icon icon="lucide:users" class="w-5 h-5" />
-        <span class="text-[10px] font-medium">{{ t('app.bottomNav.clients') }}</span>
+        <span class="text-xs">{{ t('app.bottomNav.clients') }}</span>
       </RouterLink>
 
       <!-- More -->
       <button
-        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', showMore ? 'text-green-700' : 'text-gray-700']"
+        :class="['flex-1 flex flex-col items-center justify-center gap-1 transition-colors', showMore ? 'text-gray-1000 font-extrabold' : 'text-gray-700']"
         @click="showMore = !showMore"
       >
         <Icon icon="lucide:grid-2x2" class="w-5 h-5" />
-        <span class="text-[10px] font-medium">{{ t('app.bottomNav.more') }}</span>
+        <span class="text-xs">{{ t('app.bottomNav.more') }}</span>
       </button>
 
     </nav>

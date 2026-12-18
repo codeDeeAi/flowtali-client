@@ -222,7 +222,7 @@ const handleSubmit = async () => {
       <div class="flex items-center justify-end gap-3 pt-2">
         <button
           @click="router.push({ name: 'clients' })"
-          class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors"
+          class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors"
         >
           {{ t('clients.cancel') }}
         </button>

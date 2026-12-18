@@ -59,14 +59,14 @@ async function fill() {
       v-model="text"
       rows="1"
       maxlength="2000"
-      class="flex-1 min-w-0 bg-transparent text-sm text-gray-1000 placeholder-gray-700 resize-none focus:outline-none py-1.5 field-sizing-content max-h-32"
+      class="flex-1 min-w-0 bg-transparent text-sm text-gray-1000 placeholder-gray-700 resize-none focus-visible:outline-2 py-1.5 field-sizing-content max-h-32"
       :placeholder="t(`quickCreate.describe.${kind}Ph`)"
       :aria-label="t('quickCreate.describe.label')"
       @keydown.enter.exact.prevent="fill"
     />
     <button
       type="button" @click="fill" :disabled="busy || !text.trim()"
-      class="flex items-center gap-1.5 text-xs font-semibold bg-green-700 hover:bg-green-800 text-bg-100 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-40 shrink-0"
+      class="flex items-center gap-1.5 text-xs font-semibold bg-green-700 hover:bg-green-800 text-bg-100 px-3 py-1.5 rounded-full transition-colors disabled:opacity-40 shrink-0"
     >
       <Icon :icon="busy ? 'lucide:loader-2' : 'lucide:wand-2'" :class="['w-3.5 h-3.5', busy && 'animate-spin']" />
       {{ t('quickCreate.describe.fill') }}

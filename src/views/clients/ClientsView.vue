@@ -29,12 +29,6 @@ const isLoading    = ref(true);
 const initials = (name: string) =>
   name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
-const avatarColor = (id: string) => {
-  const colors = ['#60a5fa', '#a78bfa', '#f87171', '#4ade80', '#00c853', '#38bdf8', '#fb923c', '#c084fc'];
-  const idx = id.charCodeAt(id.length - 1) % colors.length;
-  return colors[idx];
-};
-
 const clientTypeLabel = (type: string) =>
   type === 'organization' ? t('clients.orgShort') : t(`clients.types.${type}`);
 
@@ -46,7 +40,7 @@ const clientTypeBadge = (type: string) => {
     agency: 'bg-green-700/10 text-green-700 border-green-700/20',
     other: 'bg-gray-500 text-gray-900 border-gray-500',
   };
-  return 'text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ' + (map[type] ?? map.other);
+  return 'text-xs font-semibold px-1.5 py-0.5 rounded-full border ' + (map[type] ?? map.other);
 };
 
 const primaryPhone = (client: IClient) => client.phone_numbers?.[0] ?? '—';
@@ -98,7 +92,7 @@ const goToEdit   = (id: string) => router.push({ name: 'clients.edit',   params:
         </div>
         <button
           @click="goToCreate"
-          class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-lg transition-colors"
+          class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-full transition-colors"
         >
           <Icon icon="lucide:user-plus" class="w-3.5 h-3.5" />
           <span class="hidden sm:inline">{{ t('clients.add') }}</span>
@@ -149,7 +143,7 @@ const goToEdit   = (id: string) => router.push({ name: 'clients.edit',   params:
         <Icon icon="lucide:users" class="w-6 h-6 text-gray-700" />
       </div>
       <p class="text-gray-700 text-sm">{{ t('clients.empty.title') }}</p>
-      <p class="text-gray-700/60 text-xs mt-1">{{ searchQuery ? t('clients.empty.searchHint') : t('clients.empty.addHint') }}</p>
+      <p class="text-gray-700 text-xs mt-1">{{ searchQuery ? t('clients.empty.searchHint') : t('clients.empty.addHint') }}</p>
     </div>
 
     <!-- Grid view -->
@@ -162,8 +156,7 @@ const goToEdit   = (id: string) => router.push({ name: 'clients.edit',   params:
         <!-- Header -->
         <div class="flex items-center gap-3 mb-4">
           <div
-            class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-bg-100 shrink-0"
-            :style="{ backgroundColor: avatarColor(client.id) }"
+            class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold bg-gray-400 text-gray-1000 shrink-0"
           >
             {{ initials(client.full_name) }}
           </div>
@@ -200,7 +193,7 @@ const goToEdit   = (id: string) => router.push({ name: 'clients.edit',   params:
     <!-- List view -->
     <div v-else class="bg-gray-200 border border-gray-400 rounded-xl overflow-hidden">
       <!-- Table header -->
-      <div class="grid grid-cols-[2fr_2fr_1fr_auto] gap-4 px-4 py-3 border-b border-gray-400 text-[11px] font-medium text-gray-700 uppercase tracking-wide">
+      <div class="grid grid-cols-[2fr_2fr_1fr_auto] gap-4 px-4 py-3 border-b border-gray-400 text-xs font-medium text-gray-700">
         <span>{{ t('clients.table.client') }}</span>
         <span>{{ t('clients.table.contact') }}</span>
         <span>{{ t('clients.table.type') }}</span>
@@ -216,8 +209,7 @@ const goToEdit   = (id: string) => router.push({ name: 'clients.edit',   params:
         <!-- Client name + company -->
         <div class="flex items-center gap-3 min-w-0">
           <div
-            class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-bg-100 shrink-0"
-            :style="{ backgroundColor: avatarColor(client.id) }"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0"
           >
             {{ initials(client.full_name) }}
           </div>

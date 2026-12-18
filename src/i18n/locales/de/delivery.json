@@ -7,8 +7,8 @@
   "cancel": "Abbrechen",
   "failed": "E-Mail konnte nicht gesendet werden. Bitte erneut versuchen.",
   "noClientEmail": "Dieses Dokument hat keine Kunden-E-Mail — gib eine ein.",
-  "linkNoteInvoice": "Unter deiner Nachricht wird ein sicherer Link zur Rechnung eingefügt (plus „Jetzt bezahlen“, wenn Online-Zahlung aktiv ist).",
-  "linkNoteReceipt": "Unter deiner Nachricht wird ein sicherer Link zur Quittung eingefügt.",
+  "linkNoteInvoice": "Unter Ihrer Nachricht wird ein sicherer Link zur Rechnung eingefügt (plus „Jetzt bezahlen“, wenn Online-Zahlung aktiv ist).",
+  "linkNoteReceipt": "Unter Ihrer Nachricht wird ein sicherer Link zur Quittung eingefügt.",
   "validation": {
     "to": "Gib eine E-Mail-Adresse ein."
   },

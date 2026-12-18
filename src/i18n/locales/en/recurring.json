@@ -2,7 +2,7 @@
   "title": "Repeat this invoice",
   "subtitle": "A new copy of {number} is issued on each date.",
   "action": "Repeat",
-  "badge": "Repeats {freq} · next {date}",
+  "badge": "Repeats {freq}, next {date}",
   "issuedFrom": "From a repeating invoice",
   "freq": {
     "weekly": "Weekly",

@@ -1,121 +1,69 @@
 <script setup lang="ts">
-import { useRoute, useRouter } from 'vue-router';
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
-import { useI18n } from 'vue-i18n';
-import { useAuthStore } from '@/stores/auth';
-import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue';
-import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { Icon } from '@iconify/vue'
+import { useAuthStore } from '@/stores/auth'
+import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
-const { t } = useI18n();
-const authStore = useAuthStore();
-const isLoggedIn = computed(() => authStore.isLoggedIn);
+const { t } = useI18n()
+const authStore = useAuthStore()
+const route = useRoute()
+const router = useRouter()
+const open = ref(false)
 
 const pages = computed(() => [
-  { id: 'products', name: t('nav.products') },
-  { id: 'features', name: t('nav.features') },
+  { id: 'documents', name: t('nav.documents') },
+  { id: 'designs', name: t('nav.designs') },
   { id: 'pricing', name: t('nav.pricing') },
-  { id: 'testimonials', name: t('nav.reviews') },
   { id: 'faq', name: t('nav.faq') },
-]);
+])
 
-const route = useRoute();
-const router = useRouter();
-const scrolled = ref<boolean>(false);
-const mobileMenuOpen = ref<boolean>(false);
+watch(() => route.fullPath, () => { open.value = false })
 
-watch(
-  () => route.fullPath,
-  () => {
-    mobileMenuOpen.value = false;
-  }
-);
-
-const scrollTo = (id: string) => {
-
-  if (route.name === 'home') {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-    return;
-  };
-
-  router.push({ name: 'home' }).then(() => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-};
-
-const handleScroll = () => scrolled.value = window.scrollY > 20;
-
-onMounted(() => window.addEventListener('scroll', handleScroll));
-
-onUnmounted(() => window.removeEventListener('scroll', handleScroll));
+async function goTo(id: string) {
+  open.value = false
+  if (route.name !== 'home') await router.push({ name: 'home' })
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
 </script>
-<template>
-  <!-- Desktop -->
-  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-    :class="scrolled ? 'bg-gray-100/95 backdrop-blur-xl border-b border-gray-400/50 shadow-2xl' : ''">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <router-link :to="{ name: 'home' }" class="flex items-center cursor-pointer">
-        <FlowtaliLogo variant="full" :size="22" />
-      </router-link>
-      <div class="hidden md:flex items-center gap-8">
-        <span v-for="page in pages" :key="page.id" class="nav-link" @click="scrollTo(page.id)">{{ page.name }}</span>
-        <router-link :to="{ name: 'docs.embed' }" class="nav-link">{{ t('nav.developers') }}</router-link>
-      </div>
-      <div class="hidden md:flex items-center gap-3">
-        <LanguageSwitcher />
-        <template v-if="isLoggedIn">
-          <router-link :to="{ name: 'dashboard' }" class="btn-primary text-sm px-5 py-2.5">{{ t('nav.dashboard') }}</router-link>
-        </template>
-        <template v-else>
-          <router-link :to="{ name: 'signin' }" class="btn-ghost text-sm px-4 py-2">{{ t('nav.login') }}</router-link>
-          <router-link :to="{ name: 'signup' }" class="btn-primary text-sm px-5 py-2.5">{{ t('nav.getStartedFree') }}</router-link>
-        </template>
-      </div>
-      <button class="md:hidden p-2 text-gray-900" @click="mobileMenuOpen = true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-    </div>
-  </nav>
 
-  <!-- Mobile -->
-  <div v-if="mobileMenuOpen" class="mobile-menu flex flex-col p-8 pt-24">
-    <button class="absolute top-5 right-6 p-2 text-gray-900" @click="mobileMenuOpen = false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
-      </svg>
-    </button>
-    <router-link :to="{ name: 'home' }" class="mb-2">
-      <FlowtaliLogo variant="wordmark" :size="36" />
-    </router-link>
-    <div class="section-divider mb-8"></div>
-    <div class="flex flex-col gap-6">
-      <span v-for="page in pages" :key="page.id"
-        class="text-gray-900 text-xl font-light cursor-pointer hover:text-gray-1000"
-        @click="scrollTo(page.id); mobileMenuOpen = false">{{ page.name }}</span>
-      <router-link :to="{ name: 'docs.embed' }" @click="mobileMenuOpen = false"
-        class="text-gray-900 text-xl font-light hover:text-gray-1000 transition-colors">{{ t('nav.developers') }}</router-link>
-    </div>
-    <div class="mt-auto flex flex-col gap-3">
-      <div class="flex justify-center pb-2">
-        <LanguageSwitcher />
+<template>
+  <header class="desk relative z-40">
+    <nav :aria-label="t('nav.main')" class="wrap flex items-center gap-2 lg:gap-6 h-20">
+      <router-link :to="{ name: 'home' }" class="min-h-11 flex items-center mr-auto"><FlowtaliLogo variant="full" :size="28" theme="on-desk" /></router-link>
+      <div class="hidden lg:flex items-center gap-6">
+        <a v-for="p in pages" :key="p.id" :href="`/#${p.id}`" class="link" @click.prevent="goTo(p.id)">{{ p.name }}</a>
+        <router-link :to="{ name: 'docs.embed' }" class="link">{{ t('nav.developers') }}</router-link>
       </div>
-      <template v-if="isLoggedIn">
-        <router-link :to="{ name: 'dashboard' }" class="btn-primary w-full py-3">{{ t('nav.dashboard') }}</router-link>
-      </template>
-      <template v-else>
-        <router-link :to="{ name: 'signin' }" class="btn-ghost w-full py-3">{{ t('nav.login') }}</router-link>
-        <router-link :to="{ name: 'signup' }" class="btn-primary w-full py-3">{{ t('nav.getStartedFree') }}</router-link>
-      </template>
+      <LanguageSwitcher on-desk />
+      <div class="hidden sm:flex gap-2">
+        <router-link v-if="authStore.isLoggedIn" :to="{ name: 'dashboard' }" class="on-desk">{{ t('nav.dashboard') }}</router-link>
+        <template v-else>
+          <router-link :to="{ name: 'signin' }" class="on-desk quiet">{{ t('nav.login') }}</router-link>
+          <router-link :to="{ name: 'signup' }" class="on-desk max-md:hidden!">{{ t('nav.getStartedFree') }}</router-link>
+        </template>
+      </div>
+      <button type="button" class="lg:hidden w-11 h-11 grid place-items-center rounded-full hover:bg-white/10" :aria-label="open ? t('nav.close') : t('nav.menu')" :aria-expanded="open" aria-controls="site-menu" @click="open = !open">
+        <Icon :icon="open ? 'lucide:x' : 'lucide:menu'" class="w-6 h-6" />
+      </button>
+    </nav>
+    <div v-if="open" id="site-menu" class="desk lg:hidden absolute inset-x-0 top-full rounded-b-3xl px-6 pt-2 pb-8 shadow-popover" @keydown.esc="open = false">
+      <a v-for="p in pages" :key="p.id" :href="`/#${p.id}`" class="flex items-center min-h-13 text-2xl font-bold" @click.prevent="goTo(p.id)">{{ p.name }}</a>
+      <router-link :to="{ name: 'docs.embed' }" class="flex items-center min-h-13 text-2xl font-bold">{{ t('nav.developers') }}</router-link>
+      <div class="mt-5 grid gap-3">
+        <router-link v-if="authStore.isLoggedIn" :to="{ name: 'dashboard' }" class="on-desk">{{ t('nav.dashboard') }}</router-link>
+        <template v-else>
+          <router-link :to="{ name: 'signup' }" class="on-desk">{{ t('nav.getStartedFree') }}</router-link>
+          <router-link :to="{ name: 'signin' }" class="on-desk quiet">{{ t('nav.login') }}</router-link>
+        </template>
+      </div>
     </div>
-  </div>
+  </header>
 </template>
+
+<style scoped>
+.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.link:hover { text-decoration-line: underline; }
+</style>

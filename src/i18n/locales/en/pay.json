@@ -25,10 +25,17 @@
   "cancelled": "Payment was cancelled. You can try again whenever you’re ready.",
   "email": "Email for your receipt",
   "name": "Your name",
-  "emailInvalid": "Enter a valid email address.",
+  "emailInvalid": "Enter a full email address, like name{'@'}shop.com.",
   "startFailed": "We couldn’t start the payment. Please try again.",
   "payButton": "Pay {amount}",
   "processedBy": "Processed securely by {provider}. The recipient’s bank details are never shared.",
-  "footer": "Powered by Flowtali · flowtali.com",
-  "shareBanner": "You can pay this invoice online"
+  "footer": "Sent with Flowtali",
+  "shareBanner": "You can pay this invoice online",
+  "sentYou": "sent you an invoice",
+  "paidOn": "Paid {date}",
+  "wasDue": "Was due {date}",
+  "moreItems": "{n} more on the invoice",
+  "starting": "Opening checkout…",
+  "slip": "{amount} received from {name}",
+  "openFailed": "We could not check this payment. Your card is not charged twice if you check again."
 }

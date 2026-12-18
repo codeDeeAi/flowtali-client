@@ -1,11 +1,13 @@
 {
-  "products": "Products",
-  "features": "Features",
   "pricing": "Pricing",
-  "reviews": "Reviews",
   "faq": "FAQ",
   "developers": "Developers",
   "dashboard": "Dashboard",
   "login": "Log in",
-  "getStartedFree": "Get started free"
+  "getStartedFree": "Get started free",
+  "documents": "Documents",
+  "designs": "Designs",
+  "menu": "Menu",
+  "close": "Close menu",
+  "main": "Main"
 }

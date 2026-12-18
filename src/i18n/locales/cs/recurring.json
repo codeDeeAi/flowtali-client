@@ -2,7 +2,7 @@
   "title": "Opakovat fakturu",
   "subtitle": "V každý termín se vystaví nová kopie {number}.",
   "action": "Opakovat",
-  "badge": "Opakuje se {freq} · další {date}",
+  "badge": "Opakuje se {freq}, další {date}",
   "issuedFrom": "Z opakované faktury",
   "freq": {
     "weekly": "Týdně",

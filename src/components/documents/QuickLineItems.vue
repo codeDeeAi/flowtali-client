@@ -19,7 +19,7 @@ const lineTotal = (i: QuickLineItem) =>
 
 <template>
   <div class="space-y-2">
-    <div class="hidden sm:grid grid-cols-[1fr_4.5rem_6.5rem_5.5rem_1.5rem] gap-2 text-[10px] uppercase tracking-wider text-gray-700 px-0.5">
+    <div class="hidden sm:grid grid-cols-[1fr_4.5rem_6.5rem_5.5rem_1.5rem] gap-2 text-xs text-gray-700 px-0.5">
       <span>{{ t('quickCreate.items.description') }}</span>
       <span>{{ t('quickCreate.items.qty') }}</span>
       <span>{{ t('quickCreate.items.rate') }}</span>
@@ -45,9 +45,9 @@ const lineTotal = (i: QuickLineItem) =>
       </button>
       <div class="col-span-2 sm:contents grid grid-cols-3 gap-x-2 gap-y-1">
         <!-- Column headers are desktop-only; label the fields on phones. -->
-        <span class="sm:hidden text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.items.qty') }}</span>
-        <span class="sm:hidden text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.items.rate') }}</span>
-        <span class="sm:hidden text-[10px] uppercase tracking-wider text-gray-700 text-right">{{ t('quickCreate.items.amount') }}</span>
+        <span class="sm:hidden text-xs text-gray-700">{{ t('quickCreate.items.qty') }}</span>
+        <span class="sm:hidden text-xs text-gray-700">{{ t('quickCreate.items.rate') }}</span>
+        <span class="sm:hidden text-xs text-gray-700 text-right">{{ t('quickCreate.items.amount') }}</span>
         <input v-model.number="item.qty" type="number" min="0" step="any" class="app-inp text-sm" :aria-label="t('quickCreate.items.qty')" />
         <input v-model.number="item.rate" type="number" min="0" step="any" class="app-inp text-sm" :aria-label="t('quickCreate.items.rate')" />
         <span class="text-sm text-gray-1000 text-right font-mono self-center truncate">{{ symbol }}{{ lineTotal(item) }}</span>
@@ -62,7 +62,7 @@ const lineTotal = (i: QuickLineItem) =>
 
     <button
       type="button" @click="add"
-      class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 px-2 py-1.5 rounded-md hover:bg-gray-300 transition-colors"
+      class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 px-2 py-1.5 rounded-full hover:bg-gray-300 transition-colors"
     >
       <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('quickCreate.items.add') }}
     </button>

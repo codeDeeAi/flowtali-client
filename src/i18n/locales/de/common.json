@@ -17,5 +17,13 @@
   },
   "actions": {
     "viewAll": "Alle anzeigen"
+  },
+  "notFound": {
+    "slip": "Hier ist nichts",
+    "total": "Gesamt",
+    "title": "Diese Seite finden wir nicht",
+    "text": "Der Link ist vielleicht alt oder falsch getippt. Ihre Dokumente sind sicher.",
+    "home": "Zur Übersicht",
+    "back": "Zurück"
   }
 }

@@ -49,14 +49,6 @@ const memberInitials = computed(() => {
   return parts.length >= 2 ? ((parts[0]?.[0] ?? '') + (parts[parts.length - 1]?.[0] ?? '')).toUpperCase() : n.slice(0, 2).toUpperCase()
 })
 
-const avatarColor = computed(() => {
-  if (!member.value) return '#00c853'
-  const colors = ['#00c853', '#60a5fa', '#a78bfa', '#4ade80', '#f87171', '#38bdf8', '#fb923c', '#34d399']
-  let h = 0
-  for (let i = 0; i < member.value.id.length; i++) h = (h * 31 + member.value.id.charCodeAt(i)) >>> 0
-  return colors[h % colors.length]
-})
-
 const joinedDate = computed(() =>
   member.value ? new Date(member.value.created_at).toLocaleDateString(locale.value, { month: 'long', year: 'numeric' }) : ''
 )
@@ -145,13 +137,13 @@ const handleRemove = async () => {
         <div v-if="!member.is_owner" class="flex items-center gap-2 ml-9 sm:ml-0">
           <button
             @click="showChangeRole = true"
-            class="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 hover:border-gray-500 text-gray-700 hover:text-gray-1000 rounded-lg transition-colors"
+            class="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-gray-400 hover:bg-gray-500 border border-gray-500 hover:border-gray-500 text-gray-700 hover:text-gray-1000 rounded-full transition-colors"
           >
             <Icon icon="lucide:shield" class="w-3.5 h-3.5" /> {{ t('members.view.changeRoles') }}
           </button>
           <button
             @click="showRemoveConfirm = true"
-            class="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 rounded-lg transition-colors"
+            class="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 rounded-full transition-colors"
           >
             <Icon icon="lucide:user-x" class="w-3.5 h-3.5" /> {{ t('members.view.remove') }}
           </button>
@@ -166,7 +158,7 @@ const handleRemove = async () => {
           <div class="bg-gray-200 border border-gray-400 rounded-xl p-5 space-y-5">
             <div class="flex flex-col items-center text-center">
               <div class="relative mb-3">
-                <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold text-bg-100" :style="{ backgroundColor: avatarColor }">
+                <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold bg-gray-400 text-gray-1000">
                   {{ memberInitials }}
                 </div>
                 <span :class="['absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full border-2 border-gray-300', member.is_active ? 'bg-green-400' : 'bg-gray-500']"></span>
@@ -183,7 +175,7 @@ const handleRemove = async () => {
                   <Icon icon="lucide:mail" class="w-3.5 h-3.5 text-gray-700" />
                 </div>
                 <div class="min-w-0">
-                  <div class="text-[10px] text-gray-700 uppercase tracking-wide">{{ t('members.view.email') }}</div>
+                  <div class="text-xs text-gray-700">{{ t('members.view.email') }}</div>
                   <div class="text-xs text-gray-1000 truncate">{{ member.user?.email }}</div>
                 </div>
               </div>
@@ -192,7 +184,7 @@ const handleRemove = async () => {
                   <Icon icon="lucide:calendar" class="w-3.5 h-3.5 text-gray-700" />
                 </div>
                 <div>
-                  <div class="text-[10px] text-gray-700 uppercase tracking-wide">{{ t('members.view.memberSinceLabel') }}</div>
+                  <div class="text-xs text-gray-700">{{ t('members.view.memberSinceLabel') }}</div>
                   <div class="text-xs text-gray-1000">{{ joinedDate }}</div>
                 </div>
               </div>
@@ -230,7 +222,7 @@ const handleRemove = async () => {
             </div>
           </div>
           <div v-else-if="!member.roles.length" class="flex flex-col items-center justify-center py-12">
-            <Icon icon="lucide:shield-off" class="w-8 h-8 text-gray-700/30 mb-3" />
+            <Icon icon="lucide:shield-off" class="w-8 h-8 text-gray-700 mb-3" />
             <p class="text-xs text-gray-700">{{ t('members.view.noRolesAssigned') }}</p>
           </div>
           <div v-else class="divide-y divide-gray-400/60">
@@ -252,7 +244,7 @@ const handleRemove = async () => {
     <!-- ── Change Roles Modal ───────────────────────────────────────────────── -->
     <Teleport to="body">
       <Transition name="modal">
-        <div v-if="showChangeRole && member" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showChangeRole = false">
+        <div v-if="showChangeRole && member" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showChangeRole = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
             <div class="flex items-center justify-between mb-2">
               <h2 class="font-sans text-lg font-semibold text-gray-1000">{{ t('members.changeRoleModal.title') }}</h2>
@@ -278,7 +270,7 @@ const handleRemove = async () => {
                   <div v-if="role.description" class="text-xs text-gray-700 mt-0.5">{{ role.description }}</div>
                 </div>
               </label>
-              <div v-if="!availableRoles.length" class="text-xs text-gray-700/70 text-center py-3">{{ t('members.changeRoleModal.noRolesAvailable') }}</div>
+              <div v-if="!availableRoles.length" class="text-xs text-gray-700 text-center py-3">{{ t('members.changeRoleModal.noRolesAvailable') }}</div>
             </div>
 
             <div class="flex gap-2">
@@ -300,7 +292,7 @@ const handleRemove = async () => {
     <!-- ── Remove Confirmation ────────────────────────────────────────────── -->
     <Teleport to="body">
       <Transition name="modal">
-        <div v-if="showRemoveConfirm && member" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showRemoveConfirm = false">
+        <div v-if="showRemoveConfirm && member" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showRemoveConfirm = false">
           <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
@@ -314,11 +306,11 @@ const handleRemove = async () => {
               </div>
             </div>
             <div class="flex items-center justify-end gap-2">
-              <button @click="showRemoveConfirm = false" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors">{{ t('members.removeModal.cancel') }}</button>
+              <button @click="showRemoveConfirm = false" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors">{{ t('members.removeModal.cancel') }}</button>
               <button
                 @click="handleRemove"
                 :disabled="isSaving"
-                class="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors disabled:opacity-60"
+                class="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-full transition-colors disabled:opacity-60"
               >
                 <Icon v-if="isSaving" icon="lucide:loader-2" class="w-3 h-3 animate-spin" />
                 {{ t('members.removeModal.remove') }}

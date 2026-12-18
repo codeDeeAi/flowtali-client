@@ -44,7 +44,7 @@ const statusBadge = (status: string) => {
     completed: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     cancelled: 'bg-red-500/10 text-red-400 border-red-500/20',
   };
-  return 'text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ' + (map[status] ?? map.draft);
+  return 'text-xs font-semibold px-1.5 py-0.5 rounded-full border ' + (map[status] ?? map.draft);
 };
 
 const statusLabel = (status: string) => t(`projects.status.${status}`);
@@ -105,7 +105,7 @@ const goToView   = (id: string) => router.push({ name: 'projects.view', params: 
             @keyup.enter="onSearch"
             @input="!searchInput && onSearch()"
             :placeholder="t('projects.search')"
-            class="w-52 bg-gray-100 border border-gray-400 rounded-lg text-gray-1000 text-xs pr-3 pl-8 py-2 outline-none placeholder-gray-700 focus:border-green-700/40 focus:ring-2 focus:ring-green-700/10 transition-colors "
+            class="w-52 bg-gray-100 border border-gray-400 rounded-lg text-gray-1000 text-xs pr-3 pl-8 py-2 outline-none placeholder-gray-700 focus:border-green-700/40 focus:ring-2 focus:ring-green-700/10 transition-colors"
           />
         </div>
 
@@ -116,7 +116,7 @@ const goToView   = (id: string) => router.push({ name: 'projects.view', params: 
 
         <button
           @click="goToCreate"
-          class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-lg transition-colors whitespace-nowrap"
+          class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-full transition-colors whitespace-nowrap"
         >
           <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('projects.new') }}
         </button>
@@ -135,7 +135,7 @@ const goToView   = (id: string) => router.push({ name: 'projects.view', params: 
         ]"
       >
         <div class="text-xl font-bold text-gray-1000">{{ (stats as any)[opt.value] ?? 0 }}</div>
-        <div class="text-[10px] text-gray-700 mt-0.5">{{ opt.label }}</div>
+        <div class="text-xs text-gray-700 mt-0.5">{{ opt.label }}</div>
       </div>
     </div>
 
@@ -150,7 +150,7 @@ const goToView   = (id: string) => router.push({ name: 'projects.view', params: 
         <Icon icon="lucide:folder-kanban" class="w-6 h-6 text-gray-700" />
       </div>
       <p class="text-gray-700 text-sm">{{ t('projects.empty.title') }}</p>
-      <p class="text-gray-700/60 text-xs mt-1">{{ searchQuery || statusFilter ? t('projects.empty.filterHint') : t('projects.empty.createHint') }}</p>
+      <p class="text-gray-700 text-xs mt-1">{{ searchQuery || statusFilter ? t('projects.empty.filterHint') : t('projects.empty.createHint') }}</p>
       <button v-if="!searchQuery && !statusFilter" @click="goToCreate" class="mt-4 text-xs text-green-700 hover:underline">
         {{ t('projects.empty.createLink') }}
       </button>
@@ -179,7 +179,7 @@ const goToView   = (id: string) => router.push({ name: 'projects.view', params: 
         </div>
 
         <!-- Counts -->
-        <div class="flex items-center gap-3 text-[11px] text-gray-700">
+        <div class="flex items-center gap-3 text-xs text-gray-700">
           <span class="flex items-center gap-1">
             <Icon icon="lucide:file-text" class="w-3 h-3" /> {{ project.invoice_count }}
           </span>
@@ -197,7 +197,7 @@ const goToView   = (id: string) => router.push({ name: 'projects.view', params: 
         </div>
 
         <!-- Dates -->
-        <div v-if="project.start_date || project.end_date" class="mt-2 flex items-center gap-1.5 text-[11px] text-gray-700">
+        <div v-if="project.start_date || project.end_date" class="mt-2 flex items-center gap-1.5 text-xs text-gray-700">
           <Icon icon="lucide:calendar" class="w-3 h-3" />
           <span>{{ project.start_date ?? '—' }} → {{ project.end_date ?? '—' }}</span>
         </div>

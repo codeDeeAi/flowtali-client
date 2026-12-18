@@ -44,10 +44,10 @@ const billingHistory = [
           <p class="text-xs text-gray-700">Unlimited invoices, all letterhead templates, custom branding</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button class="text-xs text-gray-900 bg-gray-200 border border-gray-400 hover:border-gray-500 hover:text-gray-1000 px-3 py-2 rounded-lg transition-colors">
+          <button class="text-xs text-gray-900 bg-gray-200 border border-gray-400 hover:border-gray-500 hover:text-gray-1000 px-3 py-2 rounded-full transition-colors">
             Manage Billing
           </button>
-          <button class="text-xs font-semibold text-bg-100 bg-green-700 hover:bg-green-800 px-3 py-2 rounded-lg transition-colors">
+          <button class="text-xs font-semibold text-bg-100 bg-green-700 hover:bg-green-800 px-3 py-2 rounded-full transition-colors">
             Upgrade to Business
           </button>
         </div>
@@ -67,7 +67,7 @@ const billingHistory = [
               ${{ plan.price }}<span class="text-sm text-gray-700 font-sans">/mo</span>
             </div>
           </div>
-          <span v-if="plan.current" class="status-badge role-owner text-[9px]">Current</span>
+          <span v-if="plan.current" class="status-badge role-owner text-xs">Current</span>
         </div>
 
         <ul class="space-y-2 mb-5">

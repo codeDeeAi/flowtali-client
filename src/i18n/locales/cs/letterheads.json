@@ -33,7 +33,7 @@
   "card": {
     "view": "Zobrazit",
     "startFromTemplate": "Začít ze šablony",
-    "usesAndLastUsed": "{uses} použití · Naposledy použito {lastUsed}"
+    "usesAndLastUsed": "{uses} použití, Naposledy použito {lastUsed}"
   },
   "table": {
     "name": "Název",

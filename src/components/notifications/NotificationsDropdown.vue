@@ -116,7 +116,7 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
   <div ref="dropdownRef" class="relative">
     <!-- Bell button -->
     <button
-      class="relative flex items-center justify-center w-8 h-8 rounded-md text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+      class="relative flex items-center justify-center w-8 h-8 rounded-full text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
       @click="onOpen"
       aria-label="Notifications"
     >
@@ -124,7 +124,7 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
       <!-- Unread badge -->
       <span
         v-if="unreadCount > 0"
-        class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-green-700 text-bg-100 text-[9px] font-bold leading-none px-0.5"
+        class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-green-700 text-bg-100 text-xs font-bold leading-none px-0.5"
       >
         {{ unreadCount > 99 ? '99+' : unreadCount }}
       </span>
@@ -147,13 +147,13 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-400">
           <div class="flex items-center gap-2">
             <span class="text-sm font-semibold text-gray-1000">Notifications</span>
-            <span v-if="unreadCount > 0" class="text-[10px] font-bold bg-green-700/15 text-green-700 px-1.5 py-0.5 rounded-full">
+            <span v-if="unreadCount > 0" class="text-xs font-bold bg-green-700/15 text-green-700 px-1.5 py-0.5 rounded-full">
               {{ unreadCount }} new
             </span>
           </div>
           <button
             v-if="unreadCount > 0"
-            class="text-[11px] text-gray-700 hover:text-gray-1000 transition-colors"
+            class="text-xs text-gray-700 hover:text-gray-1000 transition-colors"
             @click="markAllRead"
           >
             Mark all read
@@ -195,8 +195,8 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
               <div class="text-xs font-medium text-gray-1000 leading-snug" :class="{ 'font-semibold': !n.read_at }">
                 {{ n.title }}
               </div>
-              <div v-if="n.body" class="text-[11px] text-gray-700 mt-0.5 truncate">{{ n.body }}</div>
-              <div class="text-[10px] text-gray-700/60 mt-1">{{ timeAgo(n.created_at) }}</div>
+              <div v-if="n.body" class="text-xs text-gray-700 mt-0.5 truncate">{{ n.body }}</div>
+              <div class="text-xs text-gray-700 mt-1">{{ timeAgo(n.created_at) }}</div>
             </div>
 
             <!-- Unread dot -->

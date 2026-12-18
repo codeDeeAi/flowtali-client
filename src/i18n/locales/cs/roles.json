@@ -1,6 +1,6 @@
 {
   "title": "Role a oprávnění",
-  "subtitle": "žádné role · správa řízení přístupu | jedna role · správa řízení přístupu | {count} role · správa řízení přístupu | {count} rolí · správa řízení přístupu",
+  "subtitle": "žádné role, správa řízení přístupu | jedna role, správa řízení přístupu | {count} role, správa řízení přístupu | {count} rolí, správa řízení přístupu",
   "businessRequired": "Vyžadován plán Business",
   "createRole": "Vytvořit roli",
   "upgrade": {

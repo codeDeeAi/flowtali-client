@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { RouterLink, useRoute, useRouter } from 'vue-router';
+import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Icon } from '@iconify/vue';
 import { useAuthStore } from '@/stores/auth';
 import { usePermissions } from '@/composables/usePermissions';
 import { OrgService } from '@/services/org.service';
-import { AuthService } from '@/services/auth.service';
 import { useFeedbackStore } from '@/stores/feedback';
+import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue';
 import type { IOrganization } from '@/types/auth.types';
 
 defineProps<{
@@ -20,27 +20,10 @@ defineEmits<{
   toggleCollapse: [];
 }>();
 const route = useRoute();
-const router = useRouter();
 const { t } = useI18n();
 const authStore      = useAuthStore();
 const feedbackStore  = useFeedbackStore();
 const { can, isBusinessOrg } = usePermissions();
-
-// ── User menu ────────────────────────────────────────────────
-const userMenuOpen = ref(false);
-const isLoggingOut = ref(false);
-
-async function handleLogout() {
-  isLoggingOut.value = true;
-  try {
-    await AuthService.logout();
-  } catch {
-    // Token may already be invalid; proceed with local logout
-  } finally {
-    authStore.logout();
-    router.push({ name: 'signin' });
-  }
-}
 
 // ── Org switcher ──────────────────────────────────────────────
 const organizations = computed(() => authStore.getOrganizations);
@@ -52,15 +35,8 @@ const newOrgName = ref('');
 const newOrgType = ref<'business' | 'personal'>('business');
 const isCreating = ref(false);
 
-const PALETTE = ['#00c853', '#60a5fa', '#4ade80', '#a78bfa', '#f87171', '#fb923c', '#38bdf8', '#34d399'];
-
 function orgInitials(name: string): string {
   return name.split(' ').slice(0, 2).map(w => w[0]?.toUpperCase() ?? '').join('');
-}
-
-function orgColor(id: string): string {
-  const hash = id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  return PALETTE[hash % PALETTE.length]!;
 }
 
 function orgRole(org: IOrganization): string {
@@ -123,45 +99,26 @@ interface NavSection {
 const navSections = computed<NavSection[]>(() => {
   const sections: NavSection[] = []
 
-  // ── Always visible ────────────────────────────────────
-  sections.push({
-    items: [
-      { name: t('app.nav.dashboard'), icon: 'lucide:layout-dashboard', to: '/app/dashboard', dataTour: 'nav-dashboard' },
-      { name: t('app.nav.ai'), icon: 'lucide:sparkles', to: '/app/ai', dataTour: 'nav-ai' },
-    ],
-  })
+  const main: NavItem[] = [
+    { name: t('app.nav.dashboard'), icon: 'lucide:house', to: '/app/dashboard', dataTour: 'nav-dashboard' },
+  ]
+  if (can('invoices.read'))    main.push({ name: t('app.nav.invoices'),    icon: 'lucide:file-text',    to: '/app/invoices', dataTour: 'nav-invoices' })
+  if (can('receipts.read'))    main.push({ name: t('app.nav.receipts'),    icon: 'lucide:receipt-text', to: '/app/receipts' })
+  if (can('letterheads.read')) main.push({ name: t('app.nav.letterheads'), icon: 'lucide:mail',         to: '/app/letterheads' })
+  if (isBusinessOrg.value && can('projects.read')) main.push({ name: t('app.nav.projects'), icon: 'lucide:folder', to: '/app/projects', dataTour: 'nav-projects' })
+  if (can('clients.read'))     main.push({ name: t('app.nav.clients'),     icon: 'lucide:users',        to: '/app/clients', dataTour: 'nav-clients' })
+  if (can('analytics.read'))   main.push({ name: t('app.nav.analytics'),   icon: 'lucide:chart-line',   to: '/app/analytics', dataTour: 'nav-analytics' })
+  main.push({ name: t('app.nav.ai'), icon: 'lucide:messages-square', to: '/app/ai', dataTour: 'nav-ai' })
+  sections.push({ items: main })
 
-  // ── Documents ─────────────────────────────────────────
-  const docItems: NavItem[] = []
-  if (isBusinessOrg.value && can('projects.read')) docItems.push({ name: t('app.nav.projects'), icon: 'lucide:folder-kanban', to: '/app/projects', dataTour: 'nav-projects' })
-  if (can('invoices.read'))    docItems.push({ name: t('app.nav.invoices'),    icon: 'lucide:file-text', to: '/app/invoices',    dataTour: 'nav-invoices' })
-  if (can('receipts.read'))    docItems.push({ name: t('app.nav.receipts'),    icon: 'lucide:receipt',   to: '/app/receipts' })
-  if (can('letterheads.read')) docItems.push({ name: t('app.nav.letterheads'), icon: 'lucide:file',      to: '/app/letterheads' })
-  if (can('clients.read'))     docItems.push({ name: t('app.nav.clients'),     icon: 'lucide:users',     to: '/app/clients',     dataTour: 'nav-clients' })
-  if (docItems.length) sections.push({ label: t('app.sections.documents'), items: docItems })
-
-  // ── Organization (business only) ─────────────────────
-  const orgItems: NavItem[] = []
-  if (isBusinessOrg.value) {
-    if (can('members.read')) {
-      orgItems.push({ name: t('app.nav.members'), icon: 'lucide:users-2', to: '/app/members', dataTour: 'nav-members' })
-    }
-    if (can('roles.read')) {
-      orgItems.push({ name: t('app.nav.roles'), icon: 'lucide:shield', to: '/app/roles', dataTour: 'nav-roles' })
-    }
-  }
-  orgItems.push({ name: t('app.nav.orgPreferences'), icon: 'lucide:building-2', to: '/app/org-preferences', dataTour: 'nav-org-preferences' })
-  orgItems.push({ name: t('app.nav.auditLogs'), icon: 'lucide:scroll-text', to: '/app/audit-logs' })
-
-  sections.push({ label: isBusinessOrg.value ? t('app.sections.organization') : t('app.sections.workspace'), items: orgItems })
-
-  // ── Account ───────────────────────────────────────────
-  const accountItems: NavItem[] = []
-  if (can('analytics.read')) accountItems.push({ name: t('app.nav.analytics'), icon: 'lucide:bar-chart-2', to: '/app/analytics', dataTour: 'nav-analytics' })
-  accountItems.push({ name: t('app.nav.billing'), icon: 'lucide:credit-card', to: '/app/billing' })
-  if (can('settings.read'))  accountItems.push({ name: t('app.nav.settings'),     icon: 'lucide:settings',     to: '/app/settings' })
-  accountItems.push({ name: t('app.nav.profile'),   icon: 'lucide:user',         to: '/app/profile' })
-  sections.push({ label: t('app.sections.account'), items: accountItems })
+  const org: NavItem[] = []
+  if (isBusinessOrg.value && can('members.read')) org.push({ name: t('app.nav.members'), icon: 'lucide:user-plus', to: '/app/members', dataTour: 'nav-members' })
+  if (isBusinessOrg.value && can('roles.read'))   org.push({ name: t('app.nav.roles'),   icon: 'lucide:key-round', to: '/app/roles', dataTour: 'nav-roles' })
+  org.push({ name: t('app.nav.orgPreferences'), icon: 'lucide:building-2',  to: '/app/org-preferences', dataTour: 'nav-org-preferences' })
+  org.push({ name: t('app.nav.auditLogs'),      icon: 'lucide:scroll-text', to: '/app/audit-logs' })
+  org.push({ name: t('app.nav.billing'),        icon: 'lucide:credit-card', to: '/app/billing' })
+  if (can('settings.read')) org.push({ name: t('app.nav.settings'), icon: 'lucide:settings', to: '/app/settings' })
+  sections.push({ label: isBusinessOrg.value ? t('app.sections.organization') : t('app.sections.workspace'), items: org })
 
   return sections
 })
@@ -175,25 +132,29 @@ function isActive(to: string) {
   <!-- Sidebar: fixed overlay on mobile, static in flex on desktop -->
   <aside
     :class="[
-      'flex flex-col bg-bg-200 border-r border-gray-400 shrink-0 transition-all duration-300 h-full relative',
-      'fixed md:static inset-y-0 left-0 z-30',
-      mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0 hidden md:block',
-      collapsed ? 'w-[60px]' : 'w-64',
+      'flex flex-col bg-bg-200 shrink-0 transition-[width] duration-200 relative md:m-3 md:mr-0 md:rounded-xl',
+      'fixed md:relative inset-y-0 left-0 z-30',
+      mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0 hidden md:flex',
+      collapsed ? 'w-[68px]' : 'w-[248px]',
     ]"
   >
     <!-- Mobile close button (floating, top-right) -->
     <button
-      class="md:hidden absolute top-3 right-3 z-50 flex items-center justify-center w-7 h-7 rounded-md text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+      class="md:hidden absolute top-3 right-3 z-50 flex items-center justify-center w-11 h-11 rounded-full text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
       @click="$emit('close')"
       :aria-label="t('app.sidebar.close')"
     >
       <Icon icon="lucide:x" class="w-4 h-4" />
     </button>
 
+    <RouterLink to="/app/dashboard" :class="['shrink-0 flex items-center min-h-11 mt-3 mb-1', collapsed ? 'justify-center' : 'px-6']" aria-label="Flowtali">
+      <FlowtaliLogo :variant="collapsed ? 'icon' : 'full'" :size="26" />
+    </RouterLink>
+
     <!-- Workspace switcher -->
     <div
       data-org-switcher
-      :class="['mx-2 mb-1 shrink-0 relative mt-12 md:mt-3', collapsed ? 'px-0' : '']"
+      :class="['mx-3 mb-1 shrink-0 relative mt-1', collapsed ? 'px-0' : '']"
       v-click-outside="() => (orgDropOpen = false)"
     >
       <!-- Trigger button -->
@@ -201,7 +162,7 @@ function isActive(to: string) {
         :class="[
           'w-full flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors group border',
           orgDropOpen
-            ? 'bg-gray-400 border-green-700/30'
+            ? 'bg-gray-400 border-transparent'
             : 'hover:bg-gray-400 border-transparent',
           collapsed ? 'justify-center' : '',
         ]"
@@ -210,8 +171,7 @@ function isActive(to: string) {
       >
         <div
           v-if="currentOrg"
-          class="w-7 h-7 rounded-md overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold text-bg-100"
-          :style="currentOrg.logo ? {} : { backgroundColor: orgColor(currentOrg.id) }"
+          class="w-8 h-8 rounded-sm overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold bg-green-700 text-bg-100"
         >
           <img v-if="currentOrg.logo" :src="currentOrg.logo" :alt="currentOrg.name" class="w-full h-full object-cover" />
           <span v-else>{{ orgInitials(currentOrg.name) }}</span>
@@ -221,7 +181,7 @@ function isActive(to: string) {
         >
           <div class="text-sm font-medium text-gray-1000 truncate leading-tight">{{ currentOrg?.name ?? t('app.sidebar.selectOrg') }}</div>
           <div class="flex items-center gap-1.5 mt-0.5">
-            <span class="text-xs text-green-700 font-medium capitalize">{{ currentOrg?.type ?? '' }}</span>
+            <span class="text-xs text-gray-700 capitalize">{{ currentOrg?.type ?? '' }}</span>
           </div>
         </div>
         <Icon
@@ -235,12 +195,11 @@ function isActive(to: string) {
       <Transition name="drop">
         <div
           v-if="orgDropOpen && !collapsed"
-          class="absolute top-full left-0 right-0 mt-1.5 bg-gray-200 border border-gray-500 rounded-xl shadow-2xl z-50 overflow-hidden"
-          style="box-shadow: 0 16px 48px rgba(0,0,0,0.6);"
+          class="absolute top-full left-0 right-0 mt-1.5 bg-gray-100 border border-gray-400 rounded-md shadow-popover z-50 overflow-hidden"
         >
           <!-- Header label -->
           <div class="px-3 pt-3 pb-1.5">
-            <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-700">{{ t('app.sidebar.yourOrgs') }}</span>
+            <span class="text-xs font-semibold text-gray-700">{{ t('app.sidebar.yourOrgs') }}</span>
           </div>
 
           <!-- Org list -->
@@ -248,20 +207,19 @@ function isActive(to: string) {
             <button
               v-for="org in organizations"
               :key="org.id"
-              class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors group/item"
-              :class="currentOrg?.id === org.id ? 'bg-green-700/8' : 'hover:bg-gray-400'"
+              class="w-full flex items-center gap-2.5 px-2.5 py-2 min-h-11 rounded-sm transition-colors group/item"
+              :class="currentOrg?.id === org.id ? 'bg-gray-200' : 'hover:bg-gray-400'"
               @click="switchOrg(org)"
             >
               <div
-                class="w-7 h-7 rounded-md overflow-hidden shrink-0 flex items-center justify-center text-[10px] font-bold text-bg-100"
-                :style="org.logo ? {} : { backgroundColor: orgColor(org.id) }"
+                class="w-8 h-8 rounded-sm overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold bg-green-700 text-bg-100"
               >
                 <img v-if="org.logo" :src="org.logo" :alt="org.name" class="w-full h-full object-cover" />
                 <span v-else>{{ orgInitials(org.name) }}</span>
               </div>
               <div class="flex-1 min-w-0 text-left">
                 <div class="text-xs font-medium text-gray-1000 truncate leading-tight">{{ org.name }}</div>
-                <div class="text-[10px] text-gray-700">{{ orgRole(org) }}</div>
+                <div class="text-xs text-gray-700">{{ orgRole(org) }}</div>
               </div>
               <Icon
                 v-if="currentOrg?.id === org.id"
@@ -275,7 +233,7 @@ function isActive(to: string) {
           <div class="mx-3 h-px bg-gray-400 my-1"></div>
           <div class="px-1.5 pb-2">
             <button
-              class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-green-700 hover:bg-green-700/8 transition-colors"
+              class="w-full flex items-center gap-2.5 px-2.5 py-2 min-h-11 rounded-full text-green-700 hover:bg-gray-200 transition-colors"
               @click="orgDropOpen = false; showCreateModal = true"
             >
               <div class="w-7 h-7 rounded-md border border-dashed border-green-700/40 flex items-center justify-center shrink-0">
@@ -293,10 +251,10 @@ function isActive(to: string) {
       <Transition name="modal">
         <div
           v-if="showCreateModal"
-          class="fixed inset-0 bg-black/70 backdrop-blur-sm z-200 flex items-center justify-center p-4"
+          class="fixed inset-0 bg-black/70 z-200 flex items-center justify-center p-4"
           @click.self="showCreateModal = false"
         >
-          <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+          <div class="bg-gray-100 rounded-lg p-6 w-full max-w-sm shadow-popover">
             <h2 class="font-sans text-xl font-semibold text-gray-1000 mb-1">{{ t('app.createOrg.title') }}</h2>
             <p class="text-xs text-gray-700 mb-5">{{ t('app.createOrg.subtitle') }}</p>
 
@@ -322,7 +280,7 @@ function isActive(to: string) {
                     @click="newOrgType = 'business'"
                   >
                     <div class="text-xs font-semibold" :class="newOrgType === 'business' ? 'text-green-700' : 'text-gray-900'">{{ t('app.createOrg.business') }}</div>
-                    <div class="text-[10px] text-gray-700 mt-0.5">{{ t('app.createOrg.businessDesc') }}</div>
+                    <div class="text-xs text-gray-700 mt-0.5">{{ t('app.createOrg.businessDesc') }}</div>
                   </button>
                   <button
                     :class="[
@@ -332,7 +290,7 @@ function isActive(to: string) {
                     @click="newOrgType = 'personal'"
                   >
                     <div class="text-xs font-semibold" :class="newOrgType === 'personal' ? 'text-green-700' : 'text-gray-900'">{{ t('app.createOrg.personal') }}</div>
-                    <div class="text-[10px] text-gray-700 mt-0.5">{{ t('app.createOrg.personalDesc') }}</div>
+                    <div class="text-xs text-gray-700 mt-0.5">{{ t('app.createOrg.personalDesc') }}</div>
                   </button>
                 </div>
               </div>
@@ -361,161 +319,40 @@ function isActive(to: string) {
       </Transition>
     </Teleport>
 
-    <!-- Navigation -->
-    <nav class="flex-1 overflow-y-auto overflow-x-hidden px-2 py-1 space-y-4 mt-1">
-      <div v-for="section in navSections" :key="section.label ?? 'main'">
-        <!-- Section label -->
-        <div
-          v-if="section.label"
-          :class="[
-            'text-[10px] font-semibold uppercase tracking-widest text-gray-700 px-2 mb-1 transition-all duration-300',
-            collapsed ? 'opacity-0 select-none' : 'opacity-100',
-          ]"
-        >
-          {{ section.label }}
-        </div>
-
-        <!-- Nav items -->
+    <!-- The open section is cut from the same paper as the page. -->
+    <nav :aria-label="t('app.sidebar.menu')" class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-2">
+      <div v-for="(section, i) in navSections" :key="i" :class="i ? 'mt-5' : ''">
+        <h2 v-if="section.label && !collapsed" class="px-3 mb-1 text-sm font-medium text-gray-700">{{ section.label }}</h2>
         <RouterLink
-          v-for="item in section.items"
-          :key="item.name"
-          :to="item.to"
-          :data-tour="item.dataTour"
-          :class="[
-            'flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors group relative',
-            isActive(item.to)
-              ? 'text-green-700 bg-green-100'
-              : 'text-gray-900 hover:text-gray-1000 hover:bg-gray-400',
-            collapsed ? 'justify-center' : '',
-          ]"
-          :title="collapsed ? item.name : undefined"
+          v-for="item in section.items" :key="item.to" :to="item.to" :data-tour="item.dataTour"
+          :aria-current="isActive(item.to) ? 'page' : undefined" :aria-label="collapsed ? item.name : undefined" :title="collapsed ? item.name : undefined"
+          :class="['tab', isActive(item.to) ? 'font-extrabold bg-gray-100' : 'font-medium hover:bg-gray-400', collapsed ? 'justify-center' : 'px-4']"
           @click="$emit('close')"
         >
-          <!-- Active indicator bar -->
-          <span
-            v-if="isActive(item.to)"
-            class="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-green-700 rounded-r"
-          />
-
-          <Icon :icon="item.icon" class="w-4 h-4 shrink-0" />
-
-          <span
-            :class="['flex-1 truncate overflow-hidden transition-all duration-300', collapsed ? 'hidden' : 'w-auto opacity-100']"
-          >
-            {{ item.name }}
-          </span>
-
-          <!-- Badge -->
-          <span
-            v-if="item.badge && !collapsed"
-            class="text-[10px] font-semibold bg-green-700 text-bg-100 rounded-full px-1.5 py-0.5 leading-none shrink-0"
-          >
-            {{ item.badge }}
-          </span>
+          <Icon :icon="item.icon" class="w-5 h-5 shrink-0" aria-hidden="true" />
+          <span v-if="!collapsed" class="flex-1 truncate">{{ item.name }}</span>
         </RouterLink>
       </div>
     </nav>
 
-    <!-- Feedback button -->
-    <div class="px-2 pb-2 shrink-0">
-      <button
-        @click="feedbackStore.open()"
-        :class="[
-          'w-full flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors text-gray-700 hover:text-gray-1000 hover:bg-gray-400',
-          collapsed ? 'justify-center' : '',
-        ]"
-        :title="collapsed ? t('app.sidebar.shareFeedback') : undefined"
-      >
-        <Icon icon="lucide:message-square-plus" class="w-4 h-4 shrink-0" />
-        <span :class="['text-xs font-medium transition-all duration-300', collapsed ? 'hidden' : '']">{{ t('app.sidebar.feedback') }}</span>
+    <div class="px-3 py-3 shrink-0">
+      <button type="button" :class="['tab w-full font-medium hover:bg-gray-400', collapsed ? 'justify-center' : 'px-4']" :aria-label="collapsed ? t('app.sidebar.shareFeedback') : undefined" :title="collapsed ? t('app.sidebar.shareFeedback') : undefined" @click="feedbackStore.open()">
+        <Icon icon="lucide:message-square-plus" class="w-5 h-5 shrink-0" aria-hidden="true" /><span v-if="!collapsed">{{ t('app.sidebar.feedback') }}</span>
       </button>
-    </div>
-
-    <!-- User profile (bottom) -->
-    <div
-      class="px-2 py-3 border-t border-gray-400 shrink-0 relative"
-      v-click-outside="() => (userMenuOpen = false)"
-    >
-      <!-- User menu dropdown (opens upward) -->
-      <Transition name="drop-up">
-        <div
-          v-if="userMenuOpen && !collapsed"
-          class="absolute bottom-full left-2 right-2 mb-1.5 bg-gray-200 border border-gray-500 rounded-xl shadow-2xl overflow-hidden z-50"
-          style="box-shadow: 0 -8px 32px rgba(0,0,0,0.5);"
-        >
-          <div class="px-1.5 py-1.5 space-y-0.5">
-            <RouterLink
-              :to="{ name: 'profile' }"
-              class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-gray-400 transition-colors text-gray-900 hover:text-gray-1000"
-              @click="userMenuOpen = false"
-            >
-              <Icon icon="lucide:user" class="w-3.5 h-3.5 shrink-0" />
-              <span class="text-xs font-medium">{{ t('app.userMenu.myProfile') }}</span>
-            </RouterLink>
-            <button
-              class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-red-900/30 transition-colors text-gray-900 hover:text-red-400 disabled:opacity-50"
-              :disabled="isLoggingOut"
-              @click="handleLogout"
-            >
-              <Icon v-if="!isLoggingOut" icon="lucide:log-out" class="w-3.5 h-3.5 shrink-0" />
-              <svg v-else class="animate-spin w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
-              </svg>
-              <span class="text-xs font-medium">{{ isLoggingOut ? t('app.userMenu.signingOut') : t('app.userMenu.signOut') }}</span>
-            </button>
-          </div>
-        </div>
-      </Transition>
-
-      <button
-        :class="[
-          'w-full flex items-center gap-2.5 rounded-lg px-2 py-2 hover:bg-gray-400 transition-colors group',
-          userMenuOpen ? 'bg-gray-400' : '',
-          collapsed ? 'justify-center' : '',
-        ]"
-        :title="collapsed ? `${authStore.getUser?.first_name} ${authStore.getUser?.last_name}` : undefined"
-        @click="userMenuOpen = !userMenuOpen"
-      >
-        <div class="w-7 h-7 rounded-full overflow-hidden shrink-0 flex items-center justify-center text-xs font-bold text-bg-100"
-          :class="authStore.getUser?.avatar ? '' : 'bg-green-700'"
-        >
-          <img
-            v-if="authStore.getUser?.avatar"
-            :src="authStore.getUser.avatar"
-            :alt="`${authStore.getUser.first_name} ${authStore.getUser.last_name}`"
-            class="w-full h-full object-cover"
-          />
-          <span v-else>
-            {{ (authStore.getUser?.first_name?.[0] ?? '').toUpperCase() }}{{ (authStore.getUser?.last_name?.[0] ?? '').toUpperCase() }}
-          </span>
-        </div>
-        <div
-          :class="['flex-1 min-w-0 text-left overflow-hidden transition-all duration-300', collapsed ? 'w-0 opacity-0' : 'w-auto opacity-100']"
-        >
-          <div class="text-sm font-medium text-gray-1000 truncate leading-tight capitalize">
-            {{ authStore.getUser?.first_name }} {{ authStore.getUser?.last_name }}
-          </div>
-        </div>
-        <Icon
-          v-if="!collapsed"
-          icon="lucide:more-horizontal"
-          class="w-4 h-4 text-gray-700 group-hover:text-gray-900 shrink-0 transition-colors"
-        />
+      <button type="button" :class="['tab w-full max-md:hidden! font-medium hover:bg-gray-400', collapsed ? 'justify-center' : 'px-4']" :aria-label="collapsed ? t('app.sidebar.expand') : undefined" :title="collapsed ? t('app.sidebar.expand') : undefined" @click="$emit('toggleCollapse')">
+        <Icon :icon="collapsed ? 'lucide:panel-left-open' : 'lucide:panel-left-close'" class="w-5 h-5 shrink-0" aria-hidden="true" /><span v-if="!collapsed">{{ t('app.sidebar.collapse') }}</span>
       </button>
     </div>
   </aside>
 </template>
 
 <style scoped>
+.tab { display: flex; align-items: center; gap: 12px; min-height: 44px; border-radius: var(--radius-full); font-size: 16px; color: var(--color-gray-1000); text-align: left; transition: background-color 0.15s; }
+
 /* Org dropdown (opens downward) */
 .drop-enter-active { transition: opacity 0.15s ease, transform 0.15s ease; }
 .drop-leave-active { transition: opacity 0.1s ease, transform 0.1s ease; }
 .drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-6px); }
-
-/* User menu (opens upward) */
-.drop-up-enter-active { transition: opacity 0.15s ease, transform 0.15s ease; }
-.drop-up-leave-active { transition: opacity 0.1s ease, transform 0.1s ease; }
-.drop-up-enter-from, .drop-up-leave-to { opacity: 0; transform: translateY(6px); }
 
 /* Create org modal */
 .modal-enter-active { transition: opacity 0.2s ease; }

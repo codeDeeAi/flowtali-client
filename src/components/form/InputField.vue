@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-1">
-    <label v-if="labelText" class="flex capitalize text-sm text-gray-700" :class="[
+    <label v-if="labelText" class="flex text-base font-semibold text-gray-1000" :class="[
       labelClass,
       {
         'label__color -': !error,
@@ -125,26 +125,15 @@ defineExpose({
 </script>
 <style scoped>
 .error__color {
-  color: #e4626f;
+  color: var(--color-late);
 }
 
 .label__color {
-  color: #616161;
+  color: var(--color-gray-700);
 }
-
-input {
-  border-color: #e3e3e3;
-}
-
 
 input.error {
-  border-color: #e4626f !important;
-}
-
-input:focus,
-input:focus-visible {
-  outline: none;
-  box-shadow: none;
+  border-color: var(--color-late) !important;
 }
 
 /* For Webkit Browsers (Chrome, Safari, Edge) */

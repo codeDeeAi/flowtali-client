@@ -16,7 +16,7 @@
   "numberAuto": "Erhält die Nummer {number}",
   "numberAutoShort": "Wird automatisch nummeriert",
   "from": "Von {name}",
-  "defaultsHint": "Logo, Bankdaten und Design kommen aus deinen",
+  "defaultsHint": "Logo, Bankdaten und Design kommen aus Ihren",
   "defaultsLink": "Dokument-Standards",
   "client": {
     "searchPh": "Kundenname — suchen oder neu eingeben",
@@ -26,7 +26,7 @@
     "saved": "Gespeicherter Kunde"
   },
   "items": {
-    "title": "Was stellst du in Rechnung?",
+    "title": "Was stellen Sie in Rechnung?",
     "forWhat": "Wofür wurde bezahlt?",
     "description": "Beschreibung",
     "descriptionPh": "Position {n}",
@@ -37,7 +37,7 @@
   },
   "invoice": {
     "title": "Neue Rechnung",
-    "subtitle": "Kunde, Positionen, Fälligkeit — alles andere aus deinen Standards.",
+    "subtitle": "Kunde, Positionen, Fälligkeit — alles andere aus Ihren Standards.",
     "billTo": "Rechnung an",
     "due": "Zahlbar",
     "dueOnReceipt": "Sofort",
@@ -98,5 +98,7 @@
     "filled": "Formular ausgefüllt — bitte vor dem Speichern prüfen.",
     "nothing": "Kein Kunde und keine Positionen erkannt. Füge Beträge hinzu.",
     "failed": "Die KI konnte das nicht lesen. Bitte erneut versuchen."
-  }
+  },
+  "preview": "Das sieht Ihr Kunde",
+  "design": "Vorlage wählen"
 }

@@ -7,7 +7,7 @@
 Flowtali helps freelancers, designers, developers, and small agencies create polished client-facing documents:
 
 - **Invoices**: Line items, taxes (flat or percent), multi-currency, payment links, stamps, PDF export
-- **Letterheads**: 5 professional templates (Classic, Modern, Minimal, Bold, Split Panel) with logo, signature, watermark, and accent colors
+- **Letterheads**: 8 designs (Classic, Modern, Minimal, Bold, Legal, Executive, Proposal, School) with logo, signature, watermark, and accent colors
 - **Client management**: Store client details, re-use across documents
 - **Team collaboration**: Invite members, assign roles and granular permissions
 - **Organization preferences**: Saved invoice profiles, bank accounts, payment links for quick-fill
@@ -24,7 +24,7 @@ Flowtali helps freelancers, designers, developers, and small agencies create pol
 
 ## Pricing
 
-- **Starter**: Free — 5 invoices + 3 letterheads/month, basic templates, Flowtali branding
+- **Starter**: Free for two months — 5 invoices + 3 letterheads/month, basic templates, Flowtali branding
 - **Pro**: $10/month (annual) — unlimited documents, all templates, custom branding, no Flowtali branding, priority support
 - **Business**: $23/month (annual) — everything in Pro + up to 5 team members, analytics, payment links
 

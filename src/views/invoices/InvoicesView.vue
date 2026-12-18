@@ -43,8 +43,6 @@ const statusClass: Record<string, string> = {
 }
 const statusLabel = (status: string) => t(`invoices.status.${status}`)
 
-const colorPalette = ['#60a5fa', '#a78bfa', '#f87171', '#4ade80', '#00c853', '#38bdf8', '#fb923c', '#34d399']
-const clientColor = (id: string) => colorPalette[id.charCodeAt(id.length - 1) % colorPalette.length]
 
 function initials(name: string | null) {
   return (name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
@@ -186,7 +184,7 @@ async function deleteSelected() {
         <p class="page-subtitle">{{ t('invoices.subtitle') }}</p>
       </div>
       <div class="flex items-center gap-2">
-        <button @click="router.push({ name: 'invoices.create' })" class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-lg transition-colors">
+        <button @click="router.push({ name: 'invoices.create' })" class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-full transition-colors">
           <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('invoices.new') }}
         </button>
       </div>
@@ -213,7 +211,7 @@ async function deleteSelected() {
     </div>
 
     <!-- Filter tabs (horizontally scrollable on mobile) -->
-    <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+    <div class="overflow-x-auto [scrollbar-width:none] -mx-4 px-4 sm:mx-0 sm:px-0">
       <div class="flex items-center gap-1 bg-gray-200 border border-gray-400 rounded-lg p-1 w-max sm:w-fit">
         <button
           v-for="f in filters" :key="f.key"
@@ -236,7 +234,7 @@ async function deleteSelected() {
             <button
               v-if="selectedIds.size > 0"
               @click="deleteSelected"
-              class="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-lg transition-colors"
+              class="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-full transition-colors"
             >
               <Icon icon="lucide:trash-2" class="w-3.5 h-3.5" />
               {{ t('invoices.deleteSelected', { count: selectedIds.size }) }}
@@ -276,7 +274,7 @@ async function deleteSelected() {
               <td class="font-mono text-xs text-gray-900">{{ inv.number }}</td>
               <td>
                 <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-bg-100 shrink-0" :style="{ backgroundColor: clientColor(inv.id) }">
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0">
                     {{ initials(inv.to_name) }}
                   </div>
                   <div>
@@ -293,28 +291,28 @@ async function deleteSelected() {
                 <div class="flex items-center gap-0.5">
                   <button
                     @click="router.push({ name: 'invoices.view', params: { id: inv.id } })"
-                    class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+                    class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
                     :title="t('invoices.actions.view')"
                   ><Icon icon="lucide:eye" class="w-3.5 h-3.5" /></button>
                   <button
                     @click="router.push({ name: 'invoices.edit', params: { id: inv.id } })"
-                    class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+                    class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
                     :title="t('invoices.actions.edit')"
                   ><Icon icon="lucide:pencil" class="w-3.5 h-3.5" /></button>
                   <button
                     @click="invoiceAgain(inv)"
-                    class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+                    class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
                     :title="t('delivery.actions.invoiceAgain')"
                   ><Icon icon="lucide:copy" class="w-3.5 h-3.5" /></button>
                   <button
                     v-if="inv.status !== 'paid'"
                     @click="markPaid(inv)"
-                    class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-green-400 hover:bg-gray-400 transition-colors"
+                    class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-green-400 hover:bg-gray-400 transition-colors"
                     :title="t('invoices.actions.markPaid')"
                   ><Icon icon="lucide:check-circle" class="w-3.5 h-3.5" /></button>
                   <button
                     @click="openDelete(inv)"
-                    class="w-7 h-7 flex items-center justify-center rounded-md text-gray-700 hover:text-red-400 hover:bg-gray-400 transition-colors"
+                    class="w-7 h-7 flex items-center justify-center rounded-full text-gray-700 hover:text-red-400 hover:bg-gray-400 transition-colors"
                     :title="t('invoices.actions.delete')"
                   ><Icon icon="lucide:trash-2" class="w-3.5 h-3.5" /></button>
                 </div>
@@ -336,12 +334,12 @@ async function deleteSelected() {
         >
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-bg-100 shrink-0" :style="{ backgroundColor: clientColor(inv.id) }">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold bg-gray-400 text-gray-1000 shrink-0">
                 {{ initials(inv.to_name) }}
               </div>
               <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-1000 truncate">{{ inv.to_name || '—' }}</div>
-                <div class="text-xs text-gray-700">{{ inv.number }} · {{ fmtDate(inv.issue_date) }}</div>
+                <div class="text-xs text-gray-700">{{ inv.number }}, {{ fmtDate(inv.issue_date) }}</div>
               </div>
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
@@ -353,13 +351,13 @@ async function deleteSelected() {
           <div class="flex items-center gap-2 mt-2.5 pt-2.5 border-t border-gray-400/50" @click.stop>
             <button
               @click="router.push({ name: 'invoices.edit', params: { id: inv.id } })"
-              class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400/60 hover:bg-gray-400 px-3 py-1.5 rounded-lg transition-colors flex-1 justify-center"
+              class="flex items-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 bg-gray-400/60 hover:bg-gray-400 px-3 py-1.5 rounded-full transition-colors flex-1 justify-center"
             >
               <Icon icon="lucide:pencil" class="w-3.5 h-3.5" /> {{ t('invoices.actions.edit') }}
             </button>
             <button
               @click="invoiceAgain(inv)"
-              class="flex items-center justify-center text-xs text-gray-900 hover:text-gray-1000 bg-gray-400/60 hover:bg-gray-400 px-3 py-1.5 rounded-lg transition-colors"
+              class="flex items-center justify-center text-xs text-gray-900 hover:text-gray-1000 bg-gray-400/60 hover:bg-gray-400 px-3 py-1.5 rounded-full transition-colors"
               :title="t('delivery.actions.invoiceAgain')"
               :aria-label="t('delivery.actions.invoiceAgain')"
             >
@@ -368,13 +366,13 @@ async function deleteSelected() {
             <button
               v-if="inv.status !== 'paid'"
               @click="markPaid(inv)"
-              class="flex items-center gap-1.5 text-xs text-green-400 hover:text-green-300 bg-green-500/10 hover:bg-green-500/15 px-3 py-1.5 rounded-lg transition-colors flex-1 justify-center"
+              class="flex items-center gap-1.5 text-xs text-green-400 hover:text-green-300 bg-green-500/10 hover:bg-green-500/15 px-3 py-1.5 rounded-full transition-colors flex-1 justify-center"
             >
               <Icon icon="lucide:check-circle" class="w-3.5 h-3.5" /> {{ t('invoices.actions.markPaidShort') }}
             </button>
             <button
               @click="openDelete(inv)"
-              class="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-lg transition-colors"
+              class="flex items-center gap-1.5 text-xs text-red-400 hover:text-red-400 bg-red-500/10 hover:bg-red-500/15 px-3 py-1.5 rounded-full transition-colors"
             >
               <Icon icon="lucide:trash-2" class="w-3.5 h-3.5" />
             </button>
@@ -394,7 +392,7 @@ async function deleteSelected() {
   <!-- Delete confirm -->
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="showDeleteConfirm && deleteTarget" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
+      <div v-if="showDeleteConfirm && deleteTarget" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" @click.self="showDeleteConfirm = false">
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
@@ -406,8 +404,8 @@ async function deleteSelected() {
             </div>
           </div>
           <div class="flex justify-end gap-2">
-            <button @click="showDeleteConfirm = false" :disabled="isDeleting" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors disabled:opacity-50">{{ t('invoices.deleteModal.cancel') }}</button>
-            <button @click="handleDelete" :disabled="isDeleting" class="px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5">
+            <button @click="showDeleteConfirm = false" :disabled="isDeleting" class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors disabled:opacity-50">{{ t('invoices.deleteModal.cancel') }}</button>
+            <button @click="handleDelete" :disabled="isDeleting" class="px-4 py-2 text-xs font-semibold text-white bg-red-500 hover:bg-red-600 rounded-full transition-colors disabled:opacity-50 flex items-center gap-1.5">
               <Icon v-if="isDeleting" icon="lucide:loader-2" class="w-3 h-3 animate-spin" />
               {{ t('invoices.deleteModal.confirm') }}
             </button>

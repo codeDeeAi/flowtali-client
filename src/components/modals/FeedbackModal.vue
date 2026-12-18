@@ -82,7 +82,7 @@ function close() {
         @click.self="close"
       >
         <!-- Backdrop -->
-        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm sm:hidden" @click="close" />
+        <div class="absolute inset-0 bg-black/50 sm:hidden" @click="close" />
 
         <!-- Panel -->
         <div class="relative w-full sm:w-[400px] bg-gray-200 border border-gray-500 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden feedback-panel">
@@ -120,7 +120,7 @@ function close() {
 
             <!-- Type selector -->
             <div>
-              <p class="text-xs font-medium text-gray-700 uppercase tracking-wider mb-2.5">{{ t('feedback.typeLabel') }}</p>
+              <p class="text-xs font-medium text-gray-700 mb-2.5">{{ t('feedback.typeLabel') }}</p>
               <div class="grid grid-cols-2 gap-2">
                 <button
                   v-for="ft in types" :key="ft.id"
@@ -133,7 +133,7 @@ function close() {
                   <Icon :icon="ft.icon" class="w-3.5 h-3.5 shrink-0" :class="selectedType === ft.id ? 'text-green-700' : ''" />
                   <div>
                     <div class="text-xs font-medium leading-none">{{ t('feedback.types.' + ft.id + '.label') }}</div>
-                    <div class="text-[10px] text-gray-700 mt-0.5 leading-none">{{ t('feedback.types.' + ft.id + '.desc') }}</div>
+                    <div class="text-xs text-gray-700 mt-0.5 leading-none">{{ t('feedback.types.' + ft.id + '.desc') }}</div>
                   </div>
                 </button>
               </div>
@@ -141,8 +141,8 @@ function close() {
 
             <!-- Rating -->
             <div>
-              <p class="text-xs font-medium text-gray-700 uppercase tracking-wider mb-2.5">
-                {{ t('feedback.rating.label') }} <span class="normal-case text-gray-700/60">{{ t('feedback.rating.optional') }}</span>
+              <p class="text-xs font-medium text-gray-700 mb-2.5">
+                {{ t('feedback.rating.label') }} <span class="normal-case text-gray-700">{{ t('feedback.rating.optional') }}</span>
               </p>
               <div class="flex items-center gap-2">
                 <button
@@ -159,7 +159,7 @@ function close() {
 
             <!-- Message -->
             <div>
-              <p class="text-xs font-medium text-gray-700 uppercase tracking-wider mb-2">{{ t('feedback.messageLabel') }}</p>
+              <p class="text-xs font-medium text-gray-700 mb-2">{{ t('feedback.messageLabel') }}</p>
               <textarea
                 v-model="message"
                 rows="4"
@@ -169,7 +169,7 @@ function close() {
               />
               <div class="flex justify-between mt-1">
                 <span v-if="error" class="text-xs text-red-400">{{ error }}</span>
-                <span class="text-[10px] text-gray-700/50 ml-auto">{{ message.length }}/2000</span>
+                <span class="text-xs text-gray-700 ml-auto">{{ message.length }}/2000</span>
               </div>
             </div>
 

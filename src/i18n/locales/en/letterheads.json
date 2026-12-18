@@ -33,7 +33,7 @@
   "card": {
     "view": "View",
     "startFromTemplate": "Start from a template",
-    "usesAndLastUsed": "{uses} uses · Last used {lastUsed}"
+    "usesAndLastUsed": "{uses} uses, Last used {lastUsed}"
   },
   "table": {
     "name": "Name",

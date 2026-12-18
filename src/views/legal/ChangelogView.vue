@@ -214,7 +214,7 @@ const typeConfig: Record<ChangeType, { label: string; classes: string }> = {
           <!-- Changes -->
           <div class="space-y-3">
             <div v-for="(change, i) in release.changes" :key="i" class="flex items-start gap-3">
-              <span class="mt-0.5 shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded border"
+              <span class="mt-0.5 shrink-0 text-xs font-semibold px-1.5 py-0.5 rounded border"
                 :class="typeConfig[change.type].classes">
                 {{ t('changelog.types.' + change.type) }}
               </span>
@@ -232,7 +232,7 @@ const typeConfig: Record<ChangeType, { label: string; classes: string }> = {
         <router-link :to="{ name: 'terms' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.termsOfService') }}</router-link>
         <router-link :to="{ name: 'contact' }" class="hover:text-gray-1000 transition-colors">{{ t('legal.contact') }}</router-link>
       </div>
-      <p class="text-xs text-gray-700/50 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
+      <p class="text-xs text-gray-700 mt-4">{{ t('legal.copyright', { year: new Date().getFullYear() }) }}</p>
     </footer>
   </div>
 </template>

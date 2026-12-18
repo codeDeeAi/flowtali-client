@@ -1,54 +1,43 @@
 {
-  "greeting": {
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+  "newInvoice": "New invoice",
+  "headline": {
+    "owed": "{amount} is still on its way to you",
+    "clear": "Every invoice you sent is paid",
+    "first": "Send your first invoice",
+    "plain": "{org}"
   },
-  "defaultName": "there",
-  "defaultOrg": "your organization",
-  "subtitle": "Here's what's happening with {org} today",
-  "newInvoice": "New Invoice",
-  "stats": {
-    "totalRevenue": "Total Revenue",
-    "outstanding": "Outstanding",
-    "invoicesSent": "Invoices Sent",
-    "collectionRate": "Collection Rate",
-    "receiptsIssued": "Receipts Issued"
+  "today": "As of {date}, for invoices in {currency}.",
+  "currency": "Currency",
+  "loading": "Loading your totals",
+  "failed": "Your totals could not be loaded.",
+  "retry": "Try again",
+  "money": {
+    "title": "Money this month and still owed",
+    "paid": "Paid in {month}",
+    "waiting": "Waiting",
+    "overdue": "Overdue",
+    "invoices": "{n} invoice | {n} invoices"
   },
-  "quickActions": {
-    "title": "Quick Actions",
-    "createInvoice": "Create Invoice",
-    "createReceipt": "Create Receipt",
-    "createLetterhead": "Create Letterhead",
-    "addClient": "Add Client",
-    "inviteMember": "Invite Member"
+  "chart": {
+    "best": "{month} was your best month of the last six",
+    "bestNow": "{month} is your best month of the last six",
+    "none": "Money received will show here",
+    "received": "{amount} received"
   },
-  "planUsage": {
-    "title": "Plan Usage",
-    "invoicesPerMo": "Invoices/mo",
-    "receiptsPerMo": "Receipts/mo",
-    "letterheadsPerMo": "Letterheads/mo",
-    "projects": "Projects",
-    "teamMembers": "Team Members",
-    "upgrade": "Upgrade Plan",
-    "manage": "Manage Plan"
+  "chase": {
+    "title": "One client needs a nudge | {n} invoices need a nudge",
+    "late": "{number} is {n} day late | {number} is {n} days late",
+    "overdue": "{number} is overdue",
+    "last": "Last reminder sent {date}",
+    "send": "Send a reminder",
+    "sent": "Reminder sent",
+    "failed": "That invoice could not be opened. Try again."
   },
-  "revenue": {
-    "title": "Revenue Overview",
-    "subtitle": "Invoice payments received",
-    "noData": "No revenue data yet"
-  },
-  "statusChart": {
-    "title": "Invoice Status",
-    "thisMonth": "This month",
-    "total": "total"
-  },
-  "recentInvoices": {
-    "title": "Recent Invoices",
-    "empty": "No invoices yet"
-  },
-  "recentReceipts": {
-    "title": "Recent Receipts",
-    "empty": "No receipts yet"
+  "latest": {
+    "title": "Latest documents",
+    "all": "See all invoices",
+    "document": "Document",
+    "empty": "Invoices and receipts you make will show here.",
+    "failed": "Your documents could not be loaded. Reload the page to try again."
   }
 }

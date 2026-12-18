@@ -133,7 +133,7 @@ onMounted(load)
         <span class="font-normal text-gray-700">{{ t('ai.settings.titleTag') }}</span>
       </h2>
     </div>
-    <p class="text-[12px] text-gray-800 mb-4">{{ t('ai.settings.subtitle') }}</p>
+    <p class="text-xs text-gray-800 mb-4">{{ t('ai.settings.subtitle') }}</p>
 
     <!-- Loading skeleton -->
     <div v-if="loading" class="bg-gray-200 border border-gray-400 rounded-2xl p-5 space-y-3">
@@ -149,9 +149,9 @@ onMounted(load)
     <!-- Failed to load provider catalog -->
     <div v-else-if="loadError" class="bg-gray-200 border border-gray-400 rounded-2xl p-6 text-center">
       <Icon icon="lucide:wifi-off" class="w-6 h-6 text-gray-700 mx-auto mb-2" />
-      <p class="text-[13px] text-gray-1000 font-medium">{{ t('ai.settings.loadError') }}</p>
+      <p class="text-xs text-gray-1000 font-medium">{{ t('ai.settings.loadError') }}</p>
       <p class="text-[11.5px] text-gray-700 mt-1">{{ t('ai.settings.loadErrorHint') }}</p>
-      <button type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-[12px] px-4 py-1.5 mt-4" @click="load">
+      <button type="button" class="btn-ghost inline-flex items-center justify-center gap-1.5 text-xs px-4 py-1.5 mt-4" @click="load">
         <Icon icon="lucide:refresh-cw" class="w-3.5 h-3.5" />
         {{ t('ai.settings.retry') }}
       </button>
@@ -175,21 +175,21 @@ onMounted(load)
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-[13px] font-medium text-gray-1000">{{ providerMeta?.label }}</span>
-                <span class="inline-flex items-center gap-1 text-[10px] text-green-800 bg-green-700/10 px-1.5 py-0.5 rounded-full">
+                <span class="text-xs font-medium text-gray-1000">{{ providerMeta?.label }}</span>
+                <span class="inline-flex items-center gap-1 text-xs text-green-800 bg-green-700/10 px-1.5 py-0.5 rounded-full">
                   <span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>{{ t('ai.settings.active') }}
                 </span>
               </div>
-              <div class="text-[11px] text-gray-700 mt-0.5 truncate">
-                {{ credential!.model || providerMeta?.default_model }} · {{ t('ai.settings.key') }} ••••{{ credential!.key_last_four }}
+              <div class="text-xs text-gray-700 mt-0.5 truncate">
+                {{ credential!.model || providerMeta?.default_model }}, {{ t('ai.settings.key') }} ••••{{ credential!.key_last_four }}
               </div>
             </div>
           </div>
           <div class="flex items-center gap-2 flex-shrink-0">
-            <button type="button" class="btn-ghost text-[12px] px-3 py-1.5" @click="showForm = true">
+            <button type="button" class="btn-ghost text-xs px-3 py-1.5" @click="showForm = true">
               {{ t('ai.settings.replace') }}
             </button>
-            <button type="button" class="btn-error text-[12px] px-3 py-1.5" @click="disconnect">
+            <button type="button" class="btn-error text-xs px-3 py-1.5" @click="disconnect">
               {{ t('ai.settings.disconnect') }}
             </button>
           </div>
@@ -213,7 +213,7 @@ onMounted(load)
               @click="provider = p.id; onProviderChange()"
             >
               <Icon :icon="providerIcon(p.id)" class="w-5 h-5" :class="provider === p.id ? 'text-green-700' : 'text-gray-900'" />
-              <span class="text-[11px] font-medium" :class="provider === p.id ? 'text-gray-1000' : 'text-gray-800'">{{ p.label }}</span>
+              <span class="text-xs font-medium" :class="provider === p.id ? 'text-gray-1000' : 'text-gray-800'">{{ p.label }}</span>
             </button>
           </div>
         </div>
@@ -247,7 +247,7 @@ onMounted(load)
             class="w-full flex items-center justify-between px-3.5 py-2.5 text-left"
             @click="showGuide = !showGuide"
           >
-            <span class="flex items-center gap-2 text-[12px] font-medium text-gray-1000">
+            <span class="flex items-center gap-2 text-xs font-medium text-gray-1000">
               <Icon icon="lucide:key-round" class="w-3.5 h-3.5 text-green-700" />
               {{ t('ai.settings.guideTitle', { provider: providerMeta?.label }) }}
             </span>
@@ -256,7 +256,7 @@ onMounted(load)
           <div v-if="showGuide" class="px-3.5 pb-3.5">
             <ol class="space-y-2">
               <li v-for="(step, i) in guideSteps" :key="i" class="flex gap-2.5 text-[11.5px] text-gray-900 leading-relaxed">
-                <span class="flex-shrink-0 w-4 h-4 rounded-full bg-gray-300 text-gray-1000 text-[9px] font-semibold flex items-center justify-center mt-0.5">{{ i + 1 }}</span>
+                <span class="flex-shrink-0 w-4 h-4 rounded-full bg-gray-300 text-gray-1000 text-xs font-semibold flex items-center justify-center mt-0.5">{{ i + 1 }}</span>
                 <span>{{ rt(step as string) }}</span>
               </li>
             </ol>
@@ -264,7 +264,7 @@ onMounted(load)
               :href="providerMeta?.console_url"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 mt-3 text-[12px] text-green-700 hover:underline"
+              class="inline-flex items-center gap-1.5 mt-3 text-xs text-green-700 hover:underline"
             >
               <Icon icon="lucide:external-link" class="w-3.5 h-3.5" />
               {{ t('ai.settings.openConsole', { provider: providerMeta?.label }) }}
@@ -274,7 +274,7 @@ onMounted(load)
 
         <!-- Actions -->
         <div class="flex items-center gap-2 pt-1">
-          <button type="button" class="btn-primary inline-flex items-center justify-center gap-1.5 text-[13px] px-4 py-2" :disabled="saving" @click="save">
+          <button type="button" class="btn-primary inline-flex items-center justify-center gap-1.5 text-xs px-4 py-2" :disabled="saving" @click="save">
             <Icon v-if="saving" icon="lucide:loader-2" class="w-3.5 h-3.5 animate-spin" />
             <Icon v-else icon="lucide:check" class="w-3.5 h-3.5" />
             {{ saving ? t('ai.settings.validating') : t('ai.settings.saveKey') }}
@@ -282,7 +282,7 @@ onMounted(load)
           <button
             v-if="isConnected"
             type="button"
-            class="btn-ghost text-[13px] px-4 py-2"
+            class="btn-ghost text-xs px-4 py-2"
             @click="showForm = false; apiKey = ''"
           >
             {{ t('ai.settings.cancel') }}

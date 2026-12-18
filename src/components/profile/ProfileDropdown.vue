@@ -5,11 +5,17 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
 import { AuthService } from '@/services/auth.service'
+import { useThemeStore, type ThemeChoice } from '@/stores/theme'
+import SegmentedChoice from '@/components/ui/SegmentedChoice.vue'
 import { ProfileService, type IUserProfile } from '@/services/profile.service'
 
 const router    = useRouter()
 const { t }     = useI18n()
 const authStore = useAuthStore()
+
+const theme = useThemeStore()
+const themeChoice = computed({ get: () => theme.choice, set: (c: ThemeChoice) => theme.setTheme(c) })
+const themeOptions = computed(() => (['light', 'dark', 'system'] as const).map(value => ({ value, label: t(`app.theme.${value}`) })))
 
 const open        = ref(false)
 const profile     = ref<IUserProfile | null>(null)
@@ -67,19 +73,19 @@ onUnmounted(() => document.removeEventListener('mousedown', onOutsideClick))
   <div ref="containerRef" class="relative">
     <!-- Avatar button -->
     <button
-      class="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-gray-400 transition-colors"
+      class="flex items-center gap-2 rounded-full px-1.5 min-h-11 hover:bg-gray-400 transition-colors"
       @click="toggle"
       :aria-label="t('app.header.profileMenu')"
     >
       <!-- Avatar photo or initials -->
-      <div class="w-7 h-7 rounded-full overflow-hidden shrink-0 bg-green-700/20 flex items-center justify-center">
+      <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 bg-green-700 flex items-center justify-center">
         <img
           v-if="profile?.avatar"
           :src="profile.avatar"
           :alt="displayName"
           class="w-full h-full object-cover"
         />
-        <span v-else class="text-[11px] font-bold text-green-700 leading-none">{{ initials }}</span>
+        <span v-else class="text-xs font-bold text-bg-100 leading-none">{{ initials }}</span>
       </div>
       <!-- Name (desktop only) -->
       <span class="hidden md:block text-sm text-gray-900 max-w-[120px] truncate">{{ displayName }}</span>
@@ -97,23 +103,23 @@ onUnmounted(() => document.removeEventListener('mousedown', onOutsideClick))
     >
       <div
         v-if="open"
-        class="absolute right-0 top-full mt-2 w-56 bg-gray-200 border border-gray-400 rounded-xl shadow-2xl z-50 overflow-hidden origin-top-right"
+        class="absolute right-0 top-full mt-2 w-72 bg-gray-100 border border-gray-400 rounded-md shadow-popover z-50 overflow-hidden origin-top-right"
       >
         <!-- Profile header -->
         <div class="px-4 py-3 border-b border-gray-400">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-green-700/20 flex items-center justify-center">
+            <div class="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-green-700 flex items-center justify-center">
               <img
                 v-if="profile?.avatar"
                 :src="profile.avatar"
                 :alt="displayName"
                 class="w-full h-full object-cover"
               />
-              <span v-else class="text-sm font-bold text-green-700 leading-none">{{ initials }}</span>
+              <span v-else class="text-sm font-bold text-bg-100 leading-none">{{ initials }}</span>
             </div>
             <div class="min-w-0">
               <div class="text-sm font-semibold text-gray-1000 truncate">{{ displayName }}</div>
-              <div class="text-[11px] text-gray-700 truncate">{{ profile?.email ?? '' }}</div>
+              <div class="text-xs text-gray-700 truncate">{{ profile?.email ?? '' }}</div>
             </div>
           </div>
         </div>
@@ -122,7 +128,7 @@ onUnmounted(() => document.removeEventListener('mousedown', onOutsideClick))
         <div class="py-1">
           <RouterLink
             :to="{ name: 'profile' }"
-            class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+            class="flex items-center gap-2.5 px-4 min-h-11 text-base text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
             @click="open = false"
           >
             <Icon icon="lucide:user" class="w-4 h-4 shrink-0" />
@@ -131,7 +137,7 @@ onUnmounted(() => document.removeEventListener('mousedown', onOutsideClick))
 
           <RouterLink
             :to="{ name: 'settings' }"
-            class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+            class="flex items-center gap-2.5 px-4 min-h-11 text-base text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
             @click="open = false"
           >
             <Icon icon="lucide:settings" class="w-4 h-4 shrink-0" />
@@ -139,9 +145,14 @@ onUnmounted(() => document.removeEventListener('mousedown', onOutsideClick))
           </RouterLink>
         </div>
 
+        <div class="px-4 pb-3">
+          <p class="mb-1.5 text-sm text-gray-700">{{ t('app.theme.label') }}</p>
+          <SegmentedChoice v-model="themeChoice" :options="themeOptions" :label="t('app.theme.label')" />
+        </div>
+
         <div class="border-t border-gray-400 py-1">
           <button
-            class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+            class="w-full flex items-center gap-2.5 px-4 min-h-11 text-base text-red-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
             :disabled="isLoggingOut"
             @click="logout"
           >

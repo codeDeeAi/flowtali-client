@@ -1,50 +1,44 @@
 {
   "title": "Analytika",
-  "subtitle": "Přehledy tržeb a výkonnostní metriky",
-  "periods": {
-    "30d": "Posledních 30 dní",
-    "3m": "Poslední 3 měsíce",
-    "12m": "Posledních 12 měsíců",
-    "all": "Celé období"
-  },
   "upgrade": {
     "title": "Analytika vyžaduje Business",
     "desc": "Grafy tržeb, rozpady podle klientů, analýzy faktur a výkonnostní metriky jsou dostupné v plánu Business.",
     "cta": "Upgradovat na Business"
   },
-  "kpi": {
-    "totalRevenue": "Celkové tržby",
-    "avgInvoiceValue": "Prům. hodnota faktury",
-    "collectionRate": "Míra inkasa",
-    "avgDaysToPay": "Prům. dnů do zaplacení",
-    "vsLastPeriod": "vs. minulé období",
-    "daysValue": "{n} d"
+  "periods": {
+    "6m": "6 měsíců",
+    "12m": "12 měsíců"
   },
-  "revenueTrend": {
-    "title": "Vývoj tržeb",
-    "subtitle": "Měsíčně fakturováno vs. inkasováno",
-    "billed": "Fakturováno",
-    "collected": "Inkasováno"
+  "headline": {
+    "6": "Za šest měsíců jste přijali {amount}",
+    "12": "Za rok jste přijali {amount}"
   },
-  "topClients": {
-    "title": "Nejlepší klienti",
-    "subtitle": "Podle tržeb v tomto období",
-    "empty": "V tomto období žádné zaplacené faktury"
+  "summary": "{from} až {to}, faktury v měně {currency}. Vyfakturovali jste {billed}.",
+  "pace": "Klienti platí průměrně za {n} dní a zaplaceno je {rate} % faktur. | Klienti platí průměrně za {n} den a zaplaceno je {rate} % faktur. | Klienti platí průměrně za {n} dny a zaplaceno je {rate} % faktur. | Klienti platí průměrně za {n} dní a zaplaceno je {rate} % faktur.",
+  "billed": "Fakturováno",
+  "collected": "Přijato",
+  "billedAndCollected": "Fakturováno a přijato",
+  "showFigures": "Zobrazit čísla",
+  "hideFigures": "Skrýt čísla",
+  "month": "Měsíc",
+  "topClients": "Kdo vám zaplatil nejvíc",
+  "noClients": "V tomto období žádné platby.",
+  "everyoneElse": "Všichni ostatní",
+  "paidYou": "Zaplaceno",
+  "share": "Podíl",
+  "invoicesSent": "Odeslané faktury",
+  "receiptsIssued": "Vystavené účtenky",
+  "days": {
+    "best": "Nejvíc peněz přichází: {day}",
+    "title": "Dny, kdy přišly peníze",
+    "hint": "Každý čtverec je den. Čím sytější barva, tím víc jste přijali.",
+    "received": "Přijato {amount}",
+    "nothing": "Nic nepřišlo"
   },
-  "invoiceVolume": {
-    "title": "Měsíční objem faktur",
-    "subtitle": "Počet vystavených faktur za měsíc"
-  },
-  "receipts": {
-    "title": "Účtenky",
-    "subtitle": "Účtenky vystavené v tomto období",
-    "total": "Účtenky celkem",
-    "finalized": "Dokončeno",
-    "drafts": "Koncepty",
-    "void": "Neplatné",
-    "volumeTitle": "Měsíční objem účtenek",
-    "volumeSubtitle": "Počet vystavených účtenek za měsíc",
-    "volumeEmpty": "V tomto období nebyly vystaveny žádné účtenky"
-  },
-  "noData": "Nejsou k dispozici žádná analytická data."
+  "currency": "Měna",
+  "period": "Období",
+  "loading": "Načítání čísel",
+  "failed": "Čísla se nepodařilo načíst.",
+  "retry": "Zkusit znovu",
+  "empty": "V tomto období nebylo nic fakturováno ani zaplaceno. Pošlete fakturu a uvidíte zde první čísla."
 }

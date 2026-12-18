@@ -54,7 +54,7 @@ const go = (page: number) => {
       <button
         @click="go(modelValue - 1)"
         :disabled="modelValue === 1"
-        class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-lg border border-gray-500 bg-gray-200 text-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:enabled:border-gray-500 hover:enabled:text-gray-1000"
+        class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-full border border-gray-500 bg-gray-200 text-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:enabled:border-gray-500 hover:enabled:text-gray-1000"
       >
         <Icon icon="lucide:chevron-left" class="w-3.5 h-3.5" />
       </button>
@@ -81,7 +81,7 @@ const go = (page: number) => {
       <button
         @click="go(modelValue + 1)"
         :disabled="modelValue === totalPages"
-        class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-lg border border-gray-500 bg-gray-200 text-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:enabled:border-gray-500 hover:enabled:text-gray-1000"
+        class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-full border border-gray-500 bg-gray-200 text-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:enabled:border-gray-500 hover:enabled:text-gray-1000"
       >
         <Icon icon="lucide:chevron-right" class="w-3.5 h-3.5" />
       </button>

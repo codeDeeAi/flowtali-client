@@ -75,8 +75,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div class="auth-card w-full max-w-md p-8 relative text-center">
+  <div class="desk min-h-[calc(100dvh-80px)] flex flex-col items-center justify-center px-4 pt-6 pb-16">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative text-center">
 
       <!-- Verifying spinner -->
       <div v-if="state === 'verifying'" class="py-8">
@@ -93,9 +93,9 @@ onMounted(() => {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Email verified!</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Email verified!</h2>
         <p class="text-gray-900 text-sm mb-6">Your email address has been verified. You can now sign in.</p>
-        <router-link :to="{ name: 'signin' }" class="btn-primary text-sm px-6 py-2.5 inline-block">
+        <router-link :to="{ name: 'signin' }" class="btn-primary">
           Sign in to Flowtali
         </router-link>
       </div>
@@ -107,20 +107,20 @@ onMounted(() => {
             <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Verification failed</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Verification failed</h2>
         <p class="text-gray-900 text-sm mb-6">{{ getError('general').value }}</p>
-        <button class="btn-primary text-sm px-6 py-2.5 mb-3" @click="state = 'resend'">
+        <button class="btn-primary mb-3" @click="state = 'resend'">
           Resend verification email
         </button>
         <br />
-        <router-link :to="{ name: 'signin' }" class="btn-ghost text-sm px-6 py-2.5">
+        <router-link :to="{ name: 'signin' }" class="btn-ghost">
           Back to sign in
         </router-link>
       </div>
 
       <!-- Resend form (no URL params or after error) -->
       <div v-else class="text-left">
-        <router-link :to="{ name: 'signin' }" class="flex items-center gap-2 text-gray-700 text-sm mb-7 hover:text-gray-1000">
+        <router-link :to="{ name: 'signin' }" class="flex items-center gap-2 text-gray-700 text-base mb-7 hover:text-gray-1000">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
@@ -128,8 +128,8 @@ onMounted(() => {
         </router-link>
 
         <div v-if="!resendSent">
-          <h1 class="font-sans text-3xl font-semibold text-gray-1000 mb-1">Verify your email</h1>
-          <p class="text-gray-700 text-sm mb-7">
+          <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-1">Verify your email</h1>
+          <p class="text-gray-700 text-base mb-7">
             Please click the verification link in your email. If you need a new one, enter your email below.
           </p>
 
@@ -139,13 +139,12 @@ onMounted(() => {
               label-text="Email address"
               type="email"
               :error="getError('resend_email').value || ''"
-              input-classes="px-2 py-2 text-sm transition-colors"
+              input-classes=""
               autocomplete="email"
               placeholder="you@example.com"
-              @keyup.enter="handleResend"
             />
             <button
-              class="btn-primary w-full py-3.5 text-sm"
+              class="btn-primary w-full "
               :disabled="getLoader('isResending')"
               @click="handleResend"
             >
@@ -167,11 +166,11 @@ onMounted(() => {
               <polyline points="22,6 12,13 2,6" />
             </svg>
           </div>
-          <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Email sent!</h2>
+          <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Email sent!</h2>
           <p class="text-gray-900 text-sm mb-6">
             If <span class="text-green-700">{{ resendEmail }}</span> is registered and unverified, a new verification link has been sent.
           </p>
-          <router-link :to="{ name: 'signin' }" class="btn-ghost text-sm px-6 py-2.5">
+          <router-link :to="{ name: 'signin' }" class="btn-ghost">
             Back to sign in
           </router-link>
         </div>

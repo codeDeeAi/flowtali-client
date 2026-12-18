@@ -96,9 +96,9 @@ const handleVerify = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div class="auth-card w-full max-w-md p-8 relative">
-      <router-link :to="{ name: 'signin' }" class="flex items-center gap-2 text-gray-700 text-sm mb-7 hover:text-gray-1000">
+  <div class="desk min-h-[calc(100dvh-80px)] flex flex-col items-center justify-center px-4 pt-6 pb-16">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative">
+      <router-link :to="{ name: 'signin' }" class="flex items-center gap-2 text-gray-700 text-base mb-7 hover:text-gray-1000">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
@@ -112,8 +112,8 @@ const handleVerify = async () => {
         </svg>
       </div>
 
-      <h1 class="font-sans text-3xl font-semibold text-gray-1000 mb-1">Two-factor verification</h1>
-      <p class="text-gray-700 text-sm mb-7">
+      <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-1">Two-factor verification</h1>
+      <p class="text-gray-700 text-base mb-7">
         Enter the 6-character code sent to
         <span v-if="email" class="text-gray-1000 font-medium">{{ email }}</span>
         <span v-else>your email address</span>.
@@ -129,15 +129,14 @@ const handleVerify = async () => {
           label-text="Verification code"
           type="text"
           :error="''"
-          input-classes="px-2 py-2 text-sm transition-colors tracking-widest font-mono text-center"
+          input-classes=" tracking-widest font-mono text-center"
           autocomplete="one-time-code"
           placeholder="A1B2C3"
           maxlength="6"
-          @keyup.enter="handleVerify"
         />
 
         <button
-          class="btn-primary w-full py-3.5 text-sm"
+          class="btn-primary w-full "
           :disabled="!canSubmit || getLoader('isVerifying')"
           @click="handleVerify"
         >

@@ -1,63 +1,27 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
+import { useI18n } from 'vue-i18n'
+import FlowtaliLogo from '@/components/ui/FlowtaliLogo.vue'
 
 const emit = defineEmits<{
   startTour: []
   skip: []
 }>()
+const { t } = useI18n()
 </script>
 
 <template>
   <Teleport to="body">
-    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
-      <div class="bg-gray-200 border border-gray-400 rounded-2xl p-8 w-full max-w-md shadow-2xl">
-
-        <!-- Icon -->
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-700 to-green-800 flex items-center justify-center mb-6 mx-auto">
-          <Icon icon="lucide:map" class="w-7 h-7 text-bg-100" />
-        </div>
-
-        <!-- Text -->
-        <div class="text-center mb-8">
-          <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Welcome to Flowtali!</h2>
-          <p class="text-gray-700 text-sm leading-relaxed">
-            We'll help you hit the ground running. Would you like a quick tour of the key features?
-          </p>
-        </div>
-
-        <!-- Highlights -->
-        <div class="grid grid-cols-3 gap-3 mb-8">
-          <div class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-gray-400/50">
-            <Icon icon="lucide:file-text" class="w-5 h-5 text-green-700" />
-            <span class="text-[11px] text-gray-700 text-center">Invoices</span>
-          </div>
-          <div class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-gray-400/50">
-            <Icon icon="lucide:users" class="w-5 h-5 text-green-700" />
-            <span class="text-[11px] text-gray-700 text-center">Clients</span>
-          </div>
-          <div class="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-gray-400/50">
-            <Icon icon="lucide:bar-chart-2" class="w-5 h-5 text-green-700" />
-            <span class="text-[11px] text-gray-700 text-center">Analytics</span>
+    <div class="fixed inset-0 bg-black/60 z-[200] flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="welcome-title" class="bg-gray-100 rounded-xl overflow-hidden w-full max-w-md shadow-popover">
+        <div class="desk h-36 grid place-items-center"><FlowtaliLogo variant="icon" :size="72" theme="on-desk" /></div>
+        <div class="p-8">
+          <h2 id="welcome-title" class="text-3xl font-extrabold tracking-tight">{{ t('app.welcome.title') }}</h2>
+          <p class="mt-2 text-lg leading-normal text-gray-700">{{ t('app.welcome.text') }}</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button type="button" class="btn-primary" @click="emit('startTour')">{{ t('app.welcome.start') }}</button>
+            <button type="button" class="btn-ghost" @click="emit('skip')">{{ t('app.welcome.skip') }}</button>
           </div>
         </div>
-
-        <!-- Actions -->
-        <div class="flex flex-col gap-2.5">
-          <button
-            class="w-full py-3 rounded-xl bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm transition-colors flex items-center justify-center gap-2"
-            @click="emit('startTour')"
-          >
-            <Icon icon="lucide:play" class="w-4 h-4" />
-            Take a tour
-          </button>
-          <button
-            class="w-full py-2.5 rounded-xl text-gray-700 hover:text-gray-1000 text-sm transition-colors"
-            @click="emit('skip')"
-          >
-            Skip for now
-          </button>
-        </div>
-
       </div>
     </div>
   </Teleport>

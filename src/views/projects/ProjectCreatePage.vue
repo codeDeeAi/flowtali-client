@@ -110,7 +110,7 @@ async function handleSubmit() {
 
         <!-- ── Core identity ─────────────────────────────────────── -->
         <div class="bg-gray-200 border border-gray-400 rounded-xl p-5 space-y-4">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-700">{{ t('projects.sections.identity') }}</h2>
+          <h2 class="text-xs font-semibold text-gray-700">{{ t('projects.sections.identity') }}</h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
@@ -146,7 +146,7 @@ async function handleSubmit() {
 
         <!-- ── Status & tracking ─────────────────────────────────── -->
         <div class="bg-gray-200 border border-gray-400 rounded-xl p-5 space-y-4">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-700">{{ t('projects.sections.status') }}</h2>
+          <h2 class="text-xs font-semibold text-gray-700">{{ t('projects.sections.status') }}</h2>
 
           <div>
             <label class="app-label mb-2">{{ t('projects.fields.initialStatus') }}</label>
@@ -163,7 +163,7 @@ async function handleSubmit() {
                 ]"
               >
                 <span :class="['text-xs font-semibold', form.status === s.value ? 'text-green-700' : s.color]">{{ s.label }}</span>
-                <span class="text-[10px] text-gray-700 mt-0.5 leading-tight">{{ s.desc }}</span>
+                <span class="text-xs text-gray-700 mt-0.5 leading-tight">{{ s.desc }}</span>
               </button>
             </div>
           </div>
@@ -182,7 +182,7 @@ async function handleSubmit() {
                 <Icon icon="lucide:hand" class="w-4 h-4 mt-0.5 shrink-0" :class="form.status_tracking === 'manual' ? 'text-green-700' : 'text-gray-700'" />
                 <div>
                   <div class="text-xs font-semibold" :class="form.status_tracking === 'manual' ? 'text-green-700' : 'text-gray-900'">{{ t('projects.tracking.manual') }}</div>
-                  <div class="text-[10px] text-gray-700 mt-0.5">{{ t('projects.tracking.manualDesc') }}</div>
+                  <div class="text-xs text-gray-700 mt-0.5">{{ t('projects.tracking.manualDesc') }}</div>
                 </div>
               </button>
               <button
@@ -196,7 +196,7 @@ async function handleSubmit() {
                 <Icon icon="lucide:zap" class="w-4 h-4 mt-0.5 shrink-0" :class="form.status_tracking === 'auto' ? 'text-green-700' : 'text-gray-700'" />
                 <div>
                   <div class="text-xs font-semibold" :class="form.status_tracking === 'auto' ? 'text-green-700' : 'text-gray-900'">{{ t('projects.tracking.auto') }}</div>
-                  <div class="text-[10px] text-gray-700 mt-0.5">{{ t('projects.tracking.autoDesc') }}</div>
+                  <div class="text-xs text-gray-700 mt-0.5">{{ t('projects.tracking.autoDesc') }}</div>
                 </div>
               </button>
             </div>
@@ -205,7 +205,7 @@ async function handleSubmit() {
 
         <!-- ── Financials & timeline ──────────────────────────────── -->
         <div class="bg-gray-200 border border-gray-400 rounded-xl p-5 space-y-4">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-700">{{ t('projects.sections.financials') }}</h2>
+          <h2 class="text-xs font-semibold text-gray-700">{{ t('projects.sections.financials') }}</h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -247,14 +247,14 @@ async function handleSubmit() {
           <button
             type="button"
             @click="router.push({ name: 'projects' })"
-            class="px-4 py-2 rounded-lg bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-sm transition-colors"
+            class="px-4 py-2 rounded-full bg-gray-400 hover:bg-gray-500 text-gray-900 hover:text-gray-1000 text-sm transition-colors"
           >
             {{ t('projects.cancel') }}
           </button>
           <button
             type="submit"
             :disabled="isSaving"
-            class="flex items-center gap-2 px-5 py-2 rounded-lg bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            class="flex items-center gap-2 px-5 py-2 rounded-full bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Icon v-if="isSaving" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
             {{ isSaving ? t('projects.creating') : t('projects.createProject') }}

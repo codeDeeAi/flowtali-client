@@ -94,26 +94,20 @@ defineExpose({
 </script>
 <style scoped>
 .error__color {
-  color: #e4626f;
+  color: var(--color-late);
 }
 
 .label__color {
-  color: #616161;
+  color: var(--color-gray-700);
 }
 
 textarea {
-  border-color: #e3e3e3;
+  border-color: var(--color-control);
 }
 
 
 textarea.error {
-  border-color: #e4626f;
-}
-
-textarea:focus,
-textarea:focus-visible {
-  outline: none;
-  box-shadow: none;
+  border-color: var(--color-late);
 }
 
 /* For Webkit Browsers (Chrome, Safari, Edge) */

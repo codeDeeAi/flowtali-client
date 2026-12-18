@@ -41,7 +41,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4">
+  <div class="min-h-screen bg-bg-200 flex flex-col items-center justify-center px-4">
     <div class="auth-card w-full max-w-md p-8 text-center">
 
       <div v-if="!error" class="py-8">
@@ -57,9 +57,9 @@ onMounted(async () => {
             <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Sign-in failed</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Sign-in failed</h2>
         <p class="text-gray-900 text-sm mb-6">{{ error }}</p>
-        <router-link :to="{ name: 'signin' }" class="btn-primary text-sm px-6 py-2.5 inline-block">
+        <router-link :to="{ name: 'signin' }" class="btn-primary">
           Try again
         </router-link>
       </div>

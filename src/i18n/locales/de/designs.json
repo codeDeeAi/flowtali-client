@@ -1,0 +1,35 @@
+{
+  "title": "Vorlage wählen",
+  "intro": "Jede Vorlage ist mit einem Beispiel gefüllt. Ihr Logo und Ihre Angaben ersetzen es.",
+  "larger": "Größer ansehen",
+  "back": "Zurück zum Dokument",
+  "colour": "Farbe",
+  "use": "{name} verwenden",
+  "ownFont": "Schrift der Vorlage",
+  "names": {
+    "classic": "Klassisch",
+    "modern": "Modern",
+    "minimal": "Minimal",
+    "bold": "Markant",
+    "executive": "Executive",
+    "trade": "Handwerk",
+    "till": "Kassenbon",
+    "book": "Quittungsblock",
+    "legal": "Kanzlei",
+    "proposal": "Angebot",
+    "school": "Schule"
+  },
+  "for": {
+    "classic": "Für jedes Unternehmen",
+    "modern": "Studios und Agenturen",
+    "minimal": "Fotografie, Beratung",
+    "bold": "Events und Catering",
+    "executive": "Recht und Beratung",
+    "trade": "Reparatur und Baustelle",
+    "till": "Läden und Gastronomie",
+    "book": "Bargeld und Überweisung",
+    "legal": "Kanzleien und förmliche Briefe",
+    "proposal": "Angebote und Pitches",
+    "school": "Mitteilungen mit Wappen"
+  }
+}

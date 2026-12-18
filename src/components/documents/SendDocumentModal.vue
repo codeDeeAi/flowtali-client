@@ -83,7 +83,7 @@ async function send() {
     <Transition name="modal">
       <div
         v-if="open"
-        class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
         @click.self="open = false"
       >
         <div class="bg-gray-200 border border-gray-400 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-5">
@@ -94,7 +94,7 @@ async function send() {
               </div>
               <div>
                 <h3 class="text-sm font-semibold text-gray-1000">{{ t(`delivery.${kind}.title`) }}</h3>
-                <p class="text-[11px] text-gray-700 font-mono">{{ doc.number }} · {{ amount }}</p>
+                <p class="text-xs text-gray-700 font-mono">{{ doc.number }}, {{ amount }}</p>
               </div>
             </div>
             <button @click="open = false" class="p-1 rounded hover:bg-gray-400 text-gray-700 transition-colors" :aria-label="t('delivery.cancel')">
@@ -104,19 +104,19 @@ async function send() {
 
           <div class="space-y-3">
             <label class="block space-y-1.5">
-              <span class="block text-[10px] uppercase tracking-wider text-gray-700">{{ t('delivery.to') }}</span>
+              <span class="block text-xs text-gray-700">{{ t('delivery.to') }}</span>
               <input v-model="to" type="email" class="app-inp w-full text-sm" :placeholder="t('delivery.toPh')" />
-              <span v-if="!doc.to_email" class="block text-[11px] text-amber-400">{{ t('delivery.noClientEmail') }}</span>
+              <span v-if="!doc.to_email" class="block text-xs text-amber-400">{{ t('delivery.noClientEmail') }}</span>
             </label>
             <label class="block space-y-1.5">
-              <span class="block text-[10px] uppercase tracking-wider text-gray-700">{{ t('delivery.subject') }}</span>
+              <span class="block text-xs text-gray-700">{{ t('delivery.subject') }}</span>
               <input v-model="subject" type="text" maxlength="200" class="app-inp w-full text-sm" />
             </label>
             <label class="block space-y-1.5">
-              <span class="block text-[10px] uppercase tracking-wider text-gray-700">{{ t('delivery.message') }}</span>
+              <span class="block text-xs text-gray-700">{{ t('delivery.message') }}</span>
               <textarea v-model="message" rows="7" maxlength="5000" class="app-inp w-full text-sm resize-none leading-relaxed" />
             </label>
-            <p class="flex items-start gap-1.5 text-[11px] text-gray-700">
+            <p class="flex items-start gap-1.5 text-xs text-gray-700">
               <Icon icon="lucide:link" class="w-3 h-3 mt-0.5 shrink-0" />
               {{ t(kind === 'receipt' ? 'delivery.linkNoteReceipt' : 'delivery.linkNoteInvoice') }}
             </p>
@@ -125,11 +125,11 @@ async function send() {
           <div class="flex justify-end gap-2">
             <button
               @click="open = false" :disabled="sending"
-              class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-lg transition-colors disabled:opacity-50"
+              class="px-4 py-2 text-xs font-medium text-gray-700 hover:text-gray-1000 bg-gray-400 hover:bg-gray-500 border border-gray-500 rounded-full transition-colors disabled:opacity-50"
             >{{ t('delivery.cancel') }}</button>
             <button
               @click="send" :disabled="sending"
-              class="px-4 py-2 text-xs font-semibold bg-green-700 hover:bg-green-800 text-bg-100 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5"
+              class="px-4 py-2 text-xs font-semibold bg-green-700 hover:bg-green-800 text-bg-100 rounded-full transition-colors disabled:opacity-50 flex items-center gap-1.5"
             >
               <Icon :icon="sending ? 'lucide:loader-2' : 'lucide:send'" :class="['w-3 h-3', sending && 'animate-spin']" />
               {{ t(`delivery.${kind}.action`) }}

@@ -8,6 +8,10 @@ import { useNotification } from '@/composables/notification.ts'
 import { usePermissions } from '@/composables/usePermissions'
 import { InvoiceService, InvoiceSharedLinksService, type IInvoiceDraftData, type RecurrenceFrequency } from '@/services/invoice.service'
 import { ClientService } from '@/services/client.service'
+import InvoiceDocument from '@/components/invoice/InvoiceDocument.vue'
+import QuickPreview from './QuickPreview.vue'
+import { DEFAULT_ACCENT } from './paper/designs'
+import type { IInvoice } from '@/services/invoice.service'
 import QuickClientPicker from './QuickClientPicker.vue'
 import QuickLineItems from './QuickLineItems.vue'
 import DescribeItBar from './DescribeItBar.vue'
@@ -40,6 +44,8 @@ const terms      = ref('Net 30')
 const applyTax   = ref(false)
 const notes      = ref('')
 const showNotes  = ref(false)
+const design     = ref('classic')
+const accent     = ref(DEFAULT_ACCENT)
 const repeat     = ref<RecurrenceFrequency | ''>('')
 const repeatSend = ref(false)
 const REPEAT_OPTIONS: RecurrenceFrequency[] = ['weekly', 'monthly', 'quarterly', 'yearly']
@@ -79,6 +85,8 @@ onMounted(async () => {
     if (d?.payment_terms && d.payment_terms in termDays) terms.value = d.payment_terms
     applyTax.value = !!defaultTax.value
     if (d?.notes) notes.value = d.notes
+    if (d?.theme) design.value = d.theme
+    if (d?.accent_color) accent.value = d.accent_color
   } catch {
     // Quick mode still works without defaults — the API fills them on save.
   } finally {
@@ -98,6 +106,32 @@ const sender = computed(() => {
   const org = draft.value?.organization
   const profile = org?.invoice_profiles.find(p => p.id === draft.value?.defaults?.profile_id)
   return profile?.name ?? org?.name ?? ''
+})
+
+// ─── Live document ───────────────────────────────────────────────────────────
+// Mirrors what the API fills in from Document defaults when it saves.
+const preview = computed<IInvoice>(() => {
+  const org = draft.value?.organization
+  const d = draft.value?.defaults
+  const from = org?.invoice_profiles.find(p => p.id === d?.profile_id)
+  const banks = (org?.bank_accounts ?? []).filter(b => d?.bank_account_ids?.includes(b.id))
+  const c = client.value
+  return {
+    id: '', number: draft.value?.next_number ?? '', status: 'draft', issue_date: issueDate.value, due_date: dueDate.value,
+    payment_terms: terms.value, currency: currency.value, po_number: null,
+    from_name: sender.value, from_tagline: from?.tagline ?? null, from_email: from?.email ?? null, from_phone: from?.phone ?? null,
+    from_website: from?.website ?? null, from_address: from?.address ?? null,
+    from_bank_name: null, from_bank_account_name: null, from_bank_account_number: null, from_bank_sort_code: null, from_bank_iban: null,
+    bank_accounts: banks as unknown as IInvoice['bank_accounts'], logo_url: d?.logo_url ?? from?.logo_url ?? null, payment_links: [],
+    to_name: c.name || null, to_company: c.company || null, to_email: c.email || null, to_phone: c.phone || null, to_address: c.address || null,
+    items: items.value.map(i => ({ description: i.description, qty: Number(i.qty) || 0, unit: '', rate: Number(i.rate) || 0 })),
+    taxes: applyTax.value && defaultTax.value ? [defaultTax.value] : [], discount_type: 'percent', discount: 0,
+    theme: design.value, accent_color: accent.value, font_family: d?.font_family ?? null, signature_url: d?.signature_url ?? null,
+    stamp_url: null, stamp: null, stamp_color: null, stamp_custom_text: null, show_watermark: false, watermark_text: null,
+    show_top_bar: false, show_logo: true, show_footer_line: false, show_notes: true, show_bank_details: banks.length > 0, show_flowtali_tag: false,
+    notes: notes.value || null, footer_text: d?.footer_text ?? null, uses: 0, last_used_at: null,
+    totals: { subtotal: subtotal.value, discount_amt: 0, taxes_total: taxAmt.value, total: total.value }, created_at: '', updated_at: '',
+  }
 })
 
 // ─── Save ─────────────────────────────────────────────────────────────────────
@@ -148,6 +182,8 @@ async function save(kind: 'draft' | 'link') {
       items:         toApiItems(items.value),
       taxes:         applyTax.value && defaultTax.value ? [defaultTax.value] : [],
       notes:         notes.value || null,
+      // Only what was really loaded or chosen; otherwise the API's defaults apply.
+      ...(draft.value ? { theme: design.value, accent_color: accent.value } : {}),
       ...(props.projectId ? { project_id: props.projectId } : {}),
     })
     const invoice = data.data
@@ -235,14 +271,15 @@ function openFull() {
 </script>
 
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-4 items-start">
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-10 gap-y-8 items-start">
+    <div class="space-y-8">
 
     <!-- ── Form ──────────────────────────────────────────────────────────── -->
-    <div class="bg-gray-200 border border-gray-400 rounded-xl p-4 md:p-5 space-y-6">
+    <div class="space-y-7">
       <DescribeItBar kind="invoice" @parsed="applyParsed" />
 
       <section class="space-y-2">
-        <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.invoice.billTo') }}</h3>
+        <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.invoice.billTo') }}</h3>
         <QuickClientPicker
           v-model="client"
           v-model:save-client="saveClient"
@@ -253,8 +290,8 @@ function openFull() {
 
       <section class="space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.items.title') }}</h3>
-          <select v-model="currency" class="app-select !w-auto shrink-0 text-xs py-1" :aria-label="t('quickCreate.currency')">
+          <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.items.title') }}</h3>
+          <select v-model="currency" class="app-select !w-auto shrink-0 " :aria-label="t('quickCreate.currency')">
             <option v-for="cur in QUICK_CURRENCIES" :key="cur.code" :value="cur.code">{{ cur.code }} ({{ cur.sym }})</option>
           </select>
         </div>
@@ -262,25 +299,25 @@ function openFull() {
       </section>
 
       <section class="space-y-2">
-        <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('quickCreate.invoice.due') }}</h3>
+        <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.invoice.due') }}</h3>
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="term in termOptions" :key="term" type="button"
             @click="terms = term"
-            :class="['text-xs px-3 py-1.5 rounded-md border transition-colors',
-              terms === term ? 'border-green-700 bg-green-700/10 text-gray-1000' : 'border-gray-500 text-gray-900 hover:border-gray-600']"
+            :class="['text-base min-h-11 px-4 rounded-full border font-semibold transition-colors',
+              terms === term ? 'border-green-700 bg-green-700 text-bg-100' : 'border-[var(--color-control)] text-gray-1000 hover:bg-gray-200']"
           >{{ termLabel(term) }}</button>
         </div>
-        <p class="text-[11px] text-gray-700">{{ t('quickCreate.invoice.dueOn', { date: fmtDate(dueDate) }) }}</p>
+        <p class="text-xs text-gray-700">{{ t('quickCreate.invoice.dueOn', { date: fmtDate(dueDate) }) }}</p>
       </section>
 
       <section class="space-y-2">
-        <h3 class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('recurring.action') }}</h3>
+        <h3 class="text-base font-bold text-gray-1000">{{ t('recurring.action') }}</h3>
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="f in (['', ...REPEAT_OPTIONS] as const)" :key="f || 'never'" type="button" @click="repeat = f"
-            :class="['text-xs px-3 py-1.5 rounded-md border transition-colors',
-              repeat === f ? 'border-green-700 bg-green-700/10 text-gray-1000' : 'border-gray-500 text-gray-900 hover:border-gray-600']"
+            :class="['text-base min-h-11 px-4 rounded-full border font-semibold transition-colors',
+              repeat === f ? 'border-green-700 bg-green-700 text-bg-100' : 'border-[var(--color-control)] text-gray-1000 hover:bg-gray-200']"
           >{{ f ? t(`recurring.freq.${f}`) : t('quickCreate.invoice.repeatNever') }}</button>
         </div>
         <label v-if="repeat" class="flex items-center gap-2 text-xs text-gray-900 cursor-pointer select-none">
@@ -292,35 +329,35 @@ function openFull() {
       <section class="space-y-2">
         <button
           type="button" @click="showNotes = !showNotes"
-          class="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-gray-700 hover:text-gray-1000"
+          class="min-h-11 flex items-center gap-2 text-base font-bold text-gray-1000"
         >
           <Icon :icon="showNotes ? 'lucide:chevron-down' : 'lucide:chevron-right'" class="w-3 h-3" />
           {{ t('quickCreate.notes') }}
-          <span v-if="!showNotes && notes" class="normal-case tracking-normal text-gray-700/70 truncate max-w-48">— {{ notes }}</span>
+          <span v-if="!showNotes && notes" class="normal-case tracking-normal text-gray-700 truncate max-w-48">— {{ notes }}</span>
         </button>
         <textarea v-if="showNotes" v-model="notes" rows="3" class="app-inp w-full text-sm resize-none" :placeholder="t('quickCreate.notesPh')" />
       </section>
     </div>
 
     <!-- ── Summary & actions ─────────────────────────────────────────────── -->
-    <aside class="bg-gray-200 border border-gray-400 rounded-xl p-4 md:p-5 space-y-4 lg:sticky lg:top-4">
-      <div class="space-y-1.5 text-sm">
+    <div class="space-y-5 pt-5 border-t-2 border-gray-1000">
+      <div class="space-y-2 text-base">
         <div class="flex justify-between text-gray-900">
-          <span>{{ t('quickCreate.subtotal') }}</span><span class="font-mono">{{ money(subtotal) }}</span>
+          <span>{{ t('quickCreate.subtotal') }}</span><span class="tabular-nums font-bold">{{ money(subtotal) }}</span>
         </div>
         <label v-if="defaultTax" class="flex justify-between items-center text-gray-900 cursor-pointer select-none">
           <span class="flex items-center gap-2">
             <input v-model="applyTax" type="checkbox" class="accent-green-700" />
             {{ defaultTax.label }} {{ defaultTax.type === 'percent' ? `${defaultTax.rate}%` : '' }}
           </span>
-          <span class="font-mono">{{ money(taxAmt) }}</span>
+          <span class="tabular-nums font-bold">{{ money(taxAmt) }}</span>
         </label>
-        <div class="flex justify-between text-gray-1000 font-semibold text-base pt-2 border-t border-gray-400">
-          <span>{{ t('quickCreate.total') }}</span><span class="font-mono">{{ money(total) }}</span>
+        <div class="flex justify-between text-gray-1000 font-extrabold text-2xl pt-1">
+          <span>{{ t('quickCreate.total') }}</span><span class="tabular-nums font-bold">{{ money(total) }}</span>
         </div>
       </div>
 
-      <div class="text-[11px] text-gray-700 space-y-1">
+      <div class="text-xs text-gray-700 space-y-1">
         <p class="flex items-center gap-1.5">
           <Icon icon="lucide:hash" class="w-3 h-3" />
           {{ draft?.next_number ? t('quickCreate.numberAuto', { number: draft.next_number }) : t('quickCreate.numberAutoShort') }}
@@ -339,25 +376,30 @@ function openFull() {
       <div class="space-y-2">
         <button
           type="button" @click="save('link')" :disabled="!!saving || loading"
-          class="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-sm px-3 py-2.5 rounded-lg transition-colors disabled:opacity-50"
+          class="btn-primary w-full"
         >
           <Icon :icon="saving === 'link' ? 'lucide:loader-2' : 'lucide:link'" :class="['w-4 h-4', saving === 'link' && 'animate-spin']" />
           {{ t('quickCreate.invoice.saveAndCopyLink') }}
         </button>
         <button
           type="button" @click="save('draft')" :disabled="!!saving || loading"
-          class="w-full flex items-center justify-center gap-2 bg-gray-400 hover:bg-gray-500 text-gray-1000 text-sm px-3 py-2 rounded-lg transition-colors disabled:opacity-50"
+          class="btn-ghost w-full"
         >
           <Icon :icon="saving === 'draft' ? 'lucide:loader-2' : 'lucide:save'" :class="['w-4 h-4', saving === 'draft' && 'animate-spin']" />
           {{ t('quickCreate.saveDraft') }}
         </button>
         <button
           type="button" @click="openFull"
-          class="w-full flex items-center justify-center gap-1.5 text-xs text-gray-900 hover:text-gray-1000 py-1.5"
+          class="w-full min-h-11 flex items-center justify-center gap-1.5 text-base font-semibold underline underline-offset-4"
         >
           {{ t('quickCreate.openFull') }} <Icon icon="lucide:arrow-right" class="w-3.5 h-3.5" />
         </button>
       </div>
-    </aside>
+    </div>
+    </div>
+
+    <QuickPreview v-model:design="design" v-model:accent="accent" kind="invoice" :brand-colours="draft?.organization?.brand_colors" can-restyle>
+      <InvoiceDocument :doc="preview" fit thumbnail />
+    </QuickPreview>
   </div>
 </template>

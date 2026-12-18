@@ -76,7 +76,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen grid-texture flex flex-col items-center justify-center px-4 py-16 pt-24">
+  <div class="min-h-screen bg-bg-200 flex flex-col items-center justify-center px-4 py-16 pt-24">
     <div class="auth-card w-full max-w-md p-8 relative text-center">
 
       <!-- Loading -->
