@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { DEFAULT_ACCENT, INVOICE_DESIGNS } from '@/components/documents/paper/designs'
+import { DEFAULT_ACCENT, SHARED_DESIGNS } from '@/components/documents/paper/designs'
 import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissions } from '@/composables/usePermissions'
 import { OrgPreferencesService } from '@/services/org-preferences.service'
@@ -523,7 +524,7 @@ async function deletePaymentLink(index: number) {
 // Applied to every new invoice/receipt so users don't re-pick sender, bank,
 // branding and terms each time.
 const MAX_DEFAULT_BANKS  = 3
-const defaultThemes      = INVOICE_DESIGNS
+const defaultThemes      = SHARED_DESIGNS
 const defaultTermOptions = ['Net 15', 'Net 30', 'Net 45', 'Net 60', 'Due on Receipt']
 const defaultsSaving     = ref(false)
 const defaultsForm       = ref({
@@ -756,10 +757,7 @@ onMounted(async () => {
 
             <div>
               <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.profile') }}</label>
-              <select v-model="defaultsForm.profile_id" class="app-select w-full text-sm">
-                <option value="">{{ t('orgPref.defaults.profileNone', { org: orgName }) }}</option>
-                <option v-for="p in invoiceProfiles" :key="p.id" :value="p.id">{{ p.name }}</option>
-              </select>
+              <AppSelect v-model="defaultsForm.profile_id" :options="[{ value: '', label: t('orgPref.defaults.profileNone', { org: orgName }) }, ...invoiceProfiles.map(p => ({ value: p.id, label: p.name }))]" :aria-label="t('orgPref.defaults.profile')" />
             </div>
 
             <div>
@@ -800,17 +798,11 @@ onMounted(async () => {
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.logo') }}</label>
-                <select v-model="defaultsForm.logo_url" class="app-select w-full text-sm">
-                  <option value="">{{ t('orgPref.defaults.none') }}</option>
-                  <option v-for="l in orgLogos" :key="l.id" :value="l.url">{{ l.extras?.label || t('orgPref.defaults.logo') }}</option>
-                </select>
+                <AppSelect v-model="defaultsForm.logo_url" :options="[{ value: '', label: t('orgPref.defaults.none') }, ...orgLogos.map(l => ({ value: l.url, label: l.extras?.label || t('orgPref.defaults.logo') }))]" :aria-label="t('orgPref.defaults.logo')" />
               </div>
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.signature') }}</label>
-                <select v-model="defaultsForm.signature_url" class="app-select w-full text-sm">
-                  <option value="">{{ t('orgPref.defaults.none') }}</option>
-                  <option v-for="s in signatures" :key="s.id" :value="s.url">{{ s.extras?.name || t('orgPref.defaults.signature') }}</option>
-                </select>
+                <AppSelect v-model="defaultsForm.signature_url" :options="[{ value: '', label: t('orgPref.defaults.none') }, ...signatures.map(s => ({ value: s.url, label: s.extras?.name || t('orgPref.defaults.signature') }))]" :aria-label="t('orgPref.defaults.signature')" />
               </div>
             </div>
           </div>
@@ -822,9 +814,7 @@ onMounted(async () => {
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.theme') }}</label>
-                <select v-model="defaultsForm.theme" class="app-select w-full text-sm">
-                  <option v-for="th in defaultThemes" :key="th" :value="th">{{ t(`designs.names.${th}`) }}</option>
-                </select>
+                <AppSelect v-model="defaultsForm.theme" :options="defaultThemes.map(th => ({ value: th, label: t(`designs.names.${th}`) }))" :aria-label="t('orgPref.defaults.theme')" />
               </div>
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.accent') }}</label>
@@ -845,19 +835,14 @@ onMounted(async () => {
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.terms') }}</label>
-                <select v-model="defaultsForm.payment_terms" class="app-select w-full text-sm">
-                  <option v-for="term in defaultTermOptions" :key="term" :value="term">{{ term }}</option>
-                </select>
+                <AppSelect v-model="defaultsForm.payment_terms" :options="defaultTermOptions" :aria-label="t('orgPref.defaults.terms')" />
               </div>
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.defaults.tax') }}</label>
                 <div class="flex gap-1.5">
                   <input v-model="defaultsForm.tax_label" type="text" :placeholder="t('orgPref.defaults.taxLabelPh')" class="app-inp w-full text-sm min-w-0" />
                   <input v-model.number="defaultsForm.tax_rate" type="number" min="0" step="0.01" class="app-inp w-16 text-sm" />
-                  <select v-model="defaultsForm.tax_type" class="app-select text-sm w-14">
-                    <option value="percent">%</option>
-                    <option value="flat">#</option>
-                  </select>
+                  <AppSelect v-model="defaultsForm.tax_type" :options="[{ value: 'percent', label: '%' }, { value: 'flat', label: '#' }]" :aria-label="t('orgPref.defaults.taxLabelPh')" class="!w-20 shrink-0" />
                 </div>
               </div>
             </div>
@@ -1538,9 +1523,7 @@ onMounted(async () => {
               </div>
               <div>
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.links.type') }} <span class="text-red-400">*</span></label>
-                <select v-model="paymentLinkForm.type" class="app-select w-full text-sm">
-                  <option v-for="t in paymentLinkTypes" :key="t">{{ t }}</option>
-                </select>
+                <AppSelect v-model="paymentLinkForm.type" :options="paymentLinkTypes" :aria-label="t('orgPref.links.type')" />
               </div>
               <div class="sm:col-span-2">
                 <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.links.value') }} <span class="text-red-400">*</span></label>

@@ -20,5 +20,7 @@
   "failed": "Failed",
   "ok": "OK",
   "fail": "Fail",
-  "empty": "No audit logs found"
+  "empty": "No audit logs found",
+  "from": "From date",
+  "to": "To date"
 }

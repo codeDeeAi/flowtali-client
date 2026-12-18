@@ -60,6 +60,7 @@ onMounted(async () => {
       showLogo:         lh.show_logo,
       showDivider:      lh.show_divider,
       showFooter:       lh.show_footer,
+      details:          lh.details ?? {},
       showLineNumbers:  lh.show_line_numbers,
       paperSize:        lh.paper_size,
       orientation:      lh.orientation,

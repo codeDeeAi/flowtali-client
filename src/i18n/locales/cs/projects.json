@@ -1,6 +1,5 @@
 {
   "title": "Projekty",
-  "count": "žádné projekty | jeden projekt | {count} projekty | {count} projektů",
   "new": "Nový projekt",
   "search": "Hledat projekty…",
   "status": {
@@ -19,34 +18,33 @@
     "cancelled": "Již nepokračuje"
   },
   "empty": {
-    "title": "Žádné projekty nenalezeny",
-    "filterHint": "Zkuste upravit filtry",
-    "createHint": "Vytvořte svůj první projekt a začněte",
-    "createLink": "Vytvořit projekt"
-  },
-  "card": {
-    "contract": "Zakázka"
+    "title": "Žádný projekt neodpovídá",
+    "filterHint": "Zkuste jiné slovo nebo zobrazte všechny projekty.",
+    "createHint": "Založte projekt pro další zakázku a připojte k němu dokumenty.",
+    "createLink": "Vytvořit projekt",
+    "first": "Zatím žádné projekty"
   },
   "create": {
     "title": "Nový projekt",
-    "subtitle": "Sledujte faktury, účtenky a soubory v rámci jednoho projektu"
+    "subtitle": "Faktury, účtenky a soubory k jedné zakázce na jednom místě."
   },
   "edit": {
     "title": "Upravit projekt"
   },
   "sections": {
-    "identity": "Identita projektu",
+    "identity": "O projektu",
     "status": "Stav",
-    "financials": "Finance a časový plán"
+    "financials": "Peníze a termíny",
+    "identityHint": "Co to je a pro koho.",
+    "statusHint": "V jaké fázi práce je. Můžete to kdykoli změnit.",
+    "financialsHint": "Na čem jste se dohodli a kdy projekt probíhá."
   },
   "fields": {
     "number": "Číslo",
-    "projectNumber": "Číslo projektu",
     "title": "Název",
     "description": "Popis",
     "client": "Klient",
-    "initialStatus": "Počáteční stav",
-    "statusTracking": "Sledování stavu",
+    "statusTracking": "Změny stavu",
     "currency": "Měna",
     "contractValue": "Hodnota zakázky",
     "startDate": "Datum zahájení",
@@ -55,10 +53,7 @@
   "placeholders": {
     "number": "PRJ-001",
     "title": "např. Redesign webu pro Acme Corp",
-    "titleShort": "Redesign webu",
-    "description": "Rozsah, cíle nebo poznámky k tomuto projektu…",
-    "descriptionShort": "Volitelný popis projektu…",
-    "contractValue": "0,00"
+    "description": "Rozsah, cíle nebo poznámky k tomuto projektu…"
   },
   "noClientAssigned": "Není přiřazen žádný klient",
   "noClient": "Bez klienta",
@@ -66,8 +61,7 @@
     "manual": "Ručně",
     "manualDesc": "Změny stavu řídíte vy",
     "auto": "Automaticky",
-    "autoDesc": "Aktualizace podle plateb",
-    "autoOption": "Automaticky (podle plateb)"
+    "autoDesc": "Aktualizace podle plateb"
   },
   "cancel": "Zrušit",
   "creating": "Vytváření…",
@@ -75,8 +69,6 @@
   "saving": "Ukládání…",
   "saveChanges": "Uložit změny",
   "tabs": {
-    "overview": "Přehled",
-    "client": "Klient",
     "invoices": "Faktury",
     "receipts": "Účtenky",
     "letterheads": "Hlavičkové papíry",
@@ -84,68 +76,57 @@
     "files": "Soubory"
   },
   "details": {
-    "title": "Podrobnosti",
-    "number": "Číslo",
-    "client": "Klient",
-    "statusTracking": "Sledování stavu",
-    "startDate": "Datum zahájení",
-    "endDate": "Datum ukončení",
-    "description": "Popis"
+    "title": "Podrobnosti"
   },
   "financials": {
     "title": "Finance",
     "contractValue": "Hodnota zakázky",
-    "totalInvoiced": "Celkem fakturováno",
-    "totalReceived": "Celkem přijato",
-    "balance": "Zůstatek",
-    "paymentProgress": "Průběh plateb"
+    "totalInvoiced": "Fakturováno",
+    "totalReceived": "Přijato",
+    "balance": "Zbývá uhradit",
+    "share": "Dorazilo {percent} % fakturované částky."
   },
   "clientPanel": {
-    "noClientAssigned": "Není přiřazen žádný klient",
-    "assignHint": "Přiřaďte klienta a sledujte, pro koho je tento projekt určen",
+    "assignHint": "Zatím bez klienta. Vyberte, pro koho projekt je.",
     "noEmail": "Není evidován žádný e-mail",
     "changeClient": "Změnit klienta",
-    "assignClient": "Přiřadit klienta",
-    "noClientsFound": "Žádní klienti nenalezeni"
+    "assignClient": "Vybrat klienta",
+    "noClientsFound": "Žádní klienti nenalezeni",
+    "removeClient": "Odebrat klienta"
   },
   "linked": {
-    "noInvoices": "Žádné propojené faktury.",
-    "noReceipts": "Žádné propojené účtenky.",
-    "noLetterheads": "Žádné propojené hlavičkové papíry.",
-    "noFiles": "Zatím žádné soubory.",
-    "noActivity": "Zatím žádná aktivita."
+    "invoices": "Projekt zatím nemá žádné faktury.",
+    "receipts": "Projekt zatím nemá žádné účtenky.",
+    "letterheads": "Projekt zatím nemá žádné hlavičkové papíry.",
+    "files": "Mějte zde odkazy na zadání, návrhy a smlouvy.",
+    "activity": "Zatím se nic nestalo."
   },
   "notes": {
     "add": "Přidat poznámku",
-    "addBtn": "Přidat poznámku"
+    "addBtn": "Přidat poznámku",
+    "placeholder": "Co by měl tým vědět?"
   },
   "deleteModal": {
-    "title": "Smazat projekt?",
-    "body": "Tímto trvale smažete tento projekt. Propojené faktury a účtenky nebudou smazány.",
-    "cancel": "Zrušit",
+    "title": "Smazat tento projekt?",
+    "body": "Smažou se i poznámky a odkazy na soubory. Faktury a účtenky zůstanou.",
     "delete": "Smazat",
     "deleting": "Mazání…"
   },
   "linkModal": {
-    "invoice": "Propojit fakturu",
-    "receipt": "Propojit účtenku",
-    "letterhead": "Propojit hlavičkový papír",
-    "noInvoices": "Žádné faktury nenalezeny",
-    "noReceipts": "Žádné účtenky nenalezeny",
-    "noLetterheads": "Žádné hlavičkové papíry nenalezeny"
+    "invoice": "Připojit fakturu",
+    "receipt": "Připojit účtenku",
+    "letterhead": "Připojit hlavičkový papír",
+    "none": "Není co připojit."
   },
   "fileModal": {
-    "title": "Přidat soubor",
+    "title": "Přidat odkaz na soubor",
     "name": "Název",
-    "type": "Typ",
-    "linkUrl": "Odkaz / URL",
-    "uploadedFile": "Nahraný soubor",
-    "cancel": "Zrušit",
-    "add": "Přidat soubor",
-    "adding": "Přidávání…"
+    "linkUrl": "Odkaz",
+    "add": "Přidat odkaz",
+    "adding": "Přidávání…",
+    "text": "Odkaz na soubor uložený v Google Drive, Dropboxu, Figmě nebo kdekoli jinde."
   },
   "notFound": "Projekt nenalezen",
-  "back": "Zpět na projekty",
   "toasts": {
     "loadFailed": "Nepodařilo se načíst projekt.",
     "created": "Projekt vytvořen.",
@@ -157,20 +138,48 @@
     "linked": "Úspěšně propojeno.",
     "removed": "Odebráno.",
     "removeFailed": "Odebrání se nezdařilo.",
-    "nameUrlRequired": "Název a URL jsou povinné.",
-    "fileAdded": "Soubor přidán.",
+    "nameUrlRequired": "Zadejte název a odkaz.",
     "fileAddFailed": "Nepodařilo se přidat soubor.",
     "fileRemoved": "Soubor odebrán.",
     "fileRemoveFailed": "Nepodařilo se odebrat soubor.",
-    "noteAdded": "Poznámka přidána.",
     "noteAddFailed": "Nepodařilo se přidat poznámku.",
     "clientUpdateFailed": "Nepodařilo se aktualizovat klienta.",
-    "numberRequired": "Číslo projektu je povinné.",
-    "titleRequired": "Název projektu je povinný.",
-    "numberTitleRequired": "Číslo a název jsou povinné.",
+    "numberRequired": "Zadejte číslo projektu.",
+    "titleRequired": "Zadejte název.",
     "notFound": "Projekt nenalezen.",
     "linkFailed": "Propojení se nezdařilo.",
     "clientAssigned": "Klient přiřazen.",
     "clientRemoved": "Klient odebrán."
-  }
+  },
+  "filter": "Zobrazit projekty",
+  "listFailed": "Projekty se nepodařilo načíst.",
+  "loadFailed": "Projekt se nepodařilo načíst",
+  "documentsFailed": "Některé dokumenty se nepodařilo načíst.",
+  "filesFailed": "Soubory se nepodařilo načíst.",
+  "activityFailed": "Aktivitu se nepodařilo načíst.",
+  "searchFailed": "Hledání se nezdařilo. Zkuste to znovu.",
+  "retry": "Zkusit znovu",
+  "table": {
+    "project": "Projekt",
+    "dates": "Termíny",
+    "documents": "Dokumenty"
+  },
+  "dates": {
+    "both": "{from} až {to}",
+    "from": "Od {date}",
+    "until": "Do {date}",
+    "none": "Bez termínů"
+  },
+  "noValue": "Neuvedeno",
+  "editBtn": "Upravit",
+  "newDoc": {
+    "invoice": "Nová faktura",
+    "receipt": "Nová účtenka",
+    "letterhead": "Nový hlavičkový papír"
+  },
+  "linkExisting": "Připojit existující",
+  "unlink": "Odpojit {name} od projektu",
+  "removeFile": "Odebrat {name}",
+  "by": "{name}, {when}",
+  "older": "Zobrazit starší"
 }

@@ -19,7 +19,7 @@ const state = computed(() => loading.value ? 'loading' : doc.value ? 'ready' : l
 async function open(code?: string) {
   const res = await InvoiceSharedLinksService.getByToken(token, code)
   doc.value = res.data.data.invoice
-  Promise.resolve(InvoiceSharedLinksService.recordView(token)).catch(() => {})
+  Promise.resolve(InvoiceSharedLinksService.recordView(token, code)).catch(() => {})
 }
 
 onMounted(async () => {

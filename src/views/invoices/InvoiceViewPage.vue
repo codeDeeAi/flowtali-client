@@ -3,6 +3,7 @@ import { ref, computed, reactive, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppDate from '@/components/form/AppDate.vue'
 import { useNotification } from '@/composables/notification.ts'
 import { useAuthStore } from '@/stores/auth'
 import { InvoiceService, InvoiceSharedLinksService, type IInvoice, type IInvoiceSharedLink } from '@/services/invoice.service'
@@ -585,11 +586,7 @@ async function handleDelete() {
               <!-- Payment date -->
               <div>
                 <label class="block text-xs text-gray-700 mb-1.5">{{ t('invoiceView.generateModal.paymentDate') }}</label>
-                <input
-                  v-model="receiptForm.paidAt"
-                  type="date"
-                  class="w-full bg-gray-100/60 border border-gray-500 rounded-lg px-3 py-2 text-xs text-gray-1000 focus-visible:outline-2 focus:border-green-700/50 transition-colors"
-                />
+                <AppDate v-model="receiptForm.paidAt" :aria-label="t('invoiceView.generateModal.paymentDate')" />
               </div>
 
               <!-- Payment method + Reference in two cols -->

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
 import { NotificationInboxService, type IInboxNotification } from '@/services/notification-inbox.service'
 
 const { t, locale } = useI18n()
+const router = useRouter()
 const authStore = useAuthStore()
 const orgId     = computed(() => authStore.getCurrentOrganization?.id ?? '')
 
@@ -18,6 +20,7 @@ const isLoading     = ref(false)
 
 const typeMeta: Record<string, { icon: string; color: string }> = {
   invoice_paid:    { icon: 'lucide:circle-check',  color: '#4ade80' },
+  'invoice.paid':  { icon: 'lucide:circle-check',  color: '#4ade80' },
   invoice_overdue: { icon: 'lucide:alert-triangle', color: '#f87171' },
   invoice_sent:    { icon: 'lucide:send',           color: '#60a5fa' },
   invoice_viewed:  { icon: 'lucide:eye',            color: '#a78bfa' },
@@ -74,6 +77,13 @@ async function fetchList() {
 async function onOpen() {
   open.value = !open.value
   if (open.value) await fetchList()
+}
+
+function openNotification(n: IInboxNotification) {
+  markRead(n)
+  if (typeof n.data?.invoice_id !== 'string') return
+  open.value = false
+  router.push({ name: 'invoices.view', params: { id: n.data.invoice_id } })
 }
 
 async function markRead(n: IInboxNotification) {
@@ -180,7 +190,7 @@ watch(orgId, () => { fetchCount(); notifications.value = []; unreadCount.value =
             :key="n.id"
             class="w-full flex items-start gap-3 px-4 py-3 border-b border-gray-400 last:border-0 hover:bg-gray-400/50 transition-colors text-left"
             :class="{ 'bg-green-700/5': !n.read_at }"
-            @click="markRead(n)"
+            @click="openNotification(n)"
           >
             <!-- Type icon -->
             <div

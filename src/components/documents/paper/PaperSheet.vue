@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Draws an invoice or a receipt in its design. */
-import { computed } from 'vue'
+import { computed, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { PaperDoc } from './model'
 import { amountInWords } from './words'
@@ -15,6 +15,17 @@ import PaperQr from './PaperQr.vue'
 import PaperPart from './PaperPart.vue'
 import PaperParty from './PaperParty.vue'
 import PaperFoot from './PaperFoot.vue'
+import InvoiceCatalogue from './designs/InvoiceCatalogue.vue'
+import InvoiceExport from './designs/InvoiceExport.vue'
+import InvoiceFolio from './designs/InvoiceFolio.vue'
+import InvoiceHeadline from './designs/InvoiceHeadline.vue'
+import InvoiceStages from './designs/InvoiceStages.vue'
+import InvoiceStatement from './designs/InvoiceStatement.vue'
+import ReceiptCertificate from './designs/ReceiptCertificate.vue'
+import ReceiptRent from './designs/ReceiptRent.vue'
+import ReceiptTag from './designs/ReceiptTag.vue'
+import ReceiptThanks from './designs/ReceiptThanks.vue'
+import ReceiptTicket from './designs/ReceiptTicket.vue'
 
 const props = withDefaults(defineProps<{
   doc: PaperDoc
@@ -27,7 +38,14 @@ const props = withDefaults(defineProps<{
 const { t, locale } = useI18n()
 
 const KNOWN = ['classic', 'modern', 'minimal', 'bold', 'executive', 'trade']
+/** Designs drawn in a file of their own. */
+const OWN: Record<PaperDoc['kind'], Record<string, Component>> = {
+  invoice: { catalogue: InvoiceCatalogue, headline: InvoiceHeadline, statement: InvoiceStatement, stages: InvoiceStages, folio: InvoiceFolio, export: InvoiceExport },
+  receipt: { thanks: ReceiptThanks, certificate: ReceiptCertificate, rent: ReceiptRent, ticket: ReceiptTicket, tag: ReceiptTag },
+}
+const own = computed(() => OWN[props.doc.kind][props.doc.design])
 const design = computed(() => {
+  if (own.value) return props.doc.design
   if (KNOWN.includes(props.doc.design)) return props.doc.design
   if (props.doc.kind === 'receipt' && ['till', 'book'].includes(props.doc.design)) return props.doc.design
   return 'classic'
@@ -75,8 +93,10 @@ const being = computed(() => props.doc.lines.map(l => l.title).filter(s => s !==
     :accent="doc.accent" :accent-text="doc.accentText" :on-accent="doc.onAccent" :font="doc.font"
     :watermark="design === 'till' ? '' : doc.watermark"
   >
+    <component :is="own" v-if="own" :doc="doc" />
+
     <!-- ═══ Classic ═══ -->
-    <template v-if="design === 'classic'">
+    <template v-else-if="design === 'classic'">
       <div v-if="doc.topBar" class="top-bar"></div>
       <header class="row between top">
         <div class="brand">

@@ -57,6 +57,8 @@ onMounted(async () => {
       toAddress:                inv.to_address ?? '',
       items:                    (inv.items ?? []).map((item, i) => ({ id: i + 1, ...item })),
       taxes:                    (inv.taxes ?? []).map((t, i) => ({ id: i + 1, type: 'percent' as 'percent' | 'flat', ...t })),
+      details:                  inv.details ?? {},
+      payments:                 inv.payments ?? [],
       discountType:             inv.discount_type,
       discount:                 inv.discount,
       theme:                    inv.theme,

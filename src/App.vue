@@ -12,6 +12,7 @@ import { useThemeStore } from '@/stores/theme';
 import BasicPageLoader from '@/components/loaders/BasicPageLoader.vue';
 import OfflineBanner from '@/components/layout/OfflineBanner.vue';
 import AppUpdateBanner from '@/components/layout/AppUpdateBanner.vue';
+import ToastStack from '@/components/ui/ToastStack.vue';
 import PwaInstallBanner from '@/components/layout/PwaInstallBanner.vue';
 
 const route = useRoute();
@@ -50,6 +51,7 @@ watch(
   <OfflineBanner />
   <AppUpdateBanner />
   <PwaInstallBanner />
+  <ToastStack />
 
   <BasicPageLoader v-if="loaders.isAnyLoaderActive" />
 

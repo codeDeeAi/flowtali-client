@@ -89,7 +89,7 @@ function handleSkipTour() {
 
     <div class="flex-1 min-w-0 flex flex-col">
       <AppHeader @toggle-sidebar="mobileOpen = !mobileOpen" />
-      <main class="flex-1 min-h-0 overflow-auto pb-20 md:pb-0">
+      <main class="flex-1 min-h-0 overflow-auto pb-[calc(var(--tab-bar)+1rem)] md:pb-0">
         <RouterView />
       </main>
     </div>

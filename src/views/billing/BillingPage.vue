@@ -6,7 +6,9 @@ import { Icon } from '@iconify/vue'
 import { useAuthStore } from '@/stores/auth'
 import { useSubscriptionStore } from '@/stores/subscription'
 import { useNotification } from '@/composables/notification'
-import { SubscriptionService, type ISubscriptionPlan, type ISubscriptionTransaction } from '@/services/subscription.service'
+import { usePermissions } from '@/composables/usePermissions'
+import { SubscriptionService, type ISubscription, type ISubscriptionPlan, type ISubscriptionTransaction } from '@/services/subscription.service'
+import SavedCardDialog from './SavedCardDialog.vue'
 
 const route    = useRoute()
 const router   = useRouter()
@@ -14,6 +16,7 @@ const { t, locale } = useI18n()
 const auth     = useAuthStore()
 const subStore = useSubscriptionStore()
 const { notify } = useNotification()
+const { can } = usePermissions()
 
 const orgId = computed(() => auth.getCurrentOrganization?.id ?? '')
 
@@ -141,9 +144,50 @@ async function loadTransactions() {
   }
 }
 
+// ── Paying with the saved card ───────────────────────────────────────────────
+const savedCardPlan = ref<ISubscriptionPlan | null>(null)
+const savedCard = computed(() => subStore.subscription?.saved_cards?.[selectedCurrency.value] ?? null)
+// A card only works in the currency it was saved for.
+const otherCurrencyCard = computed(() => {
+  if (savedCard.value || !can('settings.update')) return null
+  const other = selectedCurrency.value === 'NGN' ? 'USD' : 'NGN'
+  return subStore.subscription?.saved_cards?.[other] ? other : null
+})
+
+function isUpgrade(plan: ISubscriptionPlan) {
+  const current = plans.value.find((p) => p.slug === currentPlanSlug.value)
+  if (!current || current.is_free || !subStore.subscription?.is_active) return true
+  return plan.prices[selectedCurrency.value].monthly > current.prices[selectedCurrency.value].monthly
+}
+
 function choosePlan(plan: ISubscriptionPlan) {
+  if (savedCard.value && can('settings.update') && isUpgrade(plan)) savedCardPlan.value = plan
+  else openCheckoutChoice(plan)
+}
+
+function openCheckoutChoice(plan: ISubscriptionPlan) {
+  savedCardPlan.value = null
   paymentMethod.value = 'card'
   pendingPlan.value   = plan
+}
+
+function upgraded(subscription: ISubscription) {
+  subStore.subscription = subscription
+  savedCardPlan.value   = null
+  transactions.value    = []
+  notify(t('billing.toasts.activated'), 'success')
+}
+
+// Prices, card or payment history may have changed behind this page.
+function reloadBilling() {
+  transactions.value = []
+  return Promise.all([loadPlans(), subStore.load()]).then(preferCardCurrency)
+}
+
+// Start on the currency the saved card pays in, not the one guessed from the browser.
+function preferCardCurrency() {
+  const sub = subStore.subscription
+  if (sub && !savedCard.value && sub.saved_cards?.[sub.billing_currency]) selectedCurrency.value = sub.billing_currency
 }
 
 async function upgrade() {
@@ -221,7 +265,7 @@ watch(activeTab, (tab) => {
 watch(txPage, loadTransactions)
 
 onMounted(async () => {
-  await Promise.all([loadPlans(), subStore.load()])
+  await reloadBilling()
   handleCallbackRef()
 })
 
@@ -633,6 +677,13 @@ function featureLabel(key: string, val: boolean | number | null): string {
       </div>
     </template>
 
+    <SavedCardDialog
+      v-if="savedCardPlan && savedCard"
+      :org-id="orgId" :plan="savedCardPlan" :current-plan="subStore.subscription?.plan?.name ?? 'Starter'"
+      :interval="billingInterval" :currency="selectedCurrency" :card="savedCard"
+      @close="savedCardPlan = null" @other-card="openCheckoutChoice(savedCardPlan)" @done="upgraded" @stale="reloadBilling"
+    />
+
     <!-- ── Payment method modal ─────────────────────────────────── -->
     <Teleport to="body">
       <div v-if="pendingPlan" class="fixed inset-0 bg-gray-100/70 flex items-center justify-center z-50 p-4" @click.self="!isInitializing && (pendingPlan = null)">
@@ -643,6 +694,8 @@ function featureLabel(key: string, val: boolean | number | null): string {
               {{ billingInterval === 'annual' ? pendingPlan.prices[selectedCurrency].annual_display + ' / ' + t('billing.interval.annual').toLowerCase() : pendingPlan.prices[selectedCurrency].monthly_display + ' / ' + t('billing.interval.monthly').toLowerCase() }}
             </p>
           </div>
+
+          <p v-if="otherCurrencyCard" class="text-base text-gray-900">{{ t('billing.savedCard.otherCurrency', { currency: otherCurrencyCard }) }}</p>
 
           <div class="space-y-2.5">
             <button

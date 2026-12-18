@@ -30,6 +30,7 @@ export interface ILetterhead {
   ref_number: string | null
   show_date: boolean
   show_ref: boolean
+  details?: Record<string, string | null> | null
   // design
   theme: string
   accent_color: string

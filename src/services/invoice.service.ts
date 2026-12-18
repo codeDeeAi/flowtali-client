@@ -9,6 +9,13 @@ export interface IInvoiceItem {
   qty: number
   unit: string
   rate: number
+  image_url?: string | null
+  date?: string | null
+  stage_total?: number | null
+  stage_before?: number | null
+  marks?: string | null
+  hs_code?: string | null
+  weight?: number | null
 }
 
 export interface IInvoiceTax {
@@ -86,6 +93,10 @@ export interface IInvoice {
   taxes: IInvoiceTax[]
   discount_type: string
   discount: number
+  /** Facts only the chosen design prints. */
+  details?: Record<string, string | null> | null
+  /** Payments recorded against it; only sent for designs with a running account. */
+  payments?: { date: string | null; number: string | null; amount: number }[]
   theme: string
   accent_color: string
   font_family: string | null
@@ -285,7 +296,7 @@ export const InvoiceSharedLinksService = {
       params: code ? { code } : {},
     })
   },
-  recordView(token: string) {
-    return http.post(`/api/v1/share/i/${token}/view`, {})
+  recordView(token: string, code?: string) {
+    return http.post(`/api/v1/share/i/${token}/view`, code ? { code } : {})
   },
 }

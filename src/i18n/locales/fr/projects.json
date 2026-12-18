@@ -1,6 +1,5 @@
 {
   "title": "Projets",
-  "count": "aucun projet | un projet | {count} projets",
   "new": "Nouveau projet",
   "search": "Rechercher des projets…",
   "status": {
@@ -19,34 +18,33 @@
     "cancelled": "Ne se poursuit plus"
   },
   "empty": {
-    "title": "Aucun projet trouvé",
-    "filterHint": "Essayez d'ajuster vos filtres",
-    "createHint": "Créez votre premier projet pour commencer",
-    "createLink": "Créer un projet"
-  },
-  "card": {
-    "contract": "Contrat"
+    "title": "Aucun projet ne correspond",
+    "filterHint": "Essayez un autre mot ou affichez tous les projets.",
+    "createHint": "Créez-en un pour votre prochaine mission et associez-y ses documents.",
+    "createLink": "Créer un projet",
+    "first": "Aucun projet pour l’instant"
   },
   "create": {
     "title": "Nouveau projet",
-    "subtitle": "Suivez les factures, reçus et fichiers au sein d'un même projet"
+    "subtitle": "Regroupez les factures, reçus et fichiers d’une même mission."
   },
   "edit": {
     "title": "Modifier le projet"
   },
   "sections": {
-    "identity": "Identité du projet",
+    "identity": "À propos du projet",
     "status": "Statut",
-    "financials": "Finances et calendrier"
+    "financials": "Argent et dates",
+    "identityHint": "De quoi il s’agit et pour qui.",
+    "statusHint": "Où en est le travail. Vous pouvez le modifier à tout moment.",
+    "financialsHint": "Ce qui a été convenu, et la période."
   },
   "fields": {
     "number": "Numéro",
-    "projectNumber": "Numéro de projet",
     "title": "Titre",
     "description": "Description",
     "client": "Client",
-    "initialStatus": "Statut initial",
-    "statusTracking": "Suivi du statut",
+    "statusTracking": "Changements de statut",
     "currency": "Devise",
     "contractValue": "Valeur du contrat",
     "startDate": "Date de début",
@@ -55,19 +53,15 @@
   "placeholders": {
     "number": "PRJ-001",
     "title": "ex. Refonte du site web pour Acme Corp",
-    "titleShort": "Refonte du site web",
-    "description": "Périmètre, objectifs ou notes sur ce projet…",
-    "descriptionShort": "Description facultative du projet…",
-    "contractValue": "0,00"
+    "description": "Périmètre, objectifs ou notes sur ce projet…"
   },
   "noClientAssigned": "Aucun client attribué",
   "noClient": "Aucun client",
   "tracking": {
-    "manual": "Manuel",
+    "manual": "À la main",
     "manualDesc": "Vous contrôlez les changements de statut",
     "auto": "Automatique",
-    "autoDesc": "Mise à jour selon les paiements",
-    "autoOption": "Automatique (selon les paiements)"
+    "autoDesc": "Mise à jour selon les paiements"
   },
   "cancel": "Annuler",
   "creating": "Création…",
@@ -75,8 +69,6 @@
   "saving": "Enregistrement…",
   "saveChanges": "Enregistrer les modifications",
   "tabs": {
-    "overview": "Aperçu",
-    "client": "Client",
     "invoices": "Factures",
     "receipts": "Reçus",
     "letterheads": "En-têtes",
@@ -84,68 +76,57 @@
     "files": "Fichiers"
   },
   "details": {
-    "title": "Détails",
-    "number": "Numéro",
-    "client": "Client",
-    "statusTracking": "Suivi du statut",
-    "startDate": "Date de début",
-    "endDate": "Date de fin",
-    "description": "Description"
+    "title": "Détails"
   },
   "financials": {
     "title": "Finances",
     "contractValue": "Valeur du contrat",
-    "totalInvoiced": "Total facturé",
-    "totalReceived": "Total reçu",
-    "balance": "Solde",
-    "paymentProgress": "Progression des paiements"
+    "totalInvoiced": "Facturé",
+    "totalReceived": "Reçu",
+    "balance": "Reste dû",
+    "share": "{percent} % du montant facturé est arrivé."
   },
   "clientPanel": {
-    "noClientAssigned": "Aucun client attribué",
-    "assignHint": "Attribuez un client pour savoir à qui ce projet est destiné",
+    "assignHint": "Aucun client. Choisissez à qui est destiné ce projet.",
     "noEmail": "Aucun e-mail enregistré",
     "changeClient": "Changer de client",
-    "assignClient": "Attribuer un client",
-    "noClientsFound": "Aucun client trouvé"
+    "assignClient": "Choisir un client",
+    "noClientsFound": "Aucun client trouvé",
+    "removeClient": "Retirer le client"
   },
   "linked": {
-    "noInvoices": "Aucune facture liée.",
-    "noReceipts": "Aucun reçu lié.",
-    "noLetterheads": "Aucun en-tête lié.",
-    "noFiles": "Aucun fichier pour le moment.",
-    "noActivity": "Aucune activité pour le moment."
+    "invoices": "Aucune facture dans ce projet pour l’instant.",
+    "receipts": "Aucun reçu dans ce projet pour l’instant.",
+    "letterheads": "Aucun en-tête dans ce projet pour l’instant.",
+    "files": "Gardez ici les liens vers les briefs, maquettes et contrats.",
+    "activity": "Rien ne s’est encore passé."
   },
   "notes": {
     "add": "Ajouter une note",
-    "addBtn": "Ajouter une note"
+    "addBtn": "Ajouter la note",
+    "placeholder": "Que doit savoir l’équipe ?"
   },
   "deleteModal": {
-    "title": "Supprimer le projet ?",
-    "body": "Cela supprimera définitivement ce projet. Les factures et reçus liés ne seront pas supprimés.",
-    "cancel": "Annuler",
+    "title": "Supprimer ce projet ?",
+    "body": "Ses notes et liens de fichiers disparaissent aussi. Les factures et reçus restent.",
     "delete": "Supprimer",
     "deleting": "Suppression…"
   },
   "linkModal": {
-    "invoice": "Lier une facture",
-    "receipt": "Lier un reçu",
-    "letterhead": "Lier un en-tête",
-    "noInvoices": "Aucune facture trouvée",
-    "noReceipts": "Aucun reçu trouvé",
-    "noLetterheads": "Aucun en-tête trouvé"
+    "invoice": "Associer une facture",
+    "receipt": "Associer un reçu",
+    "letterhead": "Associer un en-tête",
+    "none": "Rien à associer ici."
   },
   "fileModal": {
-    "title": "Ajouter un fichier",
+    "title": "Ajouter un lien de fichier",
     "name": "Nom",
-    "type": "Type",
-    "linkUrl": "Lien / URL",
-    "uploadedFile": "Fichier téléversé",
-    "cancel": "Annuler",
-    "add": "Ajouter un fichier",
-    "adding": "Ajout…"
+    "linkUrl": "Lien",
+    "add": "Ajouter le lien",
+    "adding": "Ajout…",
+    "text": "Un lien vers un fichier stocké sur Google Drive, Dropbox, Figma ou ailleurs."
   },
   "notFound": "Projet introuvable",
-  "back": "Retour aux projets",
   "toasts": {
     "loadFailed": "Échec du chargement du projet.",
     "created": "Projet créé.",
@@ -157,20 +138,48 @@
     "linked": "Lié avec succès.",
     "removed": "Supprimé.",
     "removeFailed": "Échec de la suppression.",
-    "nameUrlRequired": "Le nom et l'URL sont requis.",
-    "fileAdded": "Fichier ajouté.",
+    "nameUrlRequired": "Saisissez un nom et un lien.",
     "fileAddFailed": "Échec de l'ajout du fichier.",
     "fileRemoved": "Fichier supprimé.",
     "fileRemoveFailed": "Échec de la suppression du fichier.",
-    "noteAdded": "Note ajoutée.",
     "noteAddFailed": "Échec de l'ajout de la note.",
     "clientUpdateFailed": "Échec de la mise à jour du client.",
-    "numberRequired": "Le numéro de projet est requis.",
-    "titleRequired": "Le titre du projet est requis.",
-    "numberTitleRequired": "Le numéro et le titre sont requis.",
+    "numberRequired": "Saisissez un numéro de projet.",
+    "titleRequired": "Saisissez un titre.",
     "notFound": "Projet introuvable.",
     "linkFailed": "Échec de la liaison.",
     "clientAssigned": "Client attribué.",
     "clientRemoved": "Client retiré."
-  }
+  },
+  "filter": "Afficher les projets",
+  "listFailed": "Les projets n’ont pas pu être chargés.",
+  "loadFailed": "Le projet n’a pas pu être chargé",
+  "documentsFailed": "Certains documents n’ont pas pu être chargés.",
+  "filesFailed": "Les fichiers n’ont pas pu être chargés.",
+  "activityFailed": "L’activité n’a pas pu être chargée.",
+  "searchFailed": "La recherche a échoué. Réessayez.",
+  "retry": "Réessayer",
+  "table": {
+    "project": "Projet",
+    "dates": "Dates",
+    "documents": "Documents"
+  },
+  "dates": {
+    "both": "Du {from} au {to}",
+    "from": "À partir du {date}",
+    "until": "Jusqu’au {date}",
+    "none": "Aucune date"
+  },
+  "noValue": "Non défini",
+  "editBtn": "Modifier",
+  "newDoc": {
+    "invoice": "Nouvelle facture",
+    "receipt": "Nouveau reçu",
+    "letterhead": "Nouvel en-tête"
+  },
+  "linkExisting": "Associer un document existant",
+  "unlink": "Dissocier {name} du projet",
+  "removeFile": "Retirer {name}",
+  "by": "{name}, {when}",
+  "older": "Afficher les plus anciens"
 }

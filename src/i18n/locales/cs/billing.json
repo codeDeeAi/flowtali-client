@@ -84,7 +84,7 @@
     "customBranding": "Vlastní branding a logo",
     "removeBranding": "Odebrat branding Flowtali",
     "allCurrencies": "Všech 11 měn",
-    "allTemplates": "Všech 8 šablon hlavičkových papírů",
+    "allTemplates": "Všech 13 šablon hlavičkových papírů",
     "stampWatermark": "Razítka a vodoznaky",
     "prioritySupport": "Prioritní podpora",
     "teamRoles": "Týmové role a oprávnění",
@@ -135,5 +135,40 @@
       "descUsd": "Zaplaťte jednorázově kartou. Před vypršením plánu jej obnovíte ručně."
     },
     "continue": "Pokračovat k platbě"
+  },
+  "savedCard": {
+    "title": "Přejít na {plan}",
+    "today": "Dnes strhneme",
+    "plan": "Tarif",
+    "monthly": "měsíčně",
+    "annual": "ročně",
+    "cardEnding": "{brand} končící na {last4}",
+    "terms": {
+      "monthly": "Nový měsíc začíná dnes. Tarif se bude každý měsíc obnovovat z této karty, dokud to nevypnete.",
+      "annual": "Nový rok začíná dnes. Tarif se bude každý rok obnovovat z této karty, dokud to nevypnete."
+    },
+    "pay": "Zaplatit {amount}",
+    "paying": "Probíhá platba…",
+    "other": "Zaplatit jinak",
+    "otherCurrency": "Vaše uložená karta platí v {currency}. Chcete-li ji použít, vraťte se a zvolte {currency}.",
+    "pendingTitle": "Čekáme na vaši banku",
+    "pendingText": "Vaše banka platbu ještě potvrzuje. Jakmile to udělá, tarif změníme. Okno můžete zavřít, dvakrát vám nic nestrhneme.",
+    "failedTitle": "Váš tarif se nezměnil",
+    "nothingCharged": "Nic jsme nestrhli a stále máte {plan}.",
+    "unknownTitle": "Platbu se nepodařilo potvrdit",
+    "unknownText": "Spojení se přerušilo dřív, než přišla odpověď. Než to zkusíte znovu, podívejte se do historie plateb.",
+    "reasons": {
+      "declined": "Banka tuto kartu odmítla.",
+      "insufficient_funds": "Na kartě není dostatek prostředků.",
+      "expired_card": "Platnost této karty skončila.",
+      "card_unusable": "Tuto kartu už nelze použít.",
+      "authentication_required": "Banka chce, abyste platbu potvrdili osobně. To můžete udělat na platební stránce.",
+      "no_card": "Pro tuto měnu nemáte uloženou kartu.",
+      "card_changed": "Uložená karta se mezitím změnila. Zkontrolujte ji a zkuste to znovu.",
+      "price_changed": "Cena se mezitím změnila. Zkontrolujte ji a zkuste to znovu.",
+      "payment_in_progress": "Právě probíhá platba za obnovení tarifu. Zkuste to za pár minut.",
+      "not_an_upgrade": "Tuto změnu nelze zaplatit uloženou kartou.",
+      "unavailable": "Tuto kartu se teď nepodařilo zatížit."
+    }
   }
 }

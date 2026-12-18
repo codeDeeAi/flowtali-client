@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
 import { useNotification } from '@/composables/notification'
 import { AiService } from '@/services/ai.service'
 import type { AiProviderId, IAiCredential, IAiProvider } from '@/types/ai.types'
@@ -214,9 +215,7 @@ onMounted(load)
         <!-- Model picker -->
         <div>
           <label class="app-label mb-1.5">{{ t('ai.settings.model') }}</label>
-          <select v-model="model" class="app-select">
-            <option v-for="m in models" :key="m.id" :value="m.id">{{ m.label }}</option>
-          </select>
+          <AppSelect v-model="model" :options="models.map(m => ({ value: m.id, label: m.label }))" :aria-label="t('ai.settings.model')" />
         </div>
 
         <!-- API key -->

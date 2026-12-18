@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import DesignPicker from '@/components/documents/paper/DesignPicker.vue'
 import { ACCENT_SWATCHES, DEFAULT_ACCENT, DESIGN_FONT_VALUE, FONT_CHOICES } from '@/components/documents/paper/designs'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
+import AppDate from '@/components/form/AppDate.vue'
 import { useLoaders } from '@/composables/loaders.ts'
 import { useNotification } from '@/composables/notification.ts'
 import ShareLinkModal from '@/components/modals/ShareLinkModal.vue'
 import ReceiptDocument from '@/components/receipt/ReceiptDocument.vue'
 import { useAuthStore } from '@/stores/auth'
-import { ReceiptService, type IReceiptDraftData } from '@/services/receipt.service'
+import { ReceiptService, type IReceiptDraftData, type IReceiptItem, type IRentMonth } from '@/services/receipt.service'
+import DesignFields from '@/components/documents/DesignFields.vue'
 import { MediaService } from '@/services/media.service'
 import { AiService } from '@/services/ai.service'
 
@@ -95,7 +98,10 @@ const form = ref({
 
   items: [
     { id: 1, description: '', qty: 1, unit: 'project', rate: 0 },
-  ] as { id: number; description: string; qty: number; unit: string; rate: number }[],
+  ] as (IReceiptItem & { id: number })[],
+
+  details:    {} as Record<string, string | null>,
+  rentMonths: [] as IRentMonth[],
 
   taxes: [{ id: 1, label: 'Tax', rate: 0, type: 'percent' as 'percent' | 'flat' }] as
     { id: number; label: string; rate: number; type: 'percent' | 'flat' }[],
@@ -337,6 +343,31 @@ const builtInStamps = [
 ]
 const showsBalanceDue = computed(() => form.value.stamp === 'UNPAID' || form.value.stamp === 'PARTIALLY PAID')
 
+// ── Rent card ──────────────────────────────────────────────────────────────────
+// Earlier months come from this tenant's saved rent receipts.
+let rentTimer: ReturnType<typeof setTimeout> | undefined
+let rentAsk = 0
+watch(
+  () => [orgId.value, form.value.theme, form.value.toName, form.value.details.rent_home, form.value.details.rent_month] as const,
+  ([org, theme, tenant, home, month]) => {
+    clearTimeout(rentTimer)
+    const ask = ++rentAsk
+    if (theme !== 'rent') return
+    if (!month) {
+      form.value.details = { ...form.value.details, rent_month: (form.value.paidAt || today).slice(0, 7) }
+      return
+    }
+    if (!org || !tenant.trim()) { form.value.rentMonths = []; return }
+    rentTimer = setTimeout(async () => {
+      try {
+        const res = await ReceiptService.rentMonths(org, { tenant, home: home ?? undefined, month, except: props.receiptId })
+        if (ask === rentAsk) form.value.rentMonths = res.data.data
+      } catch { /* the card still shows this month */ }
+    }, 400)
+  },
+)
+onBeforeUnmount(() => clearTimeout(rentTimer))
+
 // ── Print / Save ───────────────────────────────────────────────────────────────
 const handlePrint = () => window.print()
 
@@ -369,6 +400,7 @@ const buildPayload = (overrides?: Record<string, any>) => ({
   taxes:                    form.value.taxes,
   discount_type:            form.value.discountType,
   discount:                 form.value.discount,
+  details:                  form.value.details,
   theme:                    form.value.theme,
   accent_color:             form.value.accentColor,
   font_family:              form.value.fontFamily || null,
@@ -433,7 +465,7 @@ const handleFinalize     = () => handleSave('finalized')
 </script>
 
 <template>
-  <div class="flex flex-col h-screen overflow-hidden bg-gray-100">
+  <div class="flex flex-col h-dvh overflow-hidden bg-gray-100">
 
     <!-- Top bar -->
     <div class="flex items-center justify-between px-4 md:px-5 h-13 border-b border-gray-400 bg-gray-100/90 shrink-0 z-20">
@@ -695,9 +727,7 @@ const handleFinalize     = () => handleSave('finalized')
                   </div>
                   <div class="space-y-0.5">
                     <label class="text-xs text-gray-700">{{ t('document.table.unit') }}</label>
-                    <select v-model="item.unit" class="app-select text-sm">
-                      <option v-for="u in unitOptions" :key="u">{{ u }}</option>
-                    </select>
+                    <AppSelect v-model="item.unit" :options="unitOptions" :aria-label="t('document.table.unit')" />
                   </div>
                   <div class="space-y-0.5">
                     <label class="text-xs text-gray-700">Rate ({{ sym }})</label>
@@ -789,6 +819,7 @@ const handleFinalize     = () => handleSave('finalized')
               <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.design.theme') }}</p>
               <DesignPicker v-model:design="form.theme" v-model:accent="form.accentColor" kind="receipt" :brand-colours="orgBrandColors" />
             </div>
+            <DesignFields v-model="form.details" :design="form.theme" />
 
             <div class="h-px bg-gray-400"></div>
 
@@ -821,9 +852,7 @@ const handleFinalize     = () => handleSave('finalized')
             <!-- Font -->
             <div class="space-y-1">
               <p class="text-xs text-gray-700">{{ t('invoiceEditor.design.fontFamily') }}</p>
-              <select v-model="form.fontFamily" class="app-select text-sm">
-                <option v-for="f in fontOptions" :key="f.value" :value="f.value">{{ f.label }}</option>
-              </select>
+              <AppSelect v-model="form.fontFamily" :options="fontOptions" :aria-label="t('invoiceEditor.design.fontFamily')" />
             </div>
 
             <div class="h-px bg-gray-400"></div>
@@ -952,12 +981,12 @@ const handleFinalize     = () => handleSave('finalized')
 
               <div class="space-y-1">
                 <label class="text-xs text-gray-700">{{ t('document.issueDate') }}</label>
-                <input v-model="form.issueDate" type="date" class="app-inp text-sm" />
+                <AppDate v-model="form.issueDate" :aria-label="t('document.issueDate')" />
               </div>
 
               <div class="space-y-1">
                 <label class="text-xs text-gray-700">{{ t('document.paymentDate') }}</label>
-                <input v-model="form.paidAt" type="date" class="app-inp text-sm" />
+                <AppDate v-model="form.paidAt" :aria-label="t('invoiceView.generateModal.paymentDate')" />
               </div>
 
               <div class="space-y-1">
@@ -976,9 +1005,7 @@ const handleFinalize     = () => handleSave('finalized')
 
               <div class="space-y-1">
                 <label class="text-xs text-gray-700">{{ t('document.currency') }}</label>
-                <select v-model="form.currency" class="app-select text-sm">
-                  <option v-for="c in currencies" :key="c.code" :value="c.code">{{ c.label }}</option>
-                </select>
+                <AppSelect v-model="form.currency" :options="currencies.map(c => ({ value: c.code, label: c.label }))" :aria-label="t('document.currency')" />
               </div>
 
               <div class="h-px bg-gray-400"></div>

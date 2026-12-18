@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissions } from '@/composables/usePermissions'
 import { SettingsService, type IOrgSettings, type INotificationPrefs } from '@/services/settings.service'
@@ -139,6 +140,10 @@ const industries = computed(() => ([
   ['Legal', 'legal'], ['Healthcare', 'health'], ['Education', 'education'], ['Other', 'other'],
 ] as const).map(([value, key]) => ({ value, label: t(`settings.industries.${key}`) })))
 const sizes = computed(() => [{ value: '1 (Just me)', label: t('settings.sizes.one') }, ...['2–10', '11–50', '50+'].map(v => ({ value: v, label: v }))])
+const CURRENCIES = [
+  { value: 'USD', label: 'USD ($)' }, { value: 'EUR', label: 'EUR (€)' }, { value: 'GBP', label: 'GBP (£)' },
+  { value: 'NGN', label: 'NGN (₦)' }, { value: 'CAD', label: 'CAD (C$)' }, { value: 'AUD', label: 'AUD (A$)' },
+]
 const terms = computed(() => [
   { value: 'Due on receipt', label: t('settings.terms.receipt') },
   ...[15, 30, 60, 90].map(n => ({ value: `Net ${n}`, label: t('settings.terms.days', { n }) })),
@@ -281,17 +286,11 @@ onMounted(async () => {
             </div>
             <div>
               <label for="org-industry" class="app-label">{{ t('settings.general.industry') }}</label>
-              <select id="org-industry" v-model="settings.industry" class="app-select">
-                <option :value="null">{{ t('settings.general.selectIndustry') }}</option>
-                <option v-for="o in industries" :key="o.value" :value="o.value">{{ o.label }}</option>
-              </select>
+              <AppSelect v-model="settings.industry" :options="[{ value: null, label: t('settings.general.selectIndustry') }, ...industries]" id="org-industry" />
             </div>
             <div>
               <label for="org-size" class="app-label">{{ t('settings.general.companySize') }}</label>
-              <select id="org-size" v-model="settings.company_size" class="app-select">
-                <option :value="null">{{ t('settings.general.selectSize') }}</option>
-                <option v-for="o in sizes" :key="o.value" :value="o.value">{{ o.label }}</option>
-              </select>
+              <AppSelect v-model="settings.company_size" :options="[{ value: null, label: t('settings.general.selectSize') }, ...sizes]" id="org-size" />
             </div>
             <div class="col-span-full">
               <label for="org-address" class="app-label">{{ t('settings.general.businessAddress') }}</label>
@@ -308,20 +307,11 @@ onMounted(async () => {
           <fieldset :disabled="!can('settings.update')" class="grid gap-5 sm:grid-cols-3">
             <div>
               <label for="org-currency" class="app-label">{{ t('settings.general.defaultCurrency') }}</label>
-              <select id="org-currency" v-model="settings.default_currency" class="app-select">
-                <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (€)</option>
-                <option value="GBP">GBP (£)</option>
-                <option value="NGN">NGN (₦)</option>
-                <option value="CAD">CAD (C$)</option>
-                <option value="AUD">AUD (A$)</option>
-              </select>
+              <AppSelect v-model="settings.default_currency" :options="CURRENCIES" id="org-currency" />
             </div>
             <div>
               <label for="org-terms" class="app-label">{{ t('settings.general.paymentTerms') }}</label>
-              <select id="org-terms" v-model="settings.payment_terms" class="app-select">
-                <option v-for="o in terms" :key="o.value" :value="o.value">{{ o.label }}</option>
-              </select>
+              <AppSelect v-model="settings.payment_terms" :options="terms" id="org-terms" />
             </div>
             <div>
               <label for="org-tax" class="app-label">{{ t('settings.general.defaultTaxRate') }}</label>

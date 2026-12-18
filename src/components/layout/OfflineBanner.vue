@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
+import { useI18n } from 'vue-i18n'
 import { useNetworkStatus } from '@/composables/useNetworkStatus'
+
+const { t } = useI18n()
 
 const { isOnline, justReconnected } = useNetworkStatus()
 </script>
@@ -17,23 +20,23 @@ const { isOnline, justReconnected } = useNetworkStatus()
     <!-- Offline -->
     <div
       v-if="!isOnline"
-      class="fixed top-0 inset-x-0 z-[9999] flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 border-b border-red-500/30 text-red-400 text-xs font-medium"
+      class="fixed top-0 inset-x-0 z-[9999] flex items-center justify-center gap-2 px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] bg-gray-100 border-b border-red-500/30 text-red-400 text-sm font-semibold"
       role="status"
       aria-live="assertive"
     >
       <Icon icon="lucide:wifi-off" class="w-3.5 h-3.5 shrink-0" />
-      <span>You're offline — changes will sync when you reconnect</span>
+      <span>{{ t('app.online.offline') }}</span>
     </div>
 
     <!-- Just reconnected -->
     <div
       v-else-if="justReconnected"
-      class="fixed top-0 inset-x-0 z-[9999] flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 border-b border-green-500/30 text-green-400 text-xs font-medium"
+      class="fixed top-0 inset-x-0 z-[9999] flex items-center justify-center gap-2 px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] bg-gray-100 border-b border-green-500/30 text-green-400 text-sm font-semibold"
       role="status"
       aria-live="polite"
     >
       <Icon icon="lucide:wifi" class="w-3.5 h-3.5 shrink-0" />
-      <span>Back online</span>
+      <span>{{ t('app.online.back') }}</span>
     </div>
   </Transition>
 </template>

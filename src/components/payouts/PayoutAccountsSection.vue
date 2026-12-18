@@ -11,6 +11,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
 import { useNotification } from '@/composables/notification'
 import { SubAccountService, apiError } from '@/services/payout.service'
 import type { ISubAccount, ISubAccountCreateData, PayoutProvider } from '@/types/payout.types'
@@ -318,10 +319,7 @@ const statusClass: Record<string, string> = {
         <div v-if="provider === 'paystack'" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.payouts.fields.bank') }} <span class="text-red-400">*</span></label>
-            <select v-model="form.bank_code" class="app-select w-full text-sm">
-              <option value="" disabled>{{ t('orgPref.payouts.fields.bankPh') }}</option>
-              <option v-for="o in fieldOptions('bank_code')" :key="o.value" :value="o.value">{{ o.label }}</option>
-            </select>
+            <AppSelect v-model="form.bank_code" :options="fieldOptions('bank_code')" :placeholder="t('orgPref.payouts.fields.bankPh')" :aria-label="t('orgPref.payouts.fields.bank')" />
           </div>
           <div>
             <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.payouts.fields.accountNumber') }} <span class="text-red-400">*</span></label>
@@ -337,17 +335,11 @@ const statusClass: Record<string, string> = {
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.payouts.fields.country') }} <span class="text-red-400">*</span></label>
-            <select v-model="form.country" class="app-select w-full text-sm">
-              <option value="" disabled>{{ t('orgPref.payouts.fields.countryPh') }}</option>
-              <option v-for="o in fieldOptions('country')" :key="o.value" :value="o.value">{{ o.label }}</option>
-            </select>
+            <AppSelect v-model="form.country" :options="fieldOptions('country')" :placeholder="t('orgPref.payouts.fields.countryPh')" :aria-label="t('orgPref.payouts.fields.country')" />
           </div>
           <div>
             <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.payouts.fields.entityType') }} <span class="text-red-400">*</span></label>
-            <select v-model="form.entity_type" class="app-select w-full text-sm">
-              <option value="company">{{ t('orgPref.payouts.fields.company') }}</option>
-              <option value="individual">{{ t('orgPref.payouts.fields.individual') }}</option>
-            </select>
+            <AppSelect v-model="form.entity_type" :options="[{ value: 'company', label: t('orgPref.payouts.fields.company') }, { value: 'individual', label: t('orgPref.payouts.fields.individual') }]" :aria-label="t('orgPref.payouts.fields.entityType')" />
           </div>
           <div class="sm:col-span-2">
             <label class="text-xs text-gray-700 mb-1 block">{{ t('orgPref.payouts.fields.contactEmail') }} <span class="text-red-400">*</span></label>

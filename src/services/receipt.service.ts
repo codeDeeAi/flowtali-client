@@ -1,19 +1,21 @@
 import type { IDocumentDefaults } from '@/types/org-preferences.types'
-import type { ISendDocumentPayload, ISendDocumentResult } from './invoice.service'
+import type { IInvoiceItem, ISendDocumentPayload, ISendDocumentResult } from './invoice.service'
 import http from './utils/http'
 
-export interface IReceiptItem {
-  id?: number
-  description: string
-  qty: number
-  unit: string
-  rate: number
+export type IReceiptItem = IInvoiceItem
+
+export interface IRentMonth {
+  month: string
+  amount: number
+  currency: string
+  paid_at: string | null
 }
 
 export interface IReceiptTax {
   id?: number
   label: string
   rate: number
+  type?: 'percent' | 'flat'
 }
 
 export interface IReceiptPaymentLink {
@@ -62,6 +64,9 @@ export interface IReceipt {
   taxes: IReceiptTax[]
   discount_type: string
   discount: number
+  details?: Record<string, string | null> | null
+  /** Earlier months on a rent card. */
+  rent_months?: IRentMonth[]
   theme: string
   accent_color: string
   font_family: string | null
@@ -174,6 +179,9 @@ export const ReceiptService = {
   },
   draftData(orgId: string) {
     return http.get<{ data: IReceiptDraftData }>(`/api/v1/orgs/${orgId}/receipts/draft-data`)
+  },
+  rentMonths(orgId: string, params: { tenant: string; home?: string; month: string; except?: string }) {
+    return http.get<{ data: IRentMonth[] }>(`/api/v1/orgs/${orgId}/receipts/rent-months`, { params })
   },
   stats(orgId: string) {
     return http.get<{ data: IReceiptStats }>(`/api/v1/orgs/${orgId}/receipts/stats`)

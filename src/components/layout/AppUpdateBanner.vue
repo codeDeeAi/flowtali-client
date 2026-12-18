@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRegisterSW } from 'virtual:pwa-register/vue'
 import { Icon } from '@iconify/vue'
 
+const { t } = useI18n()
 const { needRefresh, updateServiceWorker } = useRegisterSW({
   // Suppress Workbox's own reload inside the 'controlling' event handler.
   // Without this, both Workbox's handler AND our controllerchange listener
@@ -21,7 +23,6 @@ async function doUpdate() {
   isUpdating.value = true
 
   // Single { once: true } listener — fires exactly when the new SW takes control.
-  let fallback: ReturnType<typeof setTimeout>
   navigator.serviceWorker.addEventListener(
     'controllerchange',
     () => { clearTimeout(fallback); window.location.reload() },
@@ -30,7 +31,7 @@ async function doUpdate() {
 
   // If the SW never fires controllerchange (e.g. skipWaiting silently fails),
   // reload anyway so the user isn't stuck on a spinning button forever.
-  fallback = setTimeout(() => window.location.reload(), 10_000)
+  const fallback = setTimeout(() => window.location.reload(), 10_000)
 
   await updateServiceWorker(false)
 }
@@ -47,18 +48,18 @@ async function doUpdate() {
   >
     <div
       v-if="needRefresh"
-      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-3 px-4 py-3 bg-gray-200 border border-gray-500 rounded-xl shadow-2xl text-sm"
+      class="above-bar has-bar fixed inset-x-4 w-fit mx-auto z-[9999] flex items-center gap-3 p-3 pl-4 bg-gray-100 border border-gray-500 rounded-xl shadow-2xl text-base text-gray-1000"
       role="alert"
     >
       <Icon icon="lucide:refresh-cw" class="w-4 h-4 text-green-700 shrink-0" />
-      <span class="text-gray-900">A new version is available.</span>
+      <span>{{ t('app.update.available') }}</span>
       <button
         :disabled="isUpdating"
-        class="flex items-center gap-1.5 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-1.5 rounded-full transition-colors disabled:opacity-60"
+        class="btn-primary"
         @click="doUpdate"
       >
         <Icon v-if="isUpdating" icon="lucide:loader-2" class="w-3 h-3 animate-spin" />
-        {{ isUpdating ? 'Updating…' : 'Update now' }}
+        {{ isUpdating ? t('app.update.updating') : t('app.update.now') }}
       </button>
     </div>
   </Transition>

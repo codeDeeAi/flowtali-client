@@ -43,7 +43,7 @@ const editorPrefill = computed(() =>
     <button
       v-if="!isEmbed"
       type="button" @click="mode = 'quick'"
-      class="fixed bottom-4 left-4 md:left-auto md:right-4 z-30 flex items-center gap-1.5 text-xs bg-gray-200 border border-gray-500 hover:border-green-700 text-gray-1000 px-3 py-2 rounded-full min-h-11 shadow-popover transition-colors"
+      class="above-bar has-bar fixed left-4 md:left-auto md:right-4 z-30 flex items-center gap-1.5 text-xs bg-gray-200 border border-gray-500 hover:border-green-700 text-gray-1000 px-3 py-2 rounded-full min-h-11 shadow-popover transition-colors"
     >
       {{ t('quickCreate.switchToQuick') }}
     </button>

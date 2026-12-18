@@ -316,7 +316,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex h-[calc(100vh-4rem)] w-full">
+  <div class="flex h-[calc(100dvh-4rem)] w-full">
     <!-- Chat history rail (desktop) -->
     <AiChatSidebar
       v-if="state === 'ready'"

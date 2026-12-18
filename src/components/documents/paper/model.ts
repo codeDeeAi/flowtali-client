@@ -2,10 +2,11 @@
  * One shape for everything printed. Invoices and receipts are mapped onto it
  * here, so a design only decides where things go, never how they are computed.
  */
-import type { IInvoice, IInvoiceBankAccount } from '@/services/invoice.service'
+import type { IInvoice, IInvoiceBankAccount, IInvoiceItem } from '@/services/invoice.service'
 import type { ReceiptDocModel } from '@/components/receipt/receiptDocument'
+import type { IRentMonth } from '@/services/receipt.service'
 import { asText, onColour } from './colour'
-import { designFont } from './designs'
+import { RECEIPT_DESIGNS, designFont } from './designs'
 
 type T = (key: string, named?: Record<string, unknown>) => string
 
@@ -16,6 +17,16 @@ export interface PaperLine {
   rate: string
   amount: string
   isTime: boolean
+  image: string
+  /** Facts only some designs print. */
+  value: number
+  count: number
+  date: string
+  stageTotal: number
+  stageBefore: number
+  marks: string
+  code: string
+  weight: number
 }
 export interface PaperBank {
   heading: string
@@ -64,6 +75,16 @@ export interface PaperDoc {
   topBar: boolean
   footerLine: boolean
   tag: boolean
+  terms: string
+  /** What the chosen design asks for beyond the usual fields. */
+  details: Record<string, string | null | undefined>
+  /** Payments recorded against an invoice, for running accounts. */
+  payments: { date: string | null; amount: number }[]
+  rentMonths: IRentMonth[]
+  paidIso: string
+  money: (n: number) => string
+  day: (iso: string | null | undefined, weekday?: boolean) => string
+  shortDay: (iso: string | null | undefined) => string
 }
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
@@ -78,11 +99,18 @@ export const moneyFormatter = (currency: string, locale: string) => {
     + Math.abs(Number(n ?? 0)).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-export const formatPaperDate = (d: string | null | undefined, locale: string) => {
+/** "€12,480.00" → "€12,480": cents say nothing in a headline when there are none. */
+export const short = (amount: string) => amount.replace(/[.,]00(?!\d)/, '')
+
+/** Type size that keeps a line inside a width. `ratio` is the face's average letter width. */
+export const fitText = (text: string, width: number, most: number, ratio: number) =>
+  Math.min(most, Math.floor(width / (Math.max(text.length, 1) * ratio)))
+
+export const formatPaperDate = (d: string | null | undefined, locale: string, options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' }) => {
   if (!d) return ''
   const [y, m, day] = d.slice(0, 10).split('-')
   if (!y || !m || !day) return d
-  return new Date(+y, +m - 1, +day).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Date(+y, +m - 1, +day).toLocaleDateString(locale, options)
 }
 
 /** Short enough to sit inside a stamp. */
@@ -93,11 +121,17 @@ export const formatSealDate = (d: string | null | undefined, locale: string) => 
   return new Date(+y, +m - 1, +day).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })
 }
 
+const dates = (locale: string) => ({
+  day: (d: string | null | undefined, weekday = false) =>
+    formatPaperDate(d, locale, { year: 'numeric', month: 'long', day: 'numeric', ...(weekday ? { weekday: 'long' as const } : {}) }),
+  shortDay: (d: string | null | undefined) => formatPaperDate(d, locale, { month: 'short', day: 'numeric' }),
+})
+
 const TIME_UNITS = new Set(['hr', 'hrs', 'hour', 'hours', 'day', 'days'])
 const PLAIN_UNITS = new Set(['', 'item', 'items'])
 
 function toLines(
-  items: { description: string; qty: number; unit: string; rate: number }[],
+  items: IInvoiceItem[],
   money: (n: number) => string,
   locale: string,
 ): PaperLine[] {
@@ -112,6 +146,15 @@ function toLines(
       rate: money(item.rate),
       amount: money(Number(item.qty) * Number(item.rate)),
       isTime: TIME_UNITS.has(unit.toLowerCase()),
+      image: item.image_url ?? '',
+      value: Number(item.qty) * Number(item.rate) || 0,
+      count: Number(item.qty) || 0,
+      date: item.date?.slice(0, 10) ?? '',
+      stageTotal: Number(item.stage_total) || 0,
+      stageBefore: Number(item.stage_before) || 0,
+      marks: item.marks ?? '',
+      code: item.hs_code ?? '',
+      weight: Number(item.weight) || 0,
     }
   })
 }
@@ -229,6 +272,8 @@ export function invoiceToPaper(doc: IInvoice, t: T, locale: string): PaperDoc {
     seal: doc.stamp ? { text: doc.stamp, colour: asText(doc.stamp_color || '#5a5f66') } : null,
     watermark: doc.show_watermark ? doc.watermark_text ?? '' : '',
     topBar: doc.show_top_bar, footerLine: doc.show_footer_line, tag: doc.show_flowtali_tag,
+    terms: doc.payment_terms ?? '', details: doc.details ?? {}, payments: doc.payments ?? [], rentMonths: [],
+    paidIso: doc.paid_at?.slice(0, 10) ?? '', money, ...dates(locale),
   }
 }
 
@@ -237,7 +282,8 @@ const OWES = ['UNPAID', 'PARTIALLY PAID']
 
 export function receiptToPaper(form: ReceiptDocModel, t: T, locale: string, stampColour?: string | null): PaperDoc {
   const money = moneyFormatter(form.currency, locale)
-  const design = form.theme || 'classic'
+  // An invoice-only design can arrive here from the invoice being receipted.
+  const design = (RECEIPT_DESIGNS as readonly string[]).includes(form.theme) ? form.theme : 'classic'
   const subtotal = form.items.reduce((s, i) => s + Number(i.qty) * Number(i.rate), 0)
   const discountAmt = form.discountType === 'percent' ? subtotal * Number(form.discount) / 100 : Number(form.discount)
   const taxes = form.taxes.reduce(
@@ -295,5 +341,7 @@ export function receiptToPaper(form: ReceiptDocModel, t: T, locale: string, stam
     seal: form.stamp ? { text: stampLabel, colour: asText(BUILT_IN_STAMPS[form.stamp] ?? stampColour ?? '#5a5f66') } : null,
     watermark: form.showWatermark ? form.watermarkText : '',
     topBar: form.showTopBar, footerLine: form.showFooterLine, tag: form.showFlowtaliTag,
+    terms: '', details: form.details ?? {}, payments: [], rentMonths: form.rentMonths ?? [],
+    paidIso: (form.paidAt || form.issueDate).slice(0, 10), money, ...dates(locale),
   }
 }

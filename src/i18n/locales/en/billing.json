@@ -84,7 +84,7 @@
     "customBranding": "Custom branding & logo",
     "removeBranding": "Remove Flowtali branding",
     "allCurrencies": "All 11 currencies",
-    "allTemplates": "All 8 letterhead templates",
+    "allTemplates": "All 13 letterhead templates",
     "stampWatermark": "Stamps & watermarks",
     "prioritySupport": "Priority support",
     "teamRoles": "Team roles & permissions",
@@ -135,5 +135,40 @@
       "descUsd": "Pay once by card. You'll renew manually before your plan expires."
     },
     "continue": "Continue to payment"
+  },
+  "savedCard": {
+    "title": "Upgrade to {plan}",
+    "today": "Charged today",
+    "plan": "Plan",
+    "monthly": "monthly",
+    "annual": "yearly",
+    "cardEnding": "{brand} ending in {last4}",
+    "terms": {
+      "monthly": "Your new month starts today. The plan renews on this card every month until you turn that off.",
+      "annual": "Your new year starts today. The plan renews on this card every year until you turn that off."
+    },
+    "pay": "Pay {amount}",
+    "paying": "Paying…",
+    "other": "Pay another way",
+    "otherCurrency": "Your saved card pays in {currency}. Go back and choose {currency} to use it.",
+    "pendingTitle": "Waiting for your bank",
+    "pendingText": "Your bank is still confirming the payment. We’ll change your plan as soon as it does. You can close this, and you won’t be charged twice.",
+    "failedTitle": "Your plan hasn’t changed",
+    "nothingCharged": "Nothing was charged, and you’re still on {plan}.",
+    "unknownTitle": "We couldn’t confirm the payment",
+    "unknownText": "The connection dropped before we got an answer. Look in your billing history before you try again.",
+    "reasons": {
+      "declined": "Your bank declined this card.",
+      "insufficient_funds": "There isn’t enough money on this card.",
+      "expired_card": "This card has expired.",
+      "card_unusable": "This card can’t be used any more.",
+      "authentication_required": "Your bank wants you to confirm this payment yourself, which you can do on the payment page.",
+      "no_card": "There’s no saved card for this currency.",
+      "card_changed": "The saved card changed while this page was open. Check it and try again.",
+      "price_changed": "The price changed while this page was open. Check it and try again.",
+      "payment_in_progress": "Your plan’s renewal is being paid right now. Try again in a few minutes.",
+      "not_an_upgrade": "This change can’t be paid with the saved card.",
+      "unavailable": "We couldn’t charge this card right now."
+    }
   }
 }

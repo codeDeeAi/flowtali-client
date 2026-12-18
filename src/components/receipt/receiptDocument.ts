@@ -1,4 +1,4 @@
-import type { IReceipt } from '@/services/receipt.service'
+import type { IReceipt, IReceiptItem, IRentMonth } from '@/services/receipt.service'
 
 /**
  * What a receipt document renders from. Same camelCase shape as the receipt
@@ -29,7 +29,9 @@ export interface ReceiptDocModel {
   toEmail: string
   toPhone: string
   toAddress: string
-  items: { id: number; description: string; qty: number; unit: string; rate: number }[]
+  items: (IReceiptItem & { id: number })[]
+  details?: Record<string, string | null>
+  rentMonths?: IRentMonth[]
   taxes: { id: number; label: string; rate: number; type: 'percent' | 'flat' }[]
   discountType: 'percent' | 'flat'
   discount: number
@@ -90,6 +92,8 @@ export function receiptToForm(rec: IReceipt): ReceiptDocModel & {
     taxes:                 (rec.taxes ?? []).map((t, i) => ({ type: 'percent' as 'percent' | 'flat', ...t, id: i + 1 })),
     discountType:          rec.discount_type === 'flat' ? 'flat' : 'percent',
     discount:              Number(rec.discount ?? 0),
+    details:               rec.details ?? {},
+    rentMonths:            rec.rent_months ?? [],
     theme:                 rec.theme,
     accentColor:           rec.accent_color,
     fontFamily:            rec.font_family ?? 'var(--font-sans)',

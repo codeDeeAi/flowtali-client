@@ -1,13 +1,12 @@
 {
   "title": "Projects",
-  "count": "no projects | one project | {count} projects",
-  "new": "New Project",
+  "new": "New project",
   "search": "Search projects…",
   "status": {
     "all": "All",
     "draft": "Draft",
     "active": "Active",
-    "on_hold": "On Hold",
+    "on_hold": "On hold",
     "completed": "Completed",
     "cancelled": "Cancelled"
   },
@@ -19,64 +18,57 @@
     "cancelled": "No longer proceeding"
   },
   "empty": {
-    "title": "No projects found",
-    "filterHint": "Try adjusting your filters",
-    "createHint": "Create your first project to get started",
-    "createLink": "Create a project"
-  },
-  "card": {
-    "contract": "Contract"
+    "title": "No projects match",
+    "filterHint": "Try another word or show all projects.",
+    "createHint": "Start one for your next job and link its documents to it.",
+    "createLink": "Create a project",
+    "first": "No projects yet"
   },
   "create": {
-    "title": "New Project",
-    "subtitle": "Track invoices, receipts, and files under one project"
+    "title": "New project",
+    "subtitle": "Keep the invoices, receipts and files for one job together."
   },
   "edit": {
-    "title": "Edit Project"
+    "title": "Edit project"
   },
   "sections": {
-    "identity": "Project Identity",
+    "identity": "About the project",
     "status": "Status",
-    "financials": "Financials & Timeline"
+    "financials": "Money and dates",
+    "identityHint": "What it is and who it is for.",
+    "statusHint": "Where the work stands. You can change it at any time.",
+    "financialsHint": "What was agreed, and when it runs."
   },
   "fields": {
     "number": "Number",
-    "projectNumber": "Project Number",
     "title": "Title",
     "description": "Description",
     "client": "Client",
-    "initialStatus": "Initial Status",
-    "statusTracking": "Status Tracking",
+    "statusTracking": "Status changes",
     "currency": "Currency",
-    "contractValue": "Contract Value",
-    "startDate": "Start Date",
-    "endDate": "End Date"
+    "contractValue": "Contract value",
+    "startDate": "Start date",
+    "endDate": "End date"
   },
   "placeholders": {
     "number": "PRJ-001",
     "title": "e.g. Website Redesign for Acme Corp",
-    "titleShort": "Website Redesign",
-    "description": "Scope, goals, or notes about this project…",
-    "descriptionShort": "Optional project description…",
-    "contractValue": "0.00"
+    "description": "Scope, goals, or notes about this project…"
   },
   "noClientAssigned": "No client assigned",
   "noClient": "No client",
   "tracking": {
-    "manual": "Manual",
+    "manual": "By hand",
     "manualDesc": "You control status changes",
-    "auto": "Auto",
-    "autoDesc": "Updates based on payments",
-    "autoOption": "Auto (based on payments)"
+    "auto": "Automatic",
+    "autoDesc": "Updates based on payments"
   },
   "cancel": "Cancel",
   "creating": "Creating…",
-  "createProject": "Create Project",
+  "createProject": "Create project",
   "saving": "Saving…",
-  "saveChanges": "Save Changes",
+  "saveChanges": "Save changes",
   "tabs": {
-    "overview": "Overview",
-    "client": "Client",
     "invoices": "Invoices",
     "receipts": "Receipts",
     "letterheads": "Letterheads",
@@ -84,68 +76,57 @@
     "files": "Files"
   },
   "details": {
-    "title": "Details",
-    "number": "Number",
-    "client": "Client",
-    "statusTracking": "Status Tracking",
-    "startDate": "Start Date",
-    "endDate": "End Date",
-    "description": "Description"
+    "title": "Details"
   },
   "financials": {
     "title": "Financials",
-    "contractValue": "Contract Value",
-    "totalInvoiced": "Total Invoiced",
-    "totalReceived": "Total Received",
-    "balance": "Balance",
-    "paymentProgress": "Payment progress"
+    "contractValue": "Contract value",
+    "totalInvoiced": "Invoiced",
+    "totalReceived": "Received",
+    "balance": "Still owed",
+    "share": "{percent}% of what you invoiced has arrived."
   },
   "clientPanel": {
-    "noClientAssigned": "No client assigned",
-    "assignHint": "Assign a client to track who this project is for",
+    "assignHint": "No client yet. Choose who this project is for.",
     "noEmail": "No email on record",
-    "changeClient": "Change Client",
-    "assignClient": "Assign Client",
-    "noClientsFound": "No clients found"
+    "changeClient": "Change client",
+    "assignClient": "Choose a client",
+    "noClientsFound": "No clients found",
+    "removeClient": "Remove client"
   },
   "linked": {
-    "noInvoices": "No invoices linked.",
-    "noReceipts": "No receipts linked.",
-    "noLetterheads": "No letterheads linked.",
-    "noFiles": "No files yet.",
-    "noActivity": "No activity yet."
+    "invoices": "No invoices on this project yet.",
+    "receipts": "No receipts on this project yet.",
+    "letterheads": "No letterheads on this project yet.",
+    "files": "Keep links to briefs, designs and contracts here.",
+    "activity": "Nothing has happened yet."
   },
   "notes": {
-    "add": "Add a Note",
-    "addBtn": "Add Note"
+    "add": "Add a note",
+    "addBtn": "Add note",
+    "placeholder": "What should the team know?"
   },
   "deleteModal": {
-    "title": "Delete Project?",
-    "body": "This will permanently delete this project. Linked invoices and receipts will not be deleted.",
-    "cancel": "Cancel",
+    "title": "Delete this project?",
+    "body": "Its notes and file links go with it. The invoices and receipts stay.",
     "delete": "Delete",
     "deleting": "Deleting…"
   },
   "linkModal": {
-    "invoice": "Link Invoice",
-    "receipt": "Link Receipt",
-    "letterhead": "Link Letterhead",
-    "noInvoices": "No invoices found",
-    "noReceipts": "No receipts found",
-    "noLetterheads": "No letterheads found"
+    "invoice": "Link an invoice",
+    "receipt": "Link a receipt",
+    "letterhead": "Link a letterhead",
+    "none": "Nothing to link here."
   },
   "fileModal": {
-    "title": "Add File",
+    "title": "Add a file link",
     "name": "Name",
-    "type": "Type",
-    "linkUrl": "Link / URL",
-    "uploadedFile": "Uploaded File",
-    "cancel": "Cancel",
-    "add": "Add File",
-    "adding": "Adding…"
+    "linkUrl": "Link",
+    "add": "Add link",
+    "adding": "Adding…",
+    "text": "Link to a file kept in Google Drive, Dropbox, Figma or anywhere else."
   },
   "notFound": "Project not found",
-  "back": "Back to projects",
   "toasts": {
     "loadFailed": "Failed to load project.",
     "created": "Project created.",
@@ -157,20 +138,48 @@
     "linked": "Linked successfully.",
     "removed": "Removed.",
     "removeFailed": "Failed to remove.",
-    "nameUrlRequired": "Name and URL are required.",
-    "fileAdded": "File added.",
+    "nameUrlRequired": "Enter a name and a link.",
     "fileAddFailed": "Failed to add file.",
     "fileRemoved": "File removed.",
     "fileRemoveFailed": "Failed to remove file.",
-    "noteAdded": "Note added.",
     "noteAddFailed": "Failed to add note.",
     "clientUpdateFailed": "Failed to update client.",
-    "numberRequired": "Project number is required.",
-    "titleRequired": "Project title is required.",
-    "numberTitleRequired": "Number and title are required.",
+    "numberRequired": "Enter a project number.",
+    "titleRequired": "Enter a title.",
     "notFound": "Project not found.",
     "linkFailed": "Failed to link.",
     "clientAssigned": "Client assigned.",
     "clientRemoved": "Client removed."
-  }
+  },
+  "filter": "Show projects",
+  "listFailed": "The projects didn’t load.",
+  "loadFailed": "The project didn’t load",
+  "documentsFailed": "Some documents didn’t load.",
+  "filesFailed": "The files didn’t load.",
+  "activityFailed": "The activity didn’t load.",
+  "searchFailed": "The search didn’t work. Try again.",
+  "retry": "Try again",
+  "table": {
+    "project": "Project",
+    "dates": "Dates",
+    "documents": "Documents"
+  },
+  "dates": {
+    "both": "{from} to {to}",
+    "from": "From {date}",
+    "until": "Until {date}",
+    "none": "No dates"
+  },
+  "noValue": "Not set",
+  "editBtn": "Edit",
+  "newDoc": {
+    "invoice": "New invoice",
+    "receipt": "New receipt",
+    "letterhead": "New letterhead"
+  },
+  "linkExisting": "Link an existing one",
+  "unlink": "Unlink {name} from this project",
+  "removeFile": "Remove {name}",
+  "by": "{name}, {when}",
+  "older": "Show older"
 }

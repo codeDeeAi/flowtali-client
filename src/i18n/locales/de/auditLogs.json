@@ -20,5 +20,7 @@
   "failed": "Fehlgeschlagen",
   "ok": "OK",
   "fail": "Fehler",
-  "empty": "Keine Audit-Protokolle gefunden"
+  "empty": "Keine Audit-Protokolle gefunden",
+  "from": "Von",
+  "to": "Bis"
 }

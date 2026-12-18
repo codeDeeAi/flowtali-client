@@ -21,6 +21,21 @@ export interface ISubscriptionPlan {
   }
 }
 
+export interface ISavedCard {
+  brand: string | null
+  last4: string | null
+  exp_month: string | null
+  exp_year: string | null
+  expired?: boolean
+}
+
+export interface IUpgradeResult {
+  state: 'succeeded' | 'pending' | 'failed'
+  reason: string | null
+  reference: string | null
+  subscription: ISubscription
+}
+
 export interface ISubscription {
   id: string
   status: 'trial' | 'active' | 'past_due' | 'cancelled' | 'expired'
@@ -34,12 +49,9 @@ export interface ISubscription {
   free_window_expired: boolean
   free_access_ends_at: string | null
   auto_renew: boolean
-  card: {
-    brand: string | null
-    last4: string | null
-    exp_month: string | null
-    exp_year: string | null
-  } | null
+  card: ISavedCard | null
+  /** The card that can pay for an upgrade in each currency, without a checkout. */
+  saved_cards?: Record<'NGN' | 'USD', ISavedCard | null>
   plan: {
     id: string
     slug: string
@@ -80,6 +92,16 @@ export const SubscriptionService = {
       `/api/v1/orgs/${orgId}/subscription/initialize`,
       payload,
     )
+  },
+
+  // Charges the saved card. The server sets the price and picks the card; the
+  // confirmed_* values only prove what the person agreed to.
+  upgrade(orgId: string, payload: { plan: string; interval: 'monthly' | 'annual'; currency: 'NGN' | 'USD'; confirmed_amount: number; confirmed_last4: string }) {
+    return http.post<{ data: IUpgradeResult }>(`/api/v1/orgs/${orgId}/subscription/upgrade`, payload)
+  },
+
+  upgradeStatus(orgId: string, reference: string) {
+    return http.get<{ data: IUpgradeResult }>(`/api/v1/orgs/${orgId}/subscription/upgrade/${reference}`)
   },
 
   verify(orgId: string, reference: string) {

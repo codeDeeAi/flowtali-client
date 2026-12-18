@@ -20,5 +20,7 @@
   "failed": "Échec",
   "ok": "OK",
   "fail": "Échec",
-  "empty": "Aucun journal d'audit trouvé"
+  "empty": "Aucun journal d'audit trouvé",
+  "from": "À partir du",
+  "to": "Jusqu’au"
 }

@@ -84,7 +84,7 @@
     "customBranding": "Individuelles Branding & Logo",
     "removeBranding": "Flowtali-Branding entfernen",
     "allCurrencies": "Alle 11 Währungen",
-    "allTemplates": "Alle 8 Briefkopfvorlagen",
+    "allTemplates": "Alle 13 Briefkopfvorlagen",
     "stampWatermark": "Stempel & Wasserzeichen",
     "prioritySupport": "Priorisierter Support",
     "teamRoles": "Teamrollen & Berechtigungen",
@@ -135,5 +135,40 @@
       "descUsd": "Einmalig per Karte bezahlen. Sie verlängern manuell, bevor Ihr Plan abläuft."
     },
     "continue": "Weiter zur Zahlung"
+  },
+  "savedCard": {
+    "title": "Zu {plan} wechseln",
+    "today": "Heute fällig",
+    "plan": "Tarif",
+    "monthly": "monatlich",
+    "annual": "jährlich",
+    "cardEnding": "{brand} mit Endziffern {last4}",
+    "terms": {
+      "monthly": "Ihr neuer Monat beginnt heute. Der Tarif verlängert sich monatlich über diese Karte, bis Sie das ausschalten.",
+      "annual": "Ihr neues Jahr beginnt heute. Der Tarif verlängert sich jährlich über diese Karte, bis Sie das ausschalten."
+    },
+    "pay": "{amount} bezahlen",
+    "paying": "Zahlung läuft…",
+    "other": "Anders bezahlen",
+    "otherCurrency": "Ihre gespeicherte Karte zahlt in {currency}. Gehen Sie zurück und wählen Sie {currency}, um sie zu verwenden.",
+    "pendingTitle": "Warten auf Ihre Bank",
+    "pendingText": "Ihre Bank bestätigt die Zahlung noch. Sobald das geschehen ist, stellen wir Ihren Tarif um. Sie können dieses Fenster schließen. Es wird nicht doppelt abgebucht.",
+    "failedTitle": "Ihr Tarif ist unverändert",
+    "nothingCharged": "Es wurde nichts abgebucht, und Sie haben weiterhin {plan}.",
+    "unknownTitle": "Die Zahlung ließ sich nicht bestätigen",
+    "unknownText": "Die Verbindung brach ab, bevor eine Antwort kam. Sehen Sie in Ihrem Zahlungsverlauf nach, bevor Sie es erneut versuchen.",
+    "reasons": {
+      "declined": "Ihre Bank hat diese Karte abgelehnt.",
+      "insufficient_funds": "Die Karte ist nicht ausreichend gedeckt.",
+      "expired_card": "Diese Karte ist abgelaufen.",
+      "card_unusable": "Diese Karte kann nicht mehr verwendet werden.",
+      "authentication_required": "Ihre Bank möchte, dass Sie die Zahlung selbst bestätigen. Das geht auf der Zahlungsseite.",
+      "no_card": "Für diese Währung ist keine Karte gespeichert.",
+      "card_changed": "Die gespeicherte Karte wurde inzwischen geändert. Prüfen Sie sie und versuchen Sie es erneut.",
+      "price_changed": "Der Preis hat sich inzwischen geändert. Prüfen Sie ihn und versuchen Sie es erneut.",
+      "payment_in_progress": "Die Verlängerung Ihres Tarifs wird gerade bezahlt. Versuchen Sie es in ein paar Minuten erneut.",
+      "not_an_upgrade": "Dieser Wechsel lässt sich nicht mit der gespeicherten Karte bezahlen.",
+      "unavailable": "Diese Karte konnte gerade nicht belastet werden."
+    }
   }
 }

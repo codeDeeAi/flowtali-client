@@ -113,7 +113,7 @@ function apply() {
                 </button>
               </div>
             </div>
-            <div class="w-full grow" :class="trying === 'till' ? 'max-w-[340px]' : 'max-w-[560px]'">
+            <div class="w-full grow" :class="trying === 'till' || trying === 'tag' ? 'max-w-[340px]' : trying === 'thanks' ? 'max-w-[440px]' : 'max-w-[560px]'">
               <Transition name="lay" mode="out-in">
                 <div :key="trying">
                   <InvoiceDocument v-if="kind === 'invoice'" :doc="big.invoice" fit thumbnail />

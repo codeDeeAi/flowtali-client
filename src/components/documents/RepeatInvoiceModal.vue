@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppDate from '@/components/form/AppDate.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useNotification } from '@/composables/notification.ts'
 import { InvoiceService, type IInvoice, type RecurrenceFrequency } from '@/services/invoice.service'
@@ -109,11 +110,11 @@ async function save(stop = false) {
             <div class="grid grid-cols-2 gap-3">
               <label class="space-y-1">
                 <span class="block text-xs text-gray-700">{{ t('recurring.next') }}</span>
-                <input v-model="nextDate" type="date" :min="todayIso()" class="app-inp w-full text-sm" />
+                <AppDate v-model="nextDate" :min="todayIso()" required :aria-label="t('recurring.next')" />
               </label>
               <label class="space-y-1">
                 <span class="block text-xs text-gray-700">{{ t('recurring.endsAt') }}</span>
-                <input v-model="endsAt" type="date" :min="nextDate" class="app-inp w-full text-sm" />
+                <AppDate v-model="endsAt" :min="nextDate" :aria-label="t('recurring.endsAt')" />
               </label>
             </div>
 

@@ -25,5 +25,35 @@
     "text": "Der Link ist vielleicht alt oder falsch getippt. Ihre Dokumente sind sicher.",
     "home": "Zur Übersicht",
     "back": "Zurück"
+  },
+  "field": {
+    "choose": "Auswählen",
+    "search": "Suchen",
+    "none": "Keine Treffer für diese Suche.",
+    "pickDate": "Datum wählen",
+    "today": "Heute",
+    "clear": "Löschen",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "prevYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr"
+  },
+  "paging": {
+    "range": "{from} bis {to} von {total}",
+    "label": "Seiten",
+    "prev": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "page": "Seite {n}"
+  },
+  "dialog": {
+    "close": "Schließen"
+  },
+  "toast": {
+    "region": "Meldungen",
+    "close": "Meldung schließen",
+    "success": "Erledigt:",
+    "error": "Problem:",
+    "warning": "Hinweis:",
+    "info": "Info:"
   }
 }

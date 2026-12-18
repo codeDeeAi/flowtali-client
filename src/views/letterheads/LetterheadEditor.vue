@@ -6,11 +6,14 @@ import LetterSheet, { type LetterDoc } from '@/components/documents/paper/Letter
 import DesignPicker from '@/components/documents/paper/DesignPicker.vue'
 import { ACCENT_SWATCHES, DEFAULT_ACCENT, DESIGN_FONT_VALUE, FONT_CHOICES } from '@/components/documents/paper/designs'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
+import AppDate from '@/components/form/AppDate.vue'
 import { useLoaders } from '@/composables/loaders.ts'
 import { useNotification } from '@/composables/notification.ts'
 import ShareLinkModal from '@/components/modals/ShareLinkModal.vue'
 import { useAuthStore } from '@/stores/auth'
 import { LetterheadService, type ILetterheadDraftData } from '@/services/letterhead.service'
+import DesignFields from '@/components/documents/DesignFields.vue'
 import { MediaService } from '@/services/media.service'
 import { AiService } from '@/services/ai.service'
 import type { AiTone, AiLength, AiTransformAction } from '@/types/ai.types'
@@ -58,6 +61,9 @@ const form = ref({
   footerLeft: '',
   footerCenter: '',
   footerRight: 'Page {page} of {total}',
+
+  // Facts only the chosen design prints
+  details:      {} as Record<string, string | null>,
 
   // Design
   theme:        'classic' as string,
@@ -289,6 +295,7 @@ const previewDoc = computed<LetterDoc>(() => ({
   ref_number: form.value.refNumber,
   show_date: form.value.showDate,
   show_ref: form.value.showRef,
+  details: form.value.details,
   theme: form.value.theme,
   accent_color: form.value.accentColor,
   font_family: form.value.fontFamily,
@@ -360,6 +367,7 @@ const handleSave = async () => {
       ref_number:       form.value.refNumber,
       show_date:        form.value.showDate,
       show_ref:         form.value.showRef,
+      details:          form.value.details,
       theme:            form.value.theme,
       accent_color:     form.value.accentColor,
       font_family:      form.value.fontFamily,
@@ -402,7 +410,7 @@ const handleSave = async () => {
 </script>
 
 <template>
-  <div class="flex flex-col h-screen overflow-hidden bg-gray-100">
+  <div class="flex flex-col h-dvh overflow-hidden bg-gray-100">
 
     <!-- Top bar -->
     <div class="flex items-center justify-between px-4 md:px-5 h-13 border-b border-gray-400 bg-gray-100/90 backdrop-blur-md shrink-0 z-20">
@@ -724,6 +732,7 @@ const handleSave = async () => {
               <p class="text-[10px] uppercase tracking-wider text-gray-700 mb-2">{{ t('invoiceEditor.design.theme') }}</p>
               <DesignPicker v-model:design="form.theme" v-model:accent="form.accentColor" kind="letterhead" :brand-colours="orgBrandColors" />
             </div>
+            <DesignFields v-model="form.details" :design="form.theme" />
 
             <div class="h-px bg-gray-400"></div>
 
@@ -762,9 +771,7 @@ const handleSave = async () => {
             <!-- Font -->
             <div class="space-y-1">
               <p class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('invoiceEditor.design.fontFamily') }}</p>
-              <select v-model="form.fontFamily" class="app-select text-sm">
-                <option v-for="f in fonts" :key="f.value" :value="f.value">{{ f.label }}</option>
-              </select>
+              <AppSelect v-model="form.fontFamily" :options="fonts" :aria-label="t('invoiceEditor.design.fontFamily')" />
             </div>
 
             <!-- Header layout -->
@@ -860,7 +867,7 @@ const handleSave = async () => {
               </div>
               <div class="space-y-1">
                 <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('letterheadView.doc.date') }}</label>
-                <input v-model="form.date" type="date" class="app-inp text-sm" />
+                <AppDate v-model="form.date" :aria-label="t('common.table.date')" />
               </div>
               <div class="space-y-1">
                 <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('letterheadEditor.settings.refNumber') }}</label>
@@ -868,9 +875,7 @@ const handleSave = async () => {
               </div>
               <div class="space-y-1">
                 <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('letterheadEditor.settings.paperSize') }}</label>
-                <select v-model="form.paperSize" class="app-select text-sm">
-                  <option>A4</option><option>Letter</option><option>Legal</option>
-                </select>
+                <AppSelect v-model="form.paperSize" :options="['A4', 'Letter', 'Legal']" :aria-label="t('letterheadEditor.settings.paperSize')" />
               </div>
               <div class="space-y-1">
                 <label class="text-[10px] uppercase tracking-wider text-gray-700">{{ t('letterheadEditor.settings.orientation') }}</label>

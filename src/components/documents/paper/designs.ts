@@ -1,9 +1,11 @@
 /** Every paper design, what it is drawn with and what it can be used for. */
 export type DocKind = 'invoice' | 'receipt' | 'letterhead'
 
-export const INVOICE_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'executive', 'trade'] as const
-export const RECEIPT_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'executive', 'trade', 'till', 'book'] as const
-export const LETTER_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'legal', 'executive', 'proposal', 'school'] as const
+export const INVOICE_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'executive', 'trade', 'catalogue', 'headline', 'statement', 'stages', 'folio', 'export'] as const
+export const RECEIPT_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'executive', 'trade', 'till', 'book', 'thanks', 'certificate', 'rent', 'ticket', 'tag'] as const
+export const LETTER_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'legal', 'executive', 'proposal', 'school', 'monogram', 'centred', 'spine', 'ground', 'window'] as const
+/** Designs both kinds have, so an organisation can make one its default. */
+export const SHARED_DESIGNS = ['classic', 'modern', 'minimal', 'bold', 'executive', 'trade'] as const
 
 export type InvoiceDesign = (typeof INVOICE_DESIGNS)[number]
 export type ReceiptDesign = (typeof RECEIPT_DESIGNS)[number]
@@ -13,6 +15,9 @@ export type LetterDesign = (typeof LETTER_DESIGNS)[number]
 export const DESIGN_COLOUR: Record<string, string> = {
   classic: '#1f3a68', modern: '#2747d8', minimal: '#1c1c1c', bold: '#5b1440', executive: '#173b33',
   trade: '#f7c600', till: '#111111', book: '#1c2f57', legal: '#173b33', proposal: '#2747d8', school: '#7a1533',
+  catalogue: '#1d6a5b', headline: '#d6361f', thanks: '#0b5a7d', certificate: '#6a1f3c', monogram: '#1f4e8c', centred: '#5c2036',
+  statement: '#8a3b12', stages: '#b4532a', folio: '#24506b', export: '#0f5c7a', rent: '#2f5d3a', ticket: '#3b2a86', tag: '#c2410c',
+  spine: '#c81e5b', ground: '#24543b', window: '#005f73',
 }
 
 export const DEFAULT_ACCENT = '#0b3b2a'
@@ -33,6 +38,36 @@ const FONT: Record<string, string> = {
   legal: "'Bitter Variable'",
   proposal: "'Reddit Sans Variable'",
   school: "'Commissioner Variable'",
+  catalogue: "'Red Hat Text Variable'",
+  headline: "'Sofia Sans Variable'",
+  thanks: "'Andada Pro Variable'",
+  certificate: "'Libre Caslon Text'",
+  monogram: "'Newsreader Variable'",
+  centred: "'EB Garamond Variable'",
+  statement: "'Asap Variable'",
+  stages: "'Encode Sans Variable'",
+  folio: "'Spectral'",
+  export: "'Saira Semi Condensed'",
+  rent: "'Zilla Slab'",
+  ticket: "'Anek Latin Variable'",
+  tag: "'Sometype Mono Variable'",
+  spine: "'Epilogue Variable'",
+  ground: "'Alegreya Sans'",
+  window: "'Fira Sans'",
+}
+
+/** A second face for large type. Used only with the design's own font. */
+const DISPLAY: Record<string, string> = {
+  catalogue: "'Red Hat Display Variable'",
+  headline: "'Sofia Sans Extra Condensed Variable'",
+  certificate: "'Libre Caslon Display'",
+  ticket: "'Big Shoulders Display Variable'",
+  tag: "'Big Shoulders Display Variable'",
+  spine: "'Syne Variable'",
+}
+export function displayFont(design: string, font: string): string {
+  const key = design.split('-').pop()!
+  return DISPLAY[key] && font.startsWith(FONT[key]!) ? `${DISPLAY[key]}, ${font}` : font
 }
 
 /**
@@ -63,5 +98,9 @@ export const FONT_CHOICES = [
 export function paperSize(design: string): { width: number; height: number } {
   if (design === 'till') return { width: 340, height: 0 }
   if (design === 'book') return { width: 794, height: 430 }
+  if (design === 'thanks') return { width: 559, height: 794 }
+  if (design === 'ticket') return { width: 794, height: 316 }
+  if (design === 'tag') return { width: 300, height: 772 }
+  if (design === 'certificate' || design === 'rent') return { width: 794, height: 560 }
   return { width: 794, height: 1123 }
 }

@@ -116,5 +116,39 @@
     "new": "{count} neu",
     "markAll": "Alle als gelesen markieren",
     "empty": "Noch keine Benachrichtigungen"
+  },
+  "install": {
+    "title": "Flowtali installieren",
+    "text": "Direkt vom Home-Bildschirm öffnen.",
+    "action": "Installieren",
+    "menu": "App installieren",
+    "dismiss": "Nicht jetzt",
+    "done": "Fertig",
+    "stepsIntro": "Auf Apple-Geräten fügen Sie die App selbst hinzu. Dreimal tippen genügt.",
+    "openSafari": "Dieser Browser kann keine Apps installieren. Öffnen Sie flowtali.com in Safari und wählen Sie im Menü „App installieren“.",
+    "steps": {
+      "share": {
+        "title": "Tippen Sie auf „Teilen“",
+        "text": "Sie finden es in der Browserleiste. Falls nicht, tippen Sie zuerst auf die drei Punkte."
+      },
+      "add": {
+        "title": "Wählen Sie „Zum Home-Bildschirm“",
+        "text": "Scrollen Sie in der Liste nach unten."
+      },
+      "confirm": {
+        "title": "Tippen Sie auf „Hinzufügen“",
+        "text": "Flowtali erscheint neben Ihren anderen Apps."
+      }
+    },
+    "signInAgain": "Beim ersten Öffnen melden Sie sich noch einmal an."
+  },
+  "update": {
+    "available": "Eine neue Version ist bereit.",
+    "now": "Aktualisieren",
+    "updating": "Wird aktualisiert…"
+  },
+  "online": {
+    "offline": "Sie sind offline. Änderungen können erst wieder gespeichert werden, wenn Sie verbunden sind.",
+    "back": "Wieder online"
   }
 }

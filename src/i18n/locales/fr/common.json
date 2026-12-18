@@ -25,5 +25,35 @@
     "text": "Le lien est peut-être ancien ou mal saisi. Vos documents sont en sécurité.",
     "home": "Aller à l’accueil",
     "back": "Retour"
+  },
+  "field": {
+    "choose": "Choisir",
+    "search": "Rechercher",
+    "none": "Aucun résultat pour cette recherche.",
+    "pickDate": "Choisir une date",
+    "today": "Aujourd’hui",
+    "clear": "Effacer",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "prevYear": "Année précédente",
+    "nextYear": "Année suivante"
+  },
+  "paging": {
+    "range": "{from} à {to} sur {total}",
+    "label": "Pages",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {n}"
+  },
+  "dialog": {
+    "close": "Fermer"
+  },
+  "toast": {
+    "region": "Messages",
+    "close": "Fermer le message",
+    "success": "Terminé :",
+    "error": "Problème :",
+    "warning": "Attention :",
+    "info": "Info :"
   }
 }

@@ -2,6 +2,8 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
+import AppDate from '@/components/form/AppDate.vue'
 import { useAuthStore } from '@/stores/auth'
 import { AuditLogService, type IAuditLog, type IAuditLogUser, type IAuditLogEventType } from '@/services/audit-log.service'
 import Pagination from '@/components/ui/Pagination.vue'
@@ -154,9 +156,7 @@ function userInitials(user: IAuditLogUser | null | undefined) {
           {{ isExporting ? t('auditLogs.exporting') : t('auditLogs.exportCsv') }}
         </button>
         <div class="relative">
-          <select v-model="eventFilter" @change="onFilter" class="app-select text-xs py-2 w-40" :disabled="typesLoading">
-            <option v-for="f in eventFilters" :key="f.key" :value="f.key">{{ f.label }}</option>
-          </select>
+          <AppSelect v-model="eventFilter" :options="eventFilters.map(f => ({ value: f.key, label: f.label }))" :disabled="typesLoading" :aria-label="t('auditLogs.table.event')" class="!w-56" @change="onFilter" />
           <Icon v-if="typesLoading" icon="lucide:loader-2" class="absolute right-7 top-1/2 -translate-y-1/2 w-3 h-3 text-green-700 animate-spin pointer-events-none" />
         </div>
       </div>
@@ -171,9 +171,9 @@ function userInitials(user: IAuditLogUser | null | undefined) {
           <input v-model="searchQuery" :placeholder="t('auditLogs.search')" class="app-inp pl-8 text-xs py-2 w-52" />
         </div>
         <div class="flex items-center gap-2">
-          <input v-model="dateFrom" type="date" class="app-inp text-xs py-2 w-36 text-gray-900" @change="onFilter" />
+          <AppDate v-model="dateFrom" :max="dateTo" :aria-label="t('auditLogs.from')" class="!w-44" @change="onFilter" />
           <span class="text-gray-700 text-xs">–</span>
-          <input v-model="dateTo"   type="date" class="app-inp text-xs py-2 w-36 text-gray-900" @change="onFilter" />
+          <AppDate v-model="dateTo" :min="dateFrom" :aria-label="t('auditLogs.to')" class="!w-44" @change="onFilter" />
         </div>
         <span class="text-xs text-gray-700 ml-auto">{{ t('auditLogs.count', total) }}</span>
       </div>

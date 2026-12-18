@@ -6,7 +6,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import './fonts'
 import './paper.css'
-import { paperSize } from './designs'
+import { displayFont, paperSize } from './designs'
 
 const props = withDefaults(defineProps<{
   design: string
@@ -70,6 +70,7 @@ const pageStyle = computed(() => ({
   transform: scale.value === 1 ? undefined : `scale(${scale.value})`,
   transformOrigin: 'top left',
   fontFamily: props.font,
+  '--display': displayFont(props.design, props.font),
   '--a': props.accent,
   '--at': props.accentText,
   '--on': props.onAccent,

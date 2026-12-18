@@ -116,5 +116,39 @@
     "new": "Nové: {count}",
     "markAll": "Označit vše jako přečtené",
     "empty": "Zatím žádná oznámení"
+  },
+  "install": {
+    "title": "Nainstalovat Flowtali",
+    "text": "Otevírejte ji z plochy.",
+    "action": "Instalovat",
+    "menu": "Nainstalovat aplikaci",
+    "dismiss": "Teď ne",
+    "done": "Hotovo",
+    "stepsIntro": "Apple vyžaduje, abyste ji přidali sami. Stačí tři klepnutí.",
+    "openSafari": "Tento prohlížeč neumí instalovat aplikace. Otevřete flowtali.com v Safari a v nabídce zvolte Nainstalovat aplikaci.",
+    "steps": {
+      "share": {
+        "title": "Klepněte na Sdílet",
+        "text": "Najdete ho na liště prohlížeče. Pokud ho nevidíte, klepněte nejdřív na tři tečky."
+      },
+      "add": {
+        "title": "Zvolte Přidat na plochu",
+        "text": "Najdete ho níže v seznamu."
+      },
+      "confirm": {
+        "title": "Klepněte na Přidat",
+        "text": "Flowtali se objeví mezi ostatními aplikacemi."
+      }
+    },
+    "signInAgain": "Při prvním otevření se ještě jednou přihlásíte."
+  },
+  "update": {
+    "available": "Nová verze je připravena.",
+    "now": "Aktualizovat",
+    "updating": "Aktualizace…"
+  },
+  "online": {
+    "offline": "Jste offline. Změny nelze uložit, dokud se nepřipojíte.",
+    "back": "Jste zpět online"
   }
 }

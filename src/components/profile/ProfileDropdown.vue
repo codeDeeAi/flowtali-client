@@ -4,6 +4,7 @@ import { Icon } from '@iconify/vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
+import { usePwaInstall } from '@/composables/usePwaInstall'
 import { AuthService } from '@/services/auth.service'
 import { useThemeStore, type ThemeChoice } from '@/stores/theme'
 import SegmentedChoice from '@/components/ui/SegmentedChoice.vue'
@@ -18,6 +19,7 @@ const themeChoice = computed({ get: () => theme.choice, set: (c: ThemeChoice) =>
 const themeOptions = computed(() => (['light', 'dark', 'system'] as const).map(value => ({ value, label: t(`app.theme.${value}`) })))
 
 const open        = ref(false)
+const { canInstall, install } = usePwaInstall()
 const profile     = ref<IUserProfile | null>(null)
 const isLoggingOut = ref(false)
 
@@ -143,6 +145,15 @@ onUnmounted(() => document.removeEventListener('mousedown', onOutsideClick))
             <Icon icon="lucide:settings" class="w-4 h-4 shrink-0" />
             {{ t('app.userMenu.settings') }}
           </RouterLink>
+
+          <button
+            v-if="canInstall" type="button"
+            class="w-full flex items-center gap-2.5 px-4 min-h-11 text-base text-gray-900 hover:text-gray-1000 hover:bg-gray-400 transition-colors"
+            @click="open = false; install()"
+          >
+            <Icon icon="lucide:smartphone" class="w-4 h-4 shrink-0" aria-hidden="true" />
+            {{ t('app.install.menu') }}
+          </button>
         </div>
 
         <div class="px-4 pb-3">

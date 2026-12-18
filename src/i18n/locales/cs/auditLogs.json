@@ -20,5 +20,7 @@
   "failed": "Selhalo",
   "ok": "OK",
   "fail": "Chyba",
-  "empty": "Nebyly nalezeny žádné protokoly auditu"
+  "empty": "Nebyly nalezeny žádné protokoly auditu",
+  "from": "Od data",
+  "to": "Do data"
 }

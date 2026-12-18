@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useNotification } from '@/composables/notification.ts'
 import { usePermissions } from '@/composables/usePermissions'
@@ -291,9 +292,7 @@ function openFull() {
       <section class="space-y-2">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-base font-bold text-gray-1000">{{ t('quickCreate.items.title') }}</h3>
-          <select v-model="currency" class="app-select !w-auto shrink-0 " :aria-label="t('quickCreate.currency')">
-            <option v-for="cur in QUICK_CURRENCIES" :key="cur.code" :value="cur.code">{{ cur.code }} ({{ cur.sym }})</option>
-          </select>
+          <AppSelect v-model="currency" :options="QUICK_CURRENCIES.map(c => ({ value: c.code, label: `${c.code} (${c.sym})` }))" :aria-label="t('quickCreate.currency')" class="!w-32 shrink-0" />
         </div>
         <QuickLineItems v-model="items" :symbol="sym" />
       </section>

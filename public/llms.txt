@@ -7,7 +7,7 @@
 Flowtali helps freelancers, designers, developers, and small agencies create polished client-facing documents:
 
 - **Invoices**: Line items, taxes (flat or percent), multi-currency, payment links, stamps, PDF export
-- **Letterheads**: 8 designs (Classic, Modern, Minimal, Bold, Legal, Executive, Proposal, School) with logo, signature, watermark, and accent colors
+- **Letterheads**: 13 designs (Classic, Modern, Minimal, Bold, Legal, Executive, Proposal, School, Monogram, Centred, Spine, Ground, Window envelope) with logo, signature, watermark, and accent colors
 - **Client management**: Store client details, re-use across documents
 - **Team collaboration**: Invite members, assign roles and granular permissions
 - **Organization preferences**: Saved invoice profiles, bank accounts, payment links for quick-fill

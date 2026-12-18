@@ -116,5 +116,39 @@
     "new": "{count} new",
     "markAll": "Mark all read",
     "empty": "No notifications yet"
+  },
+  "install": {
+    "title": "Install Flowtali",
+    "text": "Open it from your Home Screen.",
+    "action": "Install",
+    "menu": "Install app",
+    "dismiss": "Not now",
+    "done": "Done",
+    "stepsIntro": "Apple asks you to add it yourself. It takes three taps.",
+    "openSafari": "This browser can’t install apps. Open flowtali.com in Safari, then choose Install app from the menu.",
+    "steps": {
+      "share": {
+        "title": "Tap Share",
+        "text": "It’s in the browser’s toolbar. If you don’t see it, tap the three dots first."
+      },
+      "add": {
+        "title": "Choose Add to Home Screen",
+        "text": "Scroll down the list to find it."
+      },
+      "confirm": {
+        "title": "Tap Add",
+        "text": "Flowtali appears next to your other apps."
+      }
+    },
+    "signInAgain": "You’ll sign in once more the first time you open it."
+  },
+  "update": {
+    "available": "A new version is ready.",
+    "now": "Update",
+    "updating": "Updating…"
+  },
+  "online": {
+    "offline": "You’re offline. Changes can’t be saved until you reconnect.",
+    "back": "Back online"
   }
 }

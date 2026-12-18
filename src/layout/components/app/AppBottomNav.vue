@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 import { usePermissions } from '@/composables/usePermissions'
 import { useAuthStore } from '@/stores/auth'
+import { usePwaInstall } from '@/composables/usePwaInstall'
 import { AuthService } from '@/services/auth.service'
 
 const route = useRoute()
@@ -14,6 +15,7 @@ const { can, isBusinessOrg } = usePermissions()
 const authStore = useAuthStore()
 
 const showMore = ref(false)
+const { canInstall, install } = usePwaInstall()
 const isLoggingOut = ref(false)
 
 const moreItems = computed(() => {
@@ -61,7 +63,7 @@ async function handleLogout() {
     <Transition name="slide-up">
       <div
         v-if="showMore"
-        class="fixed bottom-16 left-0 right-0 z-50 bg-gray-100 rounded-t-lg shadow-popover max-h-[72vh] flex flex-col"
+        class="fixed bottom-[var(--tab-bar)] left-0 right-0 z-50 bg-gray-100 rounded-t-lg shadow-popover max-h-[72vh] flex flex-col"
       >
         <!-- Handle -->
         <div class="flex justify-center pt-3 pb-2 shrink-0">
@@ -95,6 +97,10 @@ async function handleLogout() {
             <Icon :icon="item.icon" class="w-5 h-5 shrink-0" />
             <span class="text-xs font-medium text-center leading-tight">{{ item.name }}</span>
           </button>
+          <button v-if="canInstall" type="button" class="flex flex-col items-center gap-1.5 p-3 rounded-xl text-gray-900 hover:bg-gray-400 transition-colors" @click="showMore = false; install()">
+            <Icon icon="lucide:smartphone" class="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span class="text-xs font-medium text-center leading-tight">{{ t('app.install.menu') }}</span>
+          </button>
         </div>
 
         <!-- Sign out -->
@@ -113,7 +119,7 @@ async function handleLogout() {
     </Transition>
 
     <!-- Bottom bar -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-bg-200 flex items-stretch h-16 bottom-nav-safe">
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-bg-200 flex items-stretch h-[var(--tab-bar)] bottom-nav-safe">
 
       <!-- Dashboard -->
       <RouterLink

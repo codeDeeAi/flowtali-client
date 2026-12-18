@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Icon } from '@iconify/vue';
+
+const { t } = useI18n();
 
 const props = defineProps<{
   modelValue: number;
@@ -42,49 +45,29 @@ const go = (page: number) => {
 
 <template>
   <div v-if="total > 0" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-    <!-- Count label -->
-    <p class="text-xs text-gray-700">
-      Showing <span class="text-gray-1000 font-medium">{{ from }}–{{ to }}</span> of
-      <span class="text-gray-1000 font-medium">{{ total }}</span>
-    </p>
+    <p class="text-base text-gray-700 tabular-nums">{{ t('common.paging.range', { from, to, total }) }}</p>
 
-    <!-- Controls -->
-    <div class="flex items-center gap-1">
-      <!-- Prev -->
-      <button
-        @click="go(modelValue - 1)"
-        :disabled="modelValue === 1"
-        class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-full border border-gray-500 bg-gray-200 text-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:enabled:border-gray-500 hover:enabled:text-gray-1000"
-      >
-        <Icon icon="lucide:chevron-left" class="w-3.5 h-3.5" />
+    <nav v-if="totalPages > 1" :aria-label="t('common.paging.label')" class="flex flex-wrap items-center gap-1">
+      <button type="button" class="page" :disabled="modelValue === 1" :aria-label="t('common.paging.prev')" @click="go(modelValue - 1)">
+        <Icon icon="lucide:chevron-left" class="w-5 h-5" aria-hidden="true" />
       </button>
-
-      <!-- Pages -->
       <template v-for="(p, i) in pages" :key="i">
-        <span
-          v-if="p === '...'"
-          class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 text-xs text-gray-700 select-none"
-        >…</span>
+        <span v-if="p === '...'" class="w-8 text-center text-gray-700" aria-hidden="true">…</span>
         <button
-          v-else
-          @click="go(p)"
-          :class="[
-            'flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-lg border text-xs font-medium transition-colors',
-            p === modelValue
-              ? 'border-green-700 bg-green-700 text-bg-100 font-semibold'
-              : 'border-gray-500 bg-gray-200 text-gray-700 hover:border-gray-500 hover:text-gray-1000',
-          ]"
+          v-else type="button" class="page" :class="{ on: p === modelValue }" :aria-label="t('common.paging.page', { n: p })"
+          :aria-current="p === modelValue ? 'page' : undefined" @click="go(p)"
         >{{ p }}</button>
       </template>
-
-      <!-- Next -->
-      <button
-        @click="go(modelValue + 1)"
-        :disabled="modelValue === totalPages"
-        class="flex items-center justify-center w-9 h-9 md:w-7 md:h-7 rounded-full border border-gray-500 bg-gray-200 text-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed hover:enabled:border-gray-500 hover:enabled:text-gray-1000"
-      >
-        <Icon icon="lucide:chevron-right" class="w-3.5 h-3.5" />
+      <button type="button" class="page" :disabled="modelValue === totalPages" :aria-label="t('common.paging.next')" @click="go(modelValue + 1)">
+        <Icon icon="lucide:chevron-right" class="w-5 h-5" aria-hidden="true" />
       </button>
-    </div>
+    </nav>
   </div>
 </template>
+
+<style scoped>
+.page { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: var(--radius-full); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.page:hover:enabled { background: var(--color-gray-300); }
+.page:disabled { opacity: 0.35; cursor: not-allowed; }
+.page.on { background: var(--color-green-700); color: var(--color-bg-100); }
+</style>

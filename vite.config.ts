@@ -22,6 +22,8 @@ export default defineConfig({
     }),
     VitePWA({
       registerType: 'prompt',
+      // Hosts know .json; some serve .webmanifest as plain text.
+      manifestFilename: 'manifest.json',
       includeAssets: [
         'favicon.ico',
         'flowtali-icon.svg',
@@ -37,7 +39,9 @@ export default defineConfig({
         theme_color: '#0b3b2a',
         background_color: '#ffffff',
         display: 'standalone',
-        start_url: '/',
+        // Same identity as before, so phones that have it installed keep it.
+        id: '/',
+        start_url: '/app/dashboard',
         scope: '/',
         orientation: 'portrait-primary',
         categories: ['business', 'productivity', 'finance'],
@@ -68,7 +72,7 @@ export default defineConfig({
 
       workbox: {
         // Cache the SPA shell + all static assets
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2,ttf}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}', 'assets/overpass*.woff2'],
 
         // SPA fallback — all navigations return index.html
         navigateFallback: '/index.html',
@@ -77,6 +81,16 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//, /^\/sanctum\//],
 
         runtimeCaching: [
+          // Document typefaces: kept once a design has used them, not downloaded up front
+          {
+            urlPattern: /\/assets\/.*\.woff2?$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'document-fonts',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           // Iconify CDN — cache icons aggressively
           {
             urlPattern: /^https:\/\/api\.iconify\.design\/.*/i,

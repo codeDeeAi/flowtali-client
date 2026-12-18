@@ -5,12 +5,16 @@ import { useI18n } from 'vue-i18n'
 import DesignPicker from '@/components/documents/paper/DesignPicker.vue'
 import { ACCENT_SWATCHES, DEFAULT_ACCENT, DESIGN_FONT_VALUE, FONT_CHOICES } from '@/components/documents/paper/designs'
 import { Icon } from '@iconify/vue'
+import AppSelect from '@/components/form/AppSelect.vue'
+import AppDate from '@/components/form/AppDate.vue'
 import { useLoaders } from '@/composables/loaders.ts'
 import { useNotification } from '@/composables/notification.ts'
 import ShareLinkModal from '@/components/modals/ShareLinkModal.vue'
 import InvoiceDocument from '@/components/invoice/InvoiceDocument.vue'
 import { useAuthStore } from '@/stores/auth'
-import { InvoiceService, type IInvoice, type IInvoiceDraftData } from '@/services/invoice.service'
+import { InvoiceService, type IInvoice, type IInvoiceDraftData, type IInvoiceItem } from '@/services/invoice.service'
+import DesignFields from '@/components/documents/DesignFields.vue'
+import ItemPicture from '@/components/documents/ItemPicture.vue'
 import { MediaService } from '@/services/media.service'
 import { AiService } from '@/services/ai.service'
 
@@ -107,7 +111,11 @@ const form = ref({
   // Items
   items: [
     { id: 1, description: '', qty: 1, unit: 'hrs', rate: 0 },
-  ] as { id: number; description: string; qty: number; unit: string; rate: number }[],
+  ] as (IInvoiceItem & { id: number })[],
+
+  // Facts only the chosen design prints, and payments already recorded
+  details:  {} as Record<string, string | null>,
+  payments: [] as NonNullable<IInvoice['payments']>,
 
   // Taxes
   taxes: [{ id: 1, label: 'Tax', rate: 0, type: 'percent' as 'percent' | 'flat' }] as { id: number; label: string; rate: number; type: 'percent' | 'flat' }[],
@@ -314,6 +322,8 @@ const previewDoc = computed(() => ({
   taxes:                    form.value.taxes,
   discount_type:            form.value.discountType,
   discount:                 form.value.discount,
+  details:                  form.value.details,
+  payments:                 form.value.payments,
   theme:                    form.value.theme,
   accent_color:             form.value.accentColor,
   font_family:              form.value.fontFamily || null,
@@ -588,6 +598,7 @@ const buildPayload = (overrides?: Record<string, any>) => ({
   taxes:                    form.value.taxes,
   discount_type:            form.value.discountType,
   discount:                 form.value.discount,
+  details:                  form.value.details,
   theme:                    form.value.theme,
   accent_color:             form.value.accentColor,
   font_family:              form.value.fontFamily || null,
@@ -667,7 +678,7 @@ const handleSaveDraft = () => handleSave('draft')
 </script>
 
 <template>
-  <div class="flex flex-col h-screen overflow-hidden bg-gray-100">
+  <div class="flex flex-col h-dvh overflow-hidden bg-gray-100">
 
     <!-- ── Top bar ──────────────────────────────────────────────────────────── -->
     <div class="flex items-center justify-between px-4 md:px-5 h-13 border-b border-gray-400 bg-gray-100/90 shrink-0 z-20">
@@ -947,9 +958,7 @@ const handleSaveDraft = () => handleSave('draft')
               <div class="space-y-2">
                 <div v-for="link in form.paymentLinks" :key="link.id" class="bg-gray-400/40 border border-gray-500 rounded-lg p-3 space-y-2">
                   <div class="flex items-center justify-between">
-                    <select v-model="link.type" class="app-select text-xs flex-1 mr-2">
-                      <option v-for="t in paymentLinkTypes" :key="t">{{ t }}</option>
-                    </select>
+                    <AppSelect v-model="link.type" :options="paymentLinkTypes" :aria-label="t('orgPref.links.type')" class="flex-1 mr-2" />
                     <button @click="removePaymentLink(link.id)" class="text-gray-700 hover:text-red-400 transition-colors shrink-0">
                       <Icon icon="lucide:x" class="w-3.5 h-3.5" />
                     </button>
@@ -975,10 +984,7 @@ const handleSaveDraft = () => handleSave('draft')
             <div>
               <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.payLink.title') }}</p>
               <template v-if="payableAccounts.length">
-                <select v-model="form.subAccountId" class="app-select text-sm w-full">
-                  <option value="">{{ t('invoiceEditor.payLink.none') }}</option>
-                  <option v-for="a in payableAccounts" :key="a.id" :value="a.id">{{ a.label }}</option>
-                </select>
+                <AppSelect v-model="form.subAccountId" :options="[{ value: '', label: t('invoiceEditor.payLink.none') }, ...payableAccounts.map(a => ({ value: a.id, label: a.label }))]" :aria-label="t('invoiceEditor.payLink.title')" />
                 <p v-if="selectedSubAccount" class="text-[10.5px] text-gray-700 mt-1.5 leading-relaxed">
                   {{ t('invoiceEditor.payLink.feeNote', { fee: selectedSubAccount.platform_fee_percent }) }}
                   <span v-if="selectedSubAccount.provider === 'bachs' && form.currency !== 'USD'">{{ t('invoiceEditor.payLink.fxNote', { currency: form.currency }) }}</span>
@@ -1084,15 +1090,15 @@ const handleSaveDraft = () => handleSave('draft')
                   </div>
                   <div class="space-y-0.5">
                     <label class="text-xs text-gray-700">{{ t('invoiceEditor.items.unit') }}</label>
-                    <select v-model="item.unit" class="app-select text-sm">
-                      <option v-for="u in unitOptions" :key="u">{{ u }}</option>
-                    </select>
+                    <AppSelect v-model="item.unit" :options="unitOptions" :aria-label="t('invoiceEditor.items.unit')" />
                   </div>
                   <div class="space-y-0.5">
                     <label class="text-xs text-gray-700">{{ t('invoiceEditor.items.rateWithSym', { sym }) }}</label>
                     <input v-model.number="item.rate" type="number" min="0" class="app-inp text-sm" />
                   </div>
                 </div>
+                <DesignFields :model-value="(item as unknown as Record<string, unknown>)" :design="form.theme" item />
+                <ItemPicture v-if="form.theme === 'catalogue'" v-model="item.image_url" :name="item.description" />
                 <div class="text-right text-xs font-mono text-green-700">{{ fmtMoney(item.qty * item.rate) }}</div>
               </div>
             </div>
@@ -1212,6 +1218,7 @@ const handleSaveDraft = () => handleSave('draft')
               <p class="text-xs text-gray-700 mb-2">{{ t('invoiceEditor.design.theme') }}</p>
               <DesignPicker v-model:design="form.theme" v-model:accent="form.accentColor" kind="invoice" :brand-colours="orgBrandColors" />
             </div>
+            <DesignFields v-model="form.details" :design="form.theme" />
 
             <div class="h-px bg-gray-400"></div>
 
@@ -1250,9 +1257,7 @@ const handleSaveDraft = () => handleSave('draft')
             <!-- Font Family -->
             <div class="space-y-1">
               <p class="text-xs text-gray-700">{{ t('invoiceEditor.design.fontFamily') }}</p>
-              <select v-model="form.fontFamily" class="app-select text-sm">
-                <option v-for="f in fontOptions" :key="f.value" :value="f.value">{{ f.label }}</option>
-              </select>
+              <AppSelect v-model="form.fontFamily" :options="fontOptions" :aria-label="t('invoiceEditor.design.fontFamily')" />
             </div>
 
             <div class="h-px bg-gray-400"></div>
@@ -1404,7 +1409,7 @@ const handleSaveDraft = () => handleSave('draft')
               <!-- Issue Date -->
               <div class="space-y-1">
                 <label class="text-xs text-gray-700">{{ t('document.issueDate') }}</label>
-                <input v-model="form.issueDate" type="date" class="app-inp text-sm" />
+                <AppDate v-model="form.issueDate" :aria-label="t('document.issueDate')" />
               </div>
 
               <!-- Due Date -->
@@ -1413,21 +1418,13 @@ const handleSaveDraft = () => handleSave('draft')
                   {{ t('document.dueDate') }}
                   <span v-if="form.paymentTerms !== 'Custom'" class="text-gray-700 normal-case">{{ t('invoiceEditor.settings.auto') }}</span>
                 </label>
-                <input
-                  v-model="form.dueDate"
-                  type="date"
-                  class="app-inp text-sm"
-                  :disabled="form.paymentTerms !== 'Custom'"
-                  :class="form.paymentTerms !== 'Custom' ? 'opacity-60' : ''"
-                />
+                <AppDate v-model="form.dueDate" :disabled="form.paymentTerms !== 'Custom'" :aria-label="t('document.dueDate')" />
               </div>
 
               <!-- Currency -->
               <div class="space-y-1">
                 <label class="text-xs text-gray-700">{{ t('document.currency') }}</label>
-                <select v-model="form.currency" class="app-select text-sm">
-                  <option v-for="c in currencies" :key="c.code" :value="c.code">{{ c.label }}</option>
-                </select>
+                <AppSelect v-model="form.currency" :options="currencies.map(c => ({ value: c.code, label: c.label }))" :aria-label="t('document.currency')" />
               </div>
 
               <!-- PO Number -->

@@ -40,7 +40,7 @@ const move = (dir: 1 | -1) => rail.value?.scrollBy({ left: dir * rail.value.clie
       </div>
       <ul ref="rail" :key="kind" class="rail" tabindex="0" :aria-label="t('home.gallery.title')">
         <li v-for="d in LIST[kind]" :key="d">
-          <div :class="['frame', d === 'till' && 'narrow']" aria-hidden="true">
+          <div :class="['frame', (d === 'till' || d === 'tag') && 'narrow']" aria-hidden="true">
             <InvoiceDocument v-if="kind === 'invoice'" :doc="sampleInvoice(d)" fit thumbnail />
             <ReceiptDocument v-else-if="kind === 'receipt'" :form="sampleReceipt(d)" fit thumbnail />
             <LetterSheet v-else :doc="sampleLetter(d)" fit thumbnail />

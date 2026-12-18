@@ -1,216 +1,168 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue';
-import { useRouter } from 'vue-router';
-import { useI18n } from 'vue-i18n';
-import { Icon } from '@iconify/vue';
-import Pagination from '@/components/ui/Pagination.vue';
-import { useAuthStore } from '@/stores/auth';
-import { ProjectService } from '@/services/project.service';
-import { useNotification } from '@/composables/notification';
-import type { IProject, IProjectStats } from '@/services/project.service';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { Icon } from '@iconify/vue'
+import { useAuthStore } from '@/stores/auth'
+import { usePermissions } from '@/composables/usePermissions'
+import { ProjectService, type IProject, type IProjectStats } from '@/services/project.service'
+import { formatDay, formatMoney } from '@/utils/money'
+import Pagination from '@/components/ui/Pagination.vue'
+import SegmentedChoice from '@/components/ui/SegmentedChoice.vue'
+import ProjectStatus from './ProjectStatus.vue'
 
-const router    = useRouter();
-const { t }     = useI18n();
-const authStore = useAuthStore();
-const { notify } = useNotification();
+const { t, locale } = useI18n()
+const { can } = usePermissions()
+const authStore = useAuthStore()
+const orgId = computed(() => authStore.getCurrentOrganization?.id ?? '')
 
-const orgId = computed(() => authStore.getCurrentOrganization?.id ?? '');
+const STATUSES = ['active', 'draft', 'on_hold', 'completed', 'cancelled'] as const
+const PER_PAGE = 15
 
-const projects     = ref<IProject[]>([]);
-const stats        = ref<IProjectStats | null>(null);
-const searchInput  = ref('');
-const searchQuery  = ref('');
-const statusFilter = ref('');
-const currentPage  = ref(1);
-const lastPage     = ref(1);
-const total        = ref(0);
-const perPage      = ref(15);
-const isLoading    = ref(true);
+const projects = ref<IProject[]>([])
+const stats = ref<IProjectStats | null>(null)
+const total = ref(0)
+const page = ref(1)
+const status = ref('')
+const search = ref('')
+const loading = ref(true)
+const failed = ref(false)
 
-const STATUS_OPTIONS = computed(() => [
-  { value: '', label: t('projects.status.all') },
-  { value: 'draft', label: t('projects.status.draft') },
-  { value: 'active', label: t('projects.status.active') },
-  { value: 'on_hold', label: t('projects.status.on_hold') },
-  { value: 'completed', label: t('projects.status.completed') },
-  { value: 'cancelled', label: t('projects.status.cancelled') },
-]);
+const filters = computed(() => [
+  { value: '', label: label(t('projects.status.all'), stats.value?.total) },
+  ...STATUSES.map(s => ({ value: s as string, label: label(t(`projects.status.${s}`), stats.value?.[s]) })),
+])
+function label(name: string, n?: number) {
+  return n === undefined ? name : `${name} ${n}`
+}
 
-const statusBadge = (status: string) => {
-  const map: Record<string, string> = {
-    draft:     'bg-gray-500 text-gray-900 border-gray-500',
-    active:    'bg-green-500/10 text-green-400 border-green-500/20',
-    on_hold:   'bg-green-700/10 text-green-700 border-green-700/20',
-    completed: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-    cancelled: 'bg-red-500/10 text-red-400 border-red-500/20',
-  };
-  return 'text-xs font-semibold px-1.5 py-0.5 rounded-full border ' + (map[status] ?? map.draft);
-};
-
-const statusLabel = (status: string) => t(`projects.status.${status}`);
-
-async function fetchProjects() {
-  if (!orgId.value) return;
-  isLoading.value = true;
+let latest = 0
+async function load() {
+  if (!orgId.value) return
+  const mine = ++latest
+  loading.value = true
+  failed.value = false
   try {
-    const [projRes, statsRes] = await Promise.all([
+    const [list, counts] = await Promise.all([
       ProjectService.list(orgId.value, {
-        search: searchQuery.value || undefined,
-        status: statusFilter.value || undefined,
-        page: currentPage.value,
-        per_page: perPage.value,
+        search: search.value.trim() || undefined, status: status.value || undefined, page: page.value, per_page: PER_PAGE,
       }),
       ProjectService.stats(orgId.value),
-    ]);
-    const paginated = projRes.data.data;
-    projects.value  = paginated.data;
-    lastPage.value  = paginated.last_page;
-    total.value     = paginated.total;
-    stats.value     = statsRes.data.data;
+    ])
+    if (mine !== latest) return
+    projects.value = list.data.data.data
+    total.value = list.data.data.total
+    stats.value = counts.data.data
   } catch {
-    notify(t('projects.toasts.loadFailed'), 'error');
+    if (mine === latest) failed.value = true
   } finally {
-    isLoading.value = false;
+    if (mine === latest) loading.value = false
   }
 }
 
-function onSearch() {
-  searchQuery.value = searchInput.value;
-  currentPage.value = 1;
+function restart() {
+  if (page.value === 1) load()
+  else page.value = 1
 }
+let timer: ReturnType<typeof setTimeout>
+watch(search, () => { clearTimeout(timer); timer = setTimeout(restart, 300) })
+watch(status, restart)
+watch(page, load)
+onMounted(load)
+onBeforeUnmount(() => clearTimeout(timer))
 
-watch([searchQuery, statusFilter], () => { currentPage.value = 1; fetchProjects(); });
-watch(currentPage, fetchProjects);
-onMounted(fetchProjects);
-
-const goToCreate = ()           => router.push({ name: 'projects.create' });
-const goToView   = (id: string) => router.push({ name: 'projects.view', params: { id } });
+const filtered = computed(() => !!search.value.trim() || !!status.value)
+const to = (p: IProject) => ({ name: 'projects.view', params: { id: p.id } })
+const day = (iso: string) => formatDay(iso, locale.value, { day: 'numeric', month: 'short', year: 'numeric' })
+function dates(p: IProject) {
+  if (p.start_date && p.end_date) return t('projects.dates.both', { from: day(p.start_date), to: day(p.end_date) })
+  if (p.start_date) return t('projects.dates.from', { date: day(p.start_date) })
+  return p.end_date ? t('projects.dates.until', { date: day(p.end_date) }) : t('projects.dates.none')
+}
+const value = (p: IProject) => (p.contract_value ? formatMoney(p.contract_value, p.currency, locale.value) : t('projects.noValue'))
+const documents = (p: IProject) => p.invoice_count + p.receipt_count + p.letterhead_count
 </script>
 
 <template>
-  <div class="p-4 md:p-6 space-y-5 min-h-full">
-
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+  <div class="px-4 sm:px-8 xl:px-10 py-7 sm:py-9 max-w-[1760px] mx-auto text-gray-1000">
+    <header class="flex flex-wrap items-start justify-between gap-5">
       <div>
         <h1 class="page-title">{{ t('projects.title') }}</h1>
-        <p class="page-subtitle">{{ t('projects.count', total) }}</p>
+        <p class="page-subtitle">{{ t('projects.create.subtitle') }}</p>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- Search -->
-        <div class="relative">
-          <Icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-700" />
-          <input
-            v-model="searchInput"
-            @keyup.enter="onSearch"
-            @input="!searchInput && onSearch()"
-            :placeholder="t('projects.search')"
-            class="w-52 bg-gray-100 border border-gray-400 rounded-lg text-gray-1000 text-xs pr-3 pl-8 py-2 outline-none placeholder-gray-700 focus:border-green-700/40 focus:ring-2 focus:ring-green-700/10 transition-colors"
-          />
-        </div>
+      <RouterLink v-if="can('projects.create')" :to="{ name: 'projects.create' }" class="btn-primary"><Icon icon="lucide:plus" class="w-5 h-5" aria-hidden="true" />{{ t('projects.new') }}</RouterLink>
+    </header>
 
-        <!-- Status filter -->
-        <select v-model="statusFilter" class="app-inp text-xs py-2 w-28">
-          <option v-for="opt in STATUS_OPTIONS" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
-        </select>
-
-        <button
-          @click="goToCreate"
-          class="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-bg-100 font-semibold text-xs px-3 py-2 rounded-full transition-colors whitespace-nowrap"
-        >
-          <Icon icon="lucide:plus" class="w-3.5 h-3.5" /> {{ t('projects.new') }}
-        </button>
+    <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+      <SegmentedChoice v-model="status" :options="filters" :label="t('projects.filter')" />
+      <div class="relative w-full sm:w-80">
+        <Icon icon="lucide:search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-700 pointer-events-none" aria-hidden="true" />
+        <input v-model="search" type="search" class="app-inp !pl-11" :placeholder="t('projects.search')" :aria-label="t('projects.search')" />
       </div>
     </div>
 
-    <!-- Stats bar -->
-    <div v-if="stats" class="grid grid-cols-3 md:grid-cols-5 gap-3 w-full">
-      <div
-        v-for="opt in STATUS_OPTIONS.filter(o => o.value)"
-        :key="opt.value"
-        @click="statusFilter = statusFilter === opt.value ? '' : opt.value"
-        :class="[
-          'bg-gray-200 border rounded-xl p-3 text-center cursor-pointer transition-colors',
-          statusFilter === opt.value ? 'border-green-700/40' : 'border-gray-400 hover:border-gray-500',
-        ]"
-      >
-        <div class="text-xl font-bold text-gray-1000">{{ (stats as any)[opt.value] ?? 0 }}</div>
-        <div class="text-xs text-gray-700 mt-0.5">{{ opt.label }}</div>
-      </div>
+    <div v-if="failed" role="alert" class="mt-8 flex flex-wrap items-center gap-4">
+      <p class="text-base">{{ t('projects.listFailed') }}</p>
+      <button type="button" class="btn-ghost" @click="load">{{ t('projects.retry') }}</button>
     </div>
 
-    <!-- Loading -->
-    <div v-if="isLoading" class="flex items-center justify-center py-20">
-      <Icon icon="lucide:loader-2" class="w-6 h-6 text-gray-700 animate-spin" />
+    <div v-else-if="loading && !projects.length" class="mt-6 space-y-3 animate-pulse" aria-hidden="true">
+      <div v-for="n in 6" :key="n" class="h-16 rounded-lg bg-gray-200" />
     </div>
 
-    <!-- Empty state -->
-    <div v-else-if="projects.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
-      <div class="w-12 h-12 rounded-full bg-gray-400 flex items-center justify-center mb-4">
-        <Icon icon="lucide:folder-kanban" class="w-6 h-6 text-gray-700" />
-      </div>
-      <p class="text-gray-700 text-sm">{{ t('projects.empty.title') }}</p>
-      <p class="text-gray-700 text-xs mt-1">{{ searchQuery || statusFilter ? t('projects.empty.filterHint') : t('projects.empty.createHint') }}</p>
-      <button v-if="!searchQuery && !statusFilter" @click="goToCreate" class="mt-4 text-xs text-green-700 hover:underline">
-        {{ t('projects.empty.createLink') }}
-      </button>
+    <div v-else-if="!projects.length" class="mt-6 rounded-xl bg-gray-200 px-6 py-14 text-center">
+      <h2 class="text-[22px] font-extrabold tracking-tight">{{ filtered ? t('projects.empty.title') : t('projects.empty.first') }}</h2>
+      <p class="mt-1 text-base text-gray-700">{{ filtered ? t('projects.empty.filterHint') : t('projects.empty.createHint') }}</p>
+      <RouterLink v-if="!filtered && can('projects.create')" :to="{ name: 'projects.create' }" class="btn-primary mt-5">{{ t('projects.empty.createLink') }}</RouterLink>
     </div>
 
-    <!-- Project grid -->
-    <div v-else class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-      <div
-        v-for="project in projects" :key="project.id"
-        @click="goToView(project.id)"
-        class="bg-gray-200 border border-gray-400 hover:border-gray-500 rounded-xl p-5 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 cursor-pointer"
-      >
-        <!-- Header row -->
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div class="flex-1 min-w-0">
-            <div class="text-xs text-gray-700 mb-0.5">{{ project.number }}</div>
-            <div class="text-sm font-semibold text-gray-1000 truncate">{{ project.title }}</div>
-          </div>
-          <span :class="statusBadge(project.status)">{{ statusLabel(project.status) }}</span>
-        </div>
+    <div v-else class="mt-6 rounded-xl bg-gray-200 px-2 py-2 sm:px-4 transition-opacity" :class="{ 'opacity-60': loading }" :aria-busy="loading">
+      <table class="hidden lg:table w-full text-base">
+        <thead>
+          <tr class="text-left text-gray-700">
+            <th scope="col" class="cell font-medium">{{ t('projects.table.project') }}</th>
+            <th scope="col" class="cell font-medium">{{ t('projects.fields.client') }}</th>
+            <th scope="col" class="cell font-medium">{{ t('projects.table.dates') }}</th>
+            <th scope="col" class="cell font-medium text-right">{{ t('projects.table.documents') }}</th>
+            <th scope="col" class="cell font-medium text-right">{{ t('projects.fields.contractValue') }}</th>
+            <th scope="col" class="cell font-medium !pl-10">{{ t('projects.sections.status') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="p in projects" :key="p.id" class="row">
+            <th scope="row" class="cell text-left font-normal">
+              <RouterLink :to="to(p)" class="cover font-bold">{{ p.title }}</RouterLink>
+              <span class="block font-mono text-sm text-gray-700">{{ p.number }}</span>
+            </th>
+            <td class="cell" :class="{ 'text-gray-700': !p.client }">{{ p.client?.name ?? t('projects.noClient') }}</td>
+            <td class="cell text-gray-700">{{ dates(p) }}</td>
+            <td class="cell text-right tabular-nums">{{ documents(p) }}</td>
+            <td class="cell text-right whitespace-nowrap tabular-nums" :class="p.contract_value ? 'font-bold' : 'text-gray-700'">{{ value(p) }}</td>
+            <td class="cell !pl-10"><ProjectStatus :status="p.status" /></td>
+          </tr>
+        </tbody>
+      </table>
 
-        <!-- Client -->
-        <div v-if="project.client" class="flex items-center gap-1.5 text-xs text-gray-700 mb-3">
-          <Icon icon="lucide:building-2" class="w-3 h-3 shrink-0" />
-          <span class="truncate">{{ project.client.name }}</span>
-        </div>
-
-        <!-- Counts -->
-        <div class="flex items-center gap-3 text-xs text-gray-700">
-          <span class="flex items-center gap-1">
-            <Icon icon="lucide:file-text" class="w-3 h-3" /> {{ project.invoice_count }}
-          </span>
-          <span class="flex items-center gap-1">
-            <Icon icon="lucide:receipt" class="w-3 h-3" /> {{ project.receipt_count }}
-          </span>
-          <span class="flex items-center gap-1">
-            <Icon icon="lucide:file" class="w-3 h-3" /> {{ project.letterhead_count }}
-          </span>
-        </div>
-
-        <!-- Contract value -->
-        <div v-if="project.contract_value" class="mt-3 pt-3 border-t border-gray-400 text-xs text-gray-700">
-          Contract: <span class="text-gray-1000 font-medium">{{ project.currency }} {{ project.contract_value.toLocaleString() }}</span>
-        </div>
-
-        <!-- Dates -->
-        <div v-if="project.start_date || project.end_date" class="mt-2 flex items-center gap-1.5 text-xs text-gray-700">
-          <Icon icon="lucide:calendar" class="w-3 h-3" />
-          <span>{{ project.start_date ?? '—' }} → {{ project.end_date ?? '—' }}</span>
-        </div>
-      </div>
+      <ul class="lg:hidden">
+        <li v-for="p in projects" :key="p.id">
+          <RouterLink :to="to(p)" class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-300">
+            <span class="min-w-0 flex-1">
+              <b class="block text-base">{{ p.title }}</b>
+              <span class="block text-base text-gray-700">{{ p.client?.name ?? t('projects.noClient') }}</span>
+              <span class="block text-sm text-gray-700">{{ dates(p) }}</span>
+            </span>
+            <span class="text-right shrink-0"><ProjectStatus class="text-base" :status="p.status" /><span v-if="p.contract_value" class="block text-base tabular-nums">{{ value(p) }}</span></span>
+          </RouterLink>
+        </li>
+      </ul>
     </div>
 
-    <!-- Pagination -->
-    <Pagination
-      v-if="!isLoading && total > 0"
-      v-model="currentPage"
-      :total="total"
-      :per-page="perPage"
-    />
-
+    <Pagination v-if="!failed && total > PER_PAGE" v-model="page" class="mt-5" :total="total" :per-page="PER_PAGE" />
   </div>
 </template>
+
+<style scoped>
+.cell { padding: 14px 12px; }
+.row { position: relative; border-top: 1px solid var(--color-gray-400); }
+.row:hover { background: var(--color-gray-300); }
+.cover::after { content: ''; position: absolute; inset: 0; }
+</style>

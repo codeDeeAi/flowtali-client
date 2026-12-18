@@ -84,7 +84,7 @@
     "customBranding": "Image de marque et logo personnalisés",
     "removeBranding": "Supprimer la marque Flowtali",
     "allCurrencies": "Les 11 devises",
-    "allTemplates": "Les 8 modèles d'en-tête",
+    "allTemplates": "Les 13 modèles d'en-tête",
     "stampWatermark": "Tampons et filigranes",
     "prioritySupport": "Support prioritaire",
     "teamRoles": "Rôles et autorisations d'équipe",
@@ -135,5 +135,40 @@
       "descUsd": "Payez une fois par carte. Vous renouvellerez manuellement avant l'expiration de votre forfait."
     },
     "continue": "Continuer vers le paiement"
+  },
+  "savedCard": {
+    "title": "Passer à {plan}",
+    "today": "Débité aujourd’hui",
+    "plan": "Forfait",
+    "monthly": "mensuel",
+    "annual": "annuel",
+    "cardEnding": "{brand} se terminant par {last4}",
+    "terms": {
+      "monthly": "Votre nouveau mois commence aujourd’hui. Le forfait est renouvelé chaque mois avec cette carte, jusqu’à ce que vous désactiviez cette option.",
+      "annual": "Votre nouvelle année commence aujourd’hui. Le forfait est renouvelé chaque année avec cette carte, jusqu’à ce que vous désactiviez cette option."
+    },
+    "pay": "Payer {amount}",
+    "paying": "Paiement en cours…",
+    "other": "Payer autrement",
+    "otherCurrency": "Votre carte enregistrée paie en {currency}. Revenez en arrière et choisissez {currency} pour l’utiliser.",
+    "pendingTitle": "En attente de votre banque",
+    "pendingText": "Votre banque confirme encore le paiement. Nous changerons votre forfait dès que ce sera fait. Vous pouvez fermer cette fenêtre, vous ne serez pas débité deux fois.",
+    "failedTitle": "Votre forfait n’a pas changé",
+    "nothingCharged": "Rien n’a été débité et vous êtes toujours sur {plan}.",
+    "unknownTitle": "Nous n’avons pas pu confirmer le paiement",
+    "unknownText": "La connexion a été coupée avant la réponse. Consultez votre historique de facturation avant de réessayer.",
+    "reasons": {
+      "declined": "Votre banque a refusé cette carte.",
+      "insufficient_funds": "Le solde de cette carte est insuffisant.",
+      "expired_card": "Cette carte a expiré.",
+      "card_unusable": "Cette carte ne peut plus être utilisée.",
+      "authentication_required": "Votre banque vous demande de confirmer ce paiement, ce que vous pouvez faire sur la page de paiement.",
+      "no_card": "Aucune carte n’est enregistrée pour cette devise.",
+      "card_changed": "La carte enregistrée a changé entre-temps. Vérifiez-la et réessayez.",
+      "price_changed": "Le prix a changé entre-temps. Vérifiez-le et réessayez.",
+      "payment_in_progress": "Le renouvellement de votre forfait est en cours de paiement. Réessayez dans quelques minutes.",
+      "not_an_upgrade": "Ce changement ne peut pas être payé avec la carte enregistrée.",
+      "unavailable": "Nous n’avons pas pu débiter cette carte pour le moment."
+    }
   }
 }
