@@ -150,7 +150,7 @@ const handleGoogleSignup = async () => {
         <span>{{ getError('general').value }}</span>
       </BasicAlert>
 
-      <div class="flex flex-col gap-4">
+      <form class="flex flex-col gap-4" novalidate @submit.prevent="handleSignup">
         <div class="grid grid-cols-2 gap-3">
           <InputField v-model="signupForm.first_name" :label-text="t('auth.signup.firstName')" type="text" :is-required="true"
             :error="getError('first_name').value || ''" input-classes=""
@@ -180,9 +180,9 @@ const handleGoogleSignup = async () => {
         </label>
         <p v-if="getError('agreed').value" class="text-red-400 text-xs -mt-2">{{ getError('agreed').value }}</p>
 
-        <button class="btn-primary w-full  mt-1"
+        <button type="submit" class="btn-primary w-full mt-1"
           :class="!canSubmit ? 'opacity-50 cursor-not-allowed' : ''"
-          :disabled="!canSubmit || getLoader('isRegistering')" @click="handleSignup">
+          :disabled="!canSubmit || getLoader('isRegistering')">
           <span v-if="!getLoader('isRegistering')">{{ t('auth.signup.submit') }}</span>
           <span v-else class="flex items-center justify-center gap-2">
             <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -191,7 +191,7 @@ const handleGoogleSignup = async () => {
             {{ t('auth.signup.submitting') }}
           </span>
         </button>
-      </div>
+      </form>
     </div>
 
     <p class="text-center mt-6">

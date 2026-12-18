@@ -150,7 +150,7 @@ const handleGoogleSignin = async () => {
         </router-link>
       </BasicAlert>
 
-      <div class="flex flex-col gap-4">
+      <form class="flex flex-col gap-4" novalidate @submit.prevent="handleSignin">
         <InputField
           v-model="signinForm.email"
           :label-text="t('auth.emailAddress')"
@@ -178,8 +178,8 @@ const handleGoogleSignin = async () => {
         </div>
 
         <button
-          class="btn-primary w-full  mt-1"
-          @click="handleSignin"
+          type="submit"
+          class="btn-primary w-full mt-1"
           :disabled="!canSubmit || getLoader('isSigningIn')"
         >
           <span v-if="!getLoader('isSigningIn')">{{ t('auth.signin.submit') }}</span>
@@ -190,7 +190,7 @@ const handleGoogleSignin = async () => {
             {{ t('auth.signin.submitting') }}
           </span>
         </button>
-      </div>
+      </form>
 
       <div class="text-center mt-4">
         <router-link :to="{ name: 'auth.magic-login' }" class="text-green-700 text-base font-semibold hover:underline">

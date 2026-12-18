@@ -24,8 +24,8 @@ watch(
   () => route.meta.layout,
   (layoutMeta) => {
     const layoutKey = (layoutMeta || layouts.Default) as TLayout;
-    // Embeds keep their documented dark default; every other page outside the
-    // app is always light.
+    // Embeds start dark (useEmbedTheme switches to light for a light host
+    // background); every other page outside the app is always light.
     theme.forced = layoutKey === layouts.App ? null : layoutKey === layouts.Embed ? 'dark' : 'light';
     switch (layoutKey) {
       case layouts.App:

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useLoaders } from '@/composables/loaders'
@@ -10,6 +11,7 @@ import InputField from '@/components/form/InputField.vue'
 import BasicAlert from '@/components/alerts/BasicAlert.vue'
 import type { ILoginData } from '@/types/auth.types'
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
@@ -29,7 +31,7 @@ initLoaders({ isSending: false, isVerifying: false })
 
 const redirectAfterLogin = (loginData: ILoginData) => {
   authStore.setAuthData(loginData)
-  notify('Signed in successfully!', 'success')
+  notify(t('auth.signin.welcomeToast'), 'success')
   const dest = route.query.redirect ? String(route.query.redirect) : { name: 'dashboard' }
   router.push(dest)
 }
@@ -37,7 +39,7 @@ const redirectAfterLogin = (loginData: ILoginData) => {
 const handleRequest = async () => {
   clearAllErrors()
   if (!email.value) {
-    setError('email', 'Email address is required.')
+    setError('email', t('auth.validation.emailRequired'))
     return
   }
 
@@ -46,7 +48,7 @@ const handleRequest = async () => {
     await AuthService.requestMagicLogin(email.value)
     sent.value = true
   } catch (err: any) {
-    const message = err?.response?.data?.message ?? 'Something went wrong. Please try again.'
+    const message = err?.response?.data?.message ?? t('auth.common.genericError')
     setError('general', message)
   } finally {
     setLoader('isSending', false)
@@ -59,11 +61,18 @@ const handleVerify = async (userId: string, token: string) => {
     const res = await AuthService.verifyMagicLogin(userId, token)
     redirectAfterLogin(res.data.data as ILoginData)
   } catch (err: any) {
-    verifyError.value = err?.response?.data?.message ?? 'This link is invalid or has expired.'
+    verifyError.value = err?.response?.data?.message ?? t('auth.magic.expiredText')
   } finally {
     setLoader('isVerifying', false)
     isAutoVerifying.value = false
   }
+}
+
+// The page is reused when only the query changes, so leave the expired state by hand.
+const requestNewLink = () => {
+  verifyMode.value = false
+  verifyError.value = ''
+  router.replace({ name: 'auth.magic-login' })
 }
 
 onMounted(() => {
@@ -87,21 +96,21 @@ onMounted(() => {
         <svg class="animate-spin w-10 h-10 text-green-700 mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
         </svg>
-        <p class="text-gray-700">Signing you in…</p>
+        <p class="text-gray-700">{{ t('auth.magic.signingIn') }}</p>
       </div>
 
       <!-- Verify error -->
       <div v-else-if="verifyMode && verifyError" class="text-center py-4">
-        <div class="w-16 h-16 rounded-full bg-red-900/30 border border-red-700/50 flex items-center justify-center mx-auto mb-5">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5">
+        <div class="w-16 h-16 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto mb-5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-red-700)" stroke-width="2.5">
             <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
         </div>
-        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Link expired</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">{{ t('auth.magic.expiredTitle') }}</h2>
         <p class="text-gray-900 text-sm mb-6">{{ verifyError }}</p>
-        <router-link :to="{ name: 'auth.magic-login' }" class="btn-primary">
-          Request a new link
-        </router-link>
+        <button type="button" class="btn-primary" @click="requestNewLink">
+          {{ t('auth.magic.newLink') }}
+        </button>
       </div>
 
       <!-- Request form -->
@@ -110,21 +119,20 @@ onMounted(() => {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
-          Back to sign in
+          {{ t('auth.common.backToSignin') }}
         </router-link>
 
-        
-        <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mt-5 mb-1">Sign in without password</h1>
-        <p class="text-gray-700 text-base mb-7">We'll send a one-click sign-in link to your email.</p>
+        <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-1">{{ t('auth.magic.title') }}</h1>
+        <p class="text-gray-700 text-base mb-7">{{ t('auth.magic.subtitle') }}</p>
 
         <BasicAlert type="danger" class="mb-4" v-if="getError('general').value">
           <span>{{ getError('general').value }}</span>
         </BasicAlert>
 
-        <div class="flex flex-col gap-4">
+        <form class="flex flex-col gap-4" novalidate @submit.prevent="handleRequest">
           <InputField
             v-model="email"
-            label-text="Email address"
+            :label-text="t('auth.emailAddress')"
             type="email"
             :error="getError('email').value || ''"
             input-classes=""
@@ -133,19 +141,19 @@ onMounted(() => {
           />
 
           <button
-            class="btn-primary w-full "
+            type="submit"
+            class="btn-primary w-full"
             :disabled="getLoader('isSending')"
-            @click="handleRequest"
           >
-            <span v-if="!getLoader('isSending')">Send magic link</span>
+            <span v-if="!getLoader('isSending')">{{ t('auth.magic.submit') }}</span>
             <span v-else class="flex items-center justify-center gap-2">
               <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
               </svg>
-              Sending…
+              {{ t('auth.common.sending') }}
             </span>
           </button>
-        </div>
+        </form>
       </div>
 
       <!-- Sent success -->
@@ -156,12 +164,12 @@ onMounted(() => {
             <polyline points="22,6 12,13 2,6" />
           </svg>
         </div>
-        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Check your email</h2>
-        <p class="text-gray-900 text-sm mb-6">
-          If an account exists for <span class="text-green-700">{{ email }}</span>, a magic link has been sent. It expires in 15 minutes.
-        </p>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">{{ t('auth.common.checkEmail') }}</h2>
+        <i18n-t scope="global" keypath="auth.magic.sentTo" tag="p" class="text-gray-900 text-base mb-6">
+          <template #email><span class="font-semibold text-gray-1000 [overflow-wrap:anywhere]">{{ email }}</span></template>
+        </i18n-t>
         <router-link :to="{ name: 'signin' }" class="btn-ghost">
-          Back to sign in
+          {{ t('auth.common.backToSignin') }}
         </router-link>
       </div>
 

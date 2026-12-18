@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
 import { ref } from 'vue'
 import InputField from '@/components/form/InputField.vue'
 import BasicAlert from '@/components/alerts/BasicAlert.vue'
@@ -6,6 +7,7 @@ import { useLoaders } from '@/composables/loaders'
 import { useFormErrors } from '@/composables/formErrors'
 import { AuthService } from '@/services/auth.service'
 
+const { t } = useI18n()
 const email = ref('')
 const sent = ref(false)
 
@@ -18,7 +20,7 @@ const handleForgot = async () => {
   clearAllErrors()
 
   if (!email.value) {
-    setError('email', 'Email address is required.')
+    setError('email', t('auth.validation.emailRequired'))
     return
   }
 
@@ -28,7 +30,7 @@ const handleForgot = async () => {
     await AuthService.forgotPassword(email.value)
     sent.value = true
   } catch (err: any) {
-    const message = err?.response?.data?.message ?? 'Something went wrong. Please try again.'
+    const message = err?.response?.data?.message ?? t('auth.common.genericError')
     setError('general', message)
   } finally {
     setLoader('isSending', false)
@@ -43,21 +45,21 @@ const handleForgot = async () => {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        Back to sign in
+        {{ t('auth.common.backToSignin') }}
       </router-link>
 
       <div v-if="!sent">
-        <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-2">Reset your password</h1>
-        <p class="text-gray-700 text-base mb-7">Enter your email and we'll send you a reset code.</p>
+        <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-2">{{ t('auth.forgot.title') }}</h1>
+        <p class="text-gray-700 text-base mb-7">{{ t('auth.forgot.subtitle') }}</p>
 
         <BasicAlert type="danger" class="mb-4" v-if="getError('general').value">
           <span>{{ getError('general').value }}</span>
         </BasicAlert>
 
-        <div class="flex flex-col gap-4">
+        <form class="flex flex-col gap-4" novalidate @submit.prevent="handleForgot">
           <InputField
             v-model="email"
-            label-text="Email address"
+            :label-text="t('auth.emailAddress')"
             type="email"
             :error="getError('email').value || ''"
             input-classes=""
@@ -65,19 +67,19 @@ const handleForgot = async () => {
             placeholder="ada@studio.io"
           />
           <button
-            class="btn-primary w-full "
+            type="submit"
+            class="btn-primary w-full"
             :disabled="getLoader('isSending')"
-            @click="handleForgot"
           >
-            <span v-if="!getLoader('isSending')">Send reset code</span>
+            <span v-if="!getLoader('isSending')">{{ t('auth.forgot.submit') }}</span>
             <span v-else class="flex items-center justify-center gap-2">
               <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
               </svg>
-              Sending…
+              {{ t('auth.common.sending') }}
             </span>
           </button>
-        </div>
+        </form>
       </div>
 
       <div v-else class="text-center py-4">
@@ -87,16 +89,16 @@ const handleForgot = async () => {
             <polyline points="22,6 12,13 2,6" />
           </svg>
         </div>
-        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">Check your email</h2>
-        <p class="text-gray-900 text-sm mb-6">
-          We sent a reset code to <span class="text-green-700">{{ email }}</span>
-        </p>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">{{ t('auth.common.checkEmail') }}</h2>
+        <i18n-t scope="global" keypath="auth.forgot.sentTo" tag="p" class="text-gray-900 text-base mb-6">
+          <template #email><span class="font-semibold text-gray-1000 [overflow-wrap:anywhere]">{{ email }}</span></template>
+        </i18n-t>
         <router-link :to="{ name: 'auth.reset-password', query: { email } }" class="btn-primary mb-3">
-          Enter reset code
+          {{ t('auth.forgot.enterCode') }}
         </router-link>
         <br />
         <router-link :to="{ name: 'signin' }" class="btn-ghost">
-          Back to sign in
+          {{ t('auth.common.backToSignin') }}
         </router-link>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted } from 'vue'
+import { useThemeStore } from '@/stores/theme'
 
 export interface EmbedAppearance {
   primaryColor?: string
@@ -15,19 +16,28 @@ const CSS_VARS: Record<Exclude<keyof EmbedAppearance, 'primaryColor'>, string[]>
   borderRadius: ['--embed-radius', '--radius-field', '--radius-md', '--radius-lg', '--radius-xl', '--radius-2xl'],
 }
 
-/** Black or white, whichever reads better on the host's colour. */
-function readableOn(colour: string): string | null {
+/** Relative luminance (0 black, 1 white) of any CSS colour, or null if it can't be read. */
+function luminance(colour: string): number | null {
+  if (!CSS.supports('color', colour)) return null
   const ctx = document.createElement('canvas').getContext('2d')
   if (!ctx) return null
   ctx.fillStyle = colour
   ctx.fillRect(0, 0, 1, 1)
-  const [r = 0, g = 0, b = 0] = ctx.getImageData(0, 0, 1, 1).data
+  const [r = 0, g = 0, b = 0, alpha = 0] = ctx.getImageData(0, 0, 1, 1).data
+  if (alpha < 255) return null
   const lin = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)
-  const lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
-  return 1.05 / (lum + 0.05) >= (lum + 0.05) / 0.05 ? '#ffffff' : '#000000'
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
 }
 
+/** True when black reads better than white on this luminance. */
+const isLight = (lum: number) => (lum + 0.05) / 0.05 > 1.05 / (lum + 0.05)
+
 function applyAppearance(appearance: EmbedAppearance) {
+  // Embeds are dark by default. A light background needs the light palette too,
+  // or the host's dark text would sit on our dark panels.
+  const background = appearance.backgroundColor ? luminance(appearance.backgroundColor) : null
+  if (background !== null) useThemeStore().forced = isLight(background) ? 'light' : 'dark'
+
   const { style } = document.documentElement
   for (const [key, vars] of Object.entries(CSS_VARS) as [keyof typeof CSS_VARS, string[]][]) {
     const value = appearance[key]
@@ -38,8 +48,8 @@ function applyAppearance(appearance: EmbedAppearance) {
     style.setProperty('--color-green-700', primary)
     style.setProperty('--color-green-800', `color-mix(in srgb, ${primary} 85%, black)`)
     style.setProperty('--color-green-600', `color-mix(in srgb, ${primary} 85%, white)`)
-    const text = readableOn(primary)
-    if (text) style.setProperty('--color-bg-100', text)
+    const lum = luminance(primary)
+    if (lum !== null) style.setProperty('--color-bg-100', isLight(lum) ? '#000000' : '#ffffff')
   }
 }
 

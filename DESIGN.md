@@ -54,4 +54,4 @@ Say what happened or what to do. Every string exists in en, cs, de and fr; Germa
 
 ## Embeds
 
-Hosts can set `primaryColor`, `backgroundColor`, `textColor`, `fontFamily` and `borderRadius`. `useEmbedTheme.ts` maps them onto the tokens above and picks black or white button text to suit.
+Hosts can set `primaryColor`, `backgroundColor`, `textColor`, `fontFamily` and `borderRadius`. `useEmbedTheme.ts` maps them onto the tokens above and picks black or white button text to suit. Embeds are dark by default; a light `backgroundColor` switches them to the light palette, so a host's dark text never lands on dark panels.

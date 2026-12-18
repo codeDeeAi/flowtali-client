@@ -532,9 +532,9 @@ ft.mount('#container', { view: 'projects/PROJ_ID/edit', token })</code></pre>
             <div class="code-lang-row"><span>{{ t('docs.appearance.globalLabel') }}</span><button @click="copyCode('cb-appear-global')" class="copy-btn" title="Copy"><svg v-if="copiedBlock !== 'cb-appear-global'" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg v-else width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button></div>
             <pre v-pre class="code-pre"><code>const ft = Flowtali.init('pk_live_...', {
   appearance: {
-    primaryColor:    '#6366f1',       // buttons, links, focus rings (default: #0b3b2a)
-    backgroundColor: '#ffffff',       // iframe background          (default: #ffffff)
-    textColor:       '#111827',       // primary body text           (default: #08251b)
+    primaryColor:    '#6366f1',       // buttons, links, focus rings (default: #e9f5ee)
+    backgroundColor: '#ffffff',       // iframe background          (default: #071711, dark)
+    textColor:       '#111827',       // primary body text           (default: #e9f5ee)
     fontFamily:      'Inter, sans-serif', //                        (default: Overpass)
     borderRadius:    '8px',           // inputs and cards            (default: 14px, 24px)
   },

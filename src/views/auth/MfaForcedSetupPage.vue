@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useLoaders } from '@/composables/loaders'
@@ -10,6 +11,7 @@ import InputField from '@/components/form/InputField.vue'
 import BasicAlert from '@/components/alerts/BasicAlert.vue'
 import type { ILoginData } from '@/types/auth.types'
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
@@ -59,9 +61,9 @@ const handleResend = async () => {
   try {
     await AuthService.resendForcedSetupCode(userId.value)
     startCooldown()
-    notify('A new setup code has been sent to your email.', 'success')
+    notify(t('auth.common.resent'), 'success')
   } catch {
-    notify('Could not resend code. Please try signing in again.', 'error')
+    notify(t('auth.common.resendFailed'), 'error')
   } finally {
     setLoader('isResending', false)
   }
@@ -71,7 +73,7 @@ const handleVerify = async () => {
   clearAllErrors()
 
   if (!canSubmit.value) {
-    setError('otp', 'Please enter the 6-character code.')
+    setError('otp', t('auth.common.codeRequired'))
     return
   }
 
@@ -81,11 +83,11 @@ const handleVerify = async () => {
     const res = await AuthService.completeForcedMfaSetup(userId.value, otp.value)
     const data = res.data.data as ILoginData
     authStore.setAuthData(data)
-    notify('Two-factor authentication enabled. Welcome!', 'success')
+    notify(t('auth.mfaSetup.done'), 'success')
     const dest = route.query.redirect ? String(route.query.redirect) : { name: 'dashboard' }
     router.push(dest)
   } catch (err: any) {
-    const message = err?.response?.data?.message ?? 'Verification failed. Please try again.'
+    const message = err?.response?.data?.message ?? t('auth.common.verifyFailed')
     setError('otp', message)
     otp.value = ''
   } finally {
@@ -101,7 +103,7 @@ const handleVerify = async () => {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        Back to sign in
+        {{ t('auth.common.backToSignin') }}
       </router-link>
 
       <div class="w-12 h-12 rounded-full bg-green-100 border border-green-400 flex items-center justify-center mb-5">
@@ -110,53 +112,51 @@ const handleVerify = async () => {
         </svg>
       </div>
 
-      <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-1">Set up two-factor auth</h1>
+      <h1 class="text-4xl font-extrabold tracking-tight leading-tight text-gray-1000 mb-1">{{ t('auth.mfaSetup.title') }}</h1>
       <p class="text-gray-700 text-base mb-2">
-        Your organization requires two-factor authentication to be enabled on your account.
+        {{ t('auth.mfaSetup.required') }}
       </p>
-      <p class="text-gray-700 text-base mb-7">
-        A setup code has been sent to
-        <span v-if="email" class="text-gray-1000 font-medium">{{ email }}</span>
-        <span v-else>your email address</span>.
-        Enter it below to enable 2FA and complete sign-in.
-      </p>
+      <i18n-t scope="global" keypath="auth.mfaSetup.sentTo" tag="p" class="text-gray-700 text-base mb-7">
+        <template #email><span class="font-semibold text-gray-1000 [overflow-wrap:anywhere]">{{ email || t('auth.common.yourEmail') }}</span></template>
+      </i18n-t>
 
       <BasicAlert type="danger" class="mb-4" v-if="getError('otp').value">
         <span>{{ getError('otp').value }}</span>
       </BasicAlert>
 
-      <div class="flex flex-col gap-4">
+      <form class="flex flex-col gap-4" novalidate @submit.prevent="handleVerify">
         <InputField
           v-model="otp"
-          label-text="Setup code"
+          :label-text="t('auth.mfaSetup.code')"
           type="text"
           :error="''"
-          input-classes=" tracking-widest font-mono text-center"
+          input-classes="tracking-widest font-mono text-center"
           autocomplete="one-time-code"
           placeholder="A1B2C3"
           maxlength="6"
         />
 
         <button
-          class="btn-primary w-full "
+          type="submit"
+          class="btn-primary w-full"
           :disabled="!canSubmit || getLoader('isVerifying')"
-          @click="handleVerify"
         >
-          <span v-if="!getLoader('isVerifying')">Enable 2FA & Sign in</span>
+          <span v-if="!getLoader('isVerifying')">{{ t('auth.mfaSetup.submit') }}</span>
           <span v-else class="flex items-center justify-center gap-2">
             <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
             </svg>
-            Enabling 2FA…
+            {{ t('auth.common.verifying') }}
           </span>
         </button>
-      </div>
+      </form>
 
       <!-- Resend section -->
-      <div class="mt-6 p-4 rounded-lg bg-gray-200/60 border border-gray-400">
-        <p class="text-gray-700 text-xs mb-3">Didn't receive the code? Check your spam folder or request a new one.</p>
+      <div class="mt-6 p-4 rounded-2xl bg-gray-200/60 border border-gray-400">
+        <p class="text-gray-700 text-sm mb-3">{{ t('auth.common.noCode') }}</p>
         <button
-          class="w-full flex items-center justify-center gap-2 text-sm py-2.5 rounded-lg border transition-colors"
+          type="button"
+          class="w-full min-h-11 flex items-center justify-center gap-2 text-base font-semibold px-4 rounded-full border transition-colors"
           :class="canResend
             ? 'border-green-700/30 text-green-700 hover:bg-green-700/10'
             : 'border-gray-500 text-gray-700 cursor-not-allowed'"
@@ -172,9 +172,9 @@ const handleVerify = async () => {
           <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.21"/>
           </svg>
-          <span v-if="getLoader('isResending')">Sending…</span>
-          <span v-else-if="resendCooldown > 0">Resend in {{ resendCooldown }}s</span>
-          <span v-else>Resend code</span>
+          <span v-if="getLoader('isResending')">{{ t('auth.common.sending') }}</span>
+          <span v-else-if="resendCooldown > 0">{{ t('auth.common.resendIn', { seconds: resendCooldown }) }}</span>
+          <span v-else>{{ t('auth.common.resend') }}</span>
         </button>
       </div>
     </div>

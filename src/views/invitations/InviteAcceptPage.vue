@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Icon } from '@iconify/vue'
@@ -7,6 +8,7 @@ import { useAuthStore } from '@/stores/auth.ts'
 import type { IInvitation } from '@/types/member.types'
 import type { ILoginData } from '@/types/auth.types'
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
@@ -23,7 +25,7 @@ const isLoggedIn = computed(() => authStore.isLoggedIn)
 
 const loadInvitation = async () => {
   if (!token.value) {
-    loadError.value = 'Invalid invitation link. No token found.'
+    loadError.value = t('auth.invite.noToken')
     isLoading.value = false
     return
   }
@@ -35,7 +37,7 @@ const loadInvitation = async () => {
     invitation.value = res.data.data
   } catch (e: unknown) {
     const err = e as { response?: { data?: { message?: string } } }
-    loadError.value = err?.response?.data?.message ?? 'Failed to load invitation. The link may be invalid or expired.'
+    loadError.value = err?.response?.data?.message ?? t('auth.invite.loadFailed')
   } finally {
     isLoading.value = false
   }
@@ -55,7 +57,7 @@ const handleAccept = async () => {
     }, 1500)
   } catch (e: unknown) {
     const err = e as { response?: { data?: { message?: string } } }
-    acceptError.value = err?.response?.data?.message ?? 'Failed to accept invitation. Please try again.'
+    acceptError.value = err?.response?.data?.message ?? t('auth.invite.acceptFailed')
   } finally {
     isAccepting.value = false
   }
@@ -76,34 +78,36 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-bg-200 flex flex-col items-center justify-center px-4 py-16 pt-24">
-    <div class="auth-card w-full max-w-md p-8 relative text-center">
+  <div class="desk min-h-dvh flex flex-col items-center justify-center px-4 py-10">
+    <div class="auth-card text-gray-1000 w-full max-w-[480px] p-6 sm:p-9 relative text-center">
 
       <!-- Loading -->
       <div v-if="isLoading" class="py-8">
         <Icon icon="lucide:loader-2" class="w-10 h-10 text-green-700 mx-auto mb-4 animate-spin" />
-        <p class="text-gray-700">Loading invitation…</p>
+        <p class="text-gray-700">{{ t('auth.invite.loading') }}</p>
       </div>
 
       <!-- Load Error -->
       <div v-else-if="loadError" class="py-4">
-        <div class="w-16 h-16 rounded-full bg-red-900/30 border border-red-700/50 flex items-center justify-center mx-auto mb-5">
-          <Icon icon="lucide:mail-x" class="w-7 h-7 text-red-400" />
+        <div class="w-16 h-16 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto mb-5">
+          <Icon icon="lucide:mail-x" class="w-7 h-7 text-red-700" />
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Invalid Invitation</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">{{ t('auth.invite.invalidTitle') }}</h2>
         <p class="text-gray-900 text-sm mb-6">{{ loadError }}</p>
-        <router-link :to="{ name: isLoggedIn ? 'dashboard' : 'signin' }" class="btn-primary text-sm px-6 py-2.5 inline-block">
-          {{ isLoggedIn ? 'Go to Dashboard' : 'Sign in' }}
+        <router-link :to="{ name: isLoggedIn ? 'dashboard' : 'signin' }" class="btn-primary">
+          {{ isLoggedIn ? t('auth.invite.goHome') : t('auth.common.signIn') }}
         </router-link>
       </div>
 
       <!-- Accepted -->
       <div v-else-if="accepted" class="py-4">
-        <div class="w-16 h-16 rounded-full bg-green-900/30 border border-green-700/50 flex items-center justify-center mx-auto mb-5">
-          <Icon icon="lucide:check-circle" class="w-8 h-8 text-green-400" />
+        <div class="w-16 h-16 rounded-full bg-green-100 border border-green-400 flex items-center justify-center mx-auto mb-5">
+          <Icon icon="lucide:check-circle" class="w-8 h-8 text-green-700" />
         </div>
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">Invitation Accepted!</h2>
-        <p class="text-gray-900 text-sm">You've joined <strong class="text-gray-1000">{{ invitation?.organization?.name }}</strong>. Redirecting to dashboard…</p>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">{{ t('auth.invite.acceptedTitle') }}</h2>
+        <i18n-t scope="global" keypath="auth.invite.acceptedText" tag="p" class="text-gray-900 text-base">
+          <template #organization><strong class="text-gray-1000">{{ invitation?.organization?.name }}</strong></template>
+        </i18n-t>
       </div>
 
       <!-- Invitation details -->
@@ -114,21 +118,20 @@ onMounted(() => {
           <Icon v-else icon="lucide:building-2" class="w-8 h-8 text-green-700" />
         </div>
 
-        <h2 class="font-sans text-2xl font-semibold text-gray-1000 mb-2">You're invited!</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight text-gray-1000 mb-2">{{ t('auth.invite.title') }}</h2>
 
-        <p class="text-gray-900 text-sm mb-1">
-          <span class="text-gray-1000 font-medium">{{ invitation.invited_by?.name ?? 'Someone' }}</span>
-          has invited you to join
-        </p>
-        <p class="text-green-700 font-semibold text-lg mb-2">{{ invitation.organization?.name }}</p>
+        <i18n-t scope="global" keypath="auth.invite.invitedBy" tag="p" class="text-gray-900 text-base mb-1">
+          <template #name><span class="text-gray-1000 font-semibold">{{ invitation.invited_by?.name ?? t('auth.invite.someone') }}</span></template>
+        </i18n-t>
+        <p class="text-gray-1000 font-bold text-xl mb-2">{{ invitation.organization?.name }}</p>
 
-        <p v-if="invitation.role_ids.length" class="text-xs text-gray-700 mb-6">
-          {{ invitation.role_ids.length }} role{{ invitation.role_ids.length !== 1 ? 's' : '' }} assigned
+        <p v-if="invitation.role_ids.length" class="text-sm text-gray-700 mb-6">
+          {{ t('auth.invite.roles', { count: invitation.role_ids.length }, invitation.role_ids.length) }}
         </p>
-        <p v-else class="text-xs text-gray-700 mb-6">No roles pre-assigned</p>
+        <p v-else class="text-sm text-gray-700 mb-6">{{ t('auth.invite.noRoles') }}</p>
 
         <!-- Accept error -->
-        <div v-if="acceptError" class="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm text-left">
+        <div v-if="acceptError" class="mb-4 p-3 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm text-left">
           {{ acceptError }}
         </div>
 
@@ -137,13 +140,13 @@ onMounted(() => {
           <button
             @click="handleAccept"
             :disabled="isAccepting"
-            class="w-full flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm bg-green-700 hover:bg-green-800 text-bg-100 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            class="btn-primary w-full"
           >
             <Icon v-if="isAccepting" icon="lucide:loader-2" class="w-4 h-4 animate-spin" />
-            {{ isAccepting ? 'Accepting…' : 'Accept Invitation' }}
+            {{ isAccepting ? t('auth.invite.accepting') : t('auth.invite.accept') }}
           </button>
-          <p class="text-xs text-gray-700">
-            Accepting as <span class="text-gray-1000">{{ authStore.user?.first_name }} {{ authStore.user?.last_name }}</span>
+          <p class="text-sm text-gray-700">
+            {{ t('auth.invite.acceptingAs', { name: `${authStore.user?.first_name ?? ''} ${authStore.user?.last_name ?? ''}`.trim() }) }}
           </p>
         </div>
 
@@ -151,18 +154,18 @@ onMounted(() => {
         <div v-else class="space-y-3">
           <button
             @click="goToSignIn"
-            class="w-full py-3 rounded-lg font-semibold text-sm bg-green-700 hover:bg-green-800 text-bg-100 transition-colors"
+            class="btn-primary w-full"
           >
-            Sign in to accept
+            {{ t('auth.invite.signInToAccept') }}
           </button>
           <button
             @click="goToSignUp"
-            class="w-full py-3 rounded-lg font-semibold text-sm bg-gray-400 hover:bg-gray-500 text-gray-1000 transition-colors"
+            class="btn-ghost w-full"
           >
-            Create account &amp; join
+            {{ t('auth.invite.createAndJoin') }}
           </button>
-          <p class="text-xs text-gray-700">
-            The invitation was sent to <span class="text-gray-1000">{{ invitation.email }}</span>
+          <p class="text-sm text-gray-700">
+            {{ t('auth.invite.sentTo', { email: invitation.email }) }}
           </p>
         </div>
       </div>
