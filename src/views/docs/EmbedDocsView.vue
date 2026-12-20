@@ -10,7 +10,6 @@ const { t, tm, rt } = useI18n()
 useSeo({
   title: t('docs.seo.title'),
   description: t('docs.seo.description'),
-  canonical: 'https://flowtali.com/docs/embed',
   localePath: '/docs/embed',
 })
 

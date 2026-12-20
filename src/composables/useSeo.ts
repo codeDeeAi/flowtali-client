@@ -1,15 +1,18 @@
 import { useHead } from '@unhead/vue'
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@/i18n'
+import { useLocaleStore } from '@/stores/locale'
 
 interface SeoOptions {
   title: string
   description: string
+  /** Absolute canonical URL. Only for pages without a `localePath`. */
   canonical?: string
   ogImage?: string
   noIndex?: boolean
   /**
    * Unprefixed path of this page (e.g. '/', '/about'). When provided, emits
-   * hreflang alternate links for every supported locale plus x-default.
+   * hreflang alternate links for every supported locale plus x-default, and a
+   * canonical URL pointing at the language version being viewed.
    */
   localePath?: string
 }
@@ -28,6 +31,10 @@ export function useSeo(options: SeoOptions) {
     ? options.title
     : `${options.title} — Flowtali`
 
+  const localeStore = useLocaleStore()
+  const canonicalUrl = () =>
+    options.localePath ? localizedUrl(localeStore.current, options.localePath) : options.canonical
+
   const alternateLinks = options.localePath
     ? [
         ...SUPPORTED_LOCALES.map((loc) => ({
@@ -43,7 +50,8 @@ export function useSeo(options: SeoOptions) {
       ]
     : []
 
-  useHead({
+  // A getter, so the canonical follows a language switch on the same page.
+  useHead(() => ({
     title: fullTitle,
     meta: [
       { name: 'description', content: options.description },
@@ -51,7 +59,7 @@ export function useSeo(options: SeoOptions) {
       // Open Graph
       { property: 'og:title', content: fullTitle },
       { property: 'og:description', content: options.description },
-      { property: 'og:url', content: options.canonical ?? BASE_URL },
+      { property: 'og:url', content: canonicalUrl() ?? BASE_URL },
       { property: 'og:image', content: options.ogImage ?? DEFAULT_OG_IMAGE },
       // Twitter
       { name: 'twitter:title', content: fullTitle },
@@ -59,8 +67,8 @@ export function useSeo(options: SeoOptions) {
       { name: 'twitter:image', content: options.ogImage ?? DEFAULT_OG_IMAGE },
     ],
     link: [
-      ...(options.canonical ? [{ rel: 'canonical' as const, href: options.canonical }] : []),
+      ...(canonicalUrl() ? [{ rel: 'canonical' as const, href: canonicalUrl() }] : []),
       ...alternateLinks,
     ],
-  })
+  }))
 }

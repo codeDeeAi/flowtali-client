@@ -1,38 +1,317 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://flowtali.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://flowtali.com/auth/signup</loc>
+    <loc>https://flowtali.com/cs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/signup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://flowtali.com/auth/signin</loc>
+    <loc>https://flowtali.com/docs/embed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/docs/embed"/>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/cs/docs/embed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/docs/embed"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de/docs/embed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/docs/embed"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr/docs/embed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/docs/embed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/docs/embed"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://flowtali.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/about"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://flowtali.com/legal/privacy</loc>
+    <loc>https://flowtali.com/cs/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/about"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/about"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/about"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/cs/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/changelog"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/changelog"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/cs/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/changelog"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/changelog"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/changelog"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/changelog"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr/changelog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/changelog"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/changelog"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/privacy"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://flowtali.com/legal/terms</loc>
+    <loc>https://flowtali.com/cs/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/terms"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/cs/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/terms"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/de/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/terms"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://flowtali.com/fr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowtali.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://flowtali.com/cs/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://flowtali.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://flowtali.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowtali.com/terms"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

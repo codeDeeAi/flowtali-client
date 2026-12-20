@@ -11,7 +11,6 @@ const { t } = useI18n()
 useSeo({
   title: t('changelog.seo.title'),
   description: t('changelog.seo.description'),
-  canonical: 'https://flowtali.com/changelog',
   localePath: '/changelog',
 })
 

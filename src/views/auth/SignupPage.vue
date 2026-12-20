@@ -12,7 +12,7 @@ const { t } = useI18n()
 useSeo({
   title: t('auth.signup.seoTitle'),
   description: t('auth.signup.seoDesc'),
-  canonical: 'https://flowtali.com/auth/signup',
+  canonical: 'https://flowtali.com/signup',
 })
 import { useYupForm } from '@/composables/useYupForm.ts'
 import InputField from '@/components/form/InputField.vue'

@@ -11,7 +11,6 @@ const { t, tm, rt } = useI18n()
 useSeo({
   title: t('privacy.seo.title'),
   description: t('privacy.seo.description'),
-  canonical: 'https://flowtali.com/legal/privacy',
   localePath: '/privacy',
 })
 

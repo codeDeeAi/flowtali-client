@@ -16,7 +16,6 @@ const { t, tm, rt } = useI18n()
 useSeo({
   title: t('home.seo.title'),
   description: t('home.seo.description'),
-  canonical: 'https://flowtali.com/',
   localePath: '/',
 })
 

@@ -12,7 +12,7 @@ const { t } = useI18n()
 useSeo({
   title: t('auth.signin.seoTitle'),
   description: t('auth.signin.seoDesc'),
-  canonical: 'https://flowtali.com/auth/signin',
+  canonical: 'https://flowtali.com/signin',
   noIndex: true,
 })
 import { useYupForm } from '@/composables/useYupForm.ts'
