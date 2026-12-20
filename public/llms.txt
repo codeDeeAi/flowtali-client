@@ -36,6 +36,6 @@ Backend: Laravel 11, PHP, MySQL, Sanctum auth
 ## Links
 
 - Homepage: https://flowtali.com/
-- Sign up: https://flowtali.com/auth/signup
-- Privacy policy: https://flowtali.com/legal/privacy
-- Terms of service: https://flowtali.com/legal/terms
+- Sign up: https://flowtali.com/signup
+- Privacy policy: https://flowtali.com/privacy
+- Terms of service: https://flowtali.com/terms
